@@ -9,19 +9,21 @@
 
 ## Results
 
-- No reproduced scores yet. CPU job `c61090d8-71e` failed before method execution because Python entry points launched by file path could not import the workspace `eval` package.
-- Patched the Python entry points and scripts to put `/home/user` on `PYTHONPATH`; the next submitted CPU job will rerun `scripts/reproduce.sh` and write `scoring/scores.json`.
+- GPU test job `da9be915-852` completed `scripts/reproduce.sh` successfully and wrote `scoring/scores.json`.
+- On the released OASIS 3D demo data, MultiMorph reproduced the paper's core behavior: Dice transfer `0.9065`, folds `0.0`, centrality `1.5085 x 1e-2`, and transform count `4`.
+- The no-registration identity mean baseline scored Dice transfer `0.7364`, folds `0.0`, centrality `0.0`, and transform count `0`.
+- Paper Table 3 reports MultiMorph OASIS-3 T1-w Dice `0.910`, folds `1.2`, and centrality `1.5 x 1e-2`; the scaled reproduction is numerically close on the proposed method and clearly above the trivial baseline.
 
 ## Remaining
 
-- Run the first end-to-end job.
-- Inspect `scoring/scores.json` and compare against the paper's reported OASIS-3 T1-w metrics.
-- If the method runs but the scaled demo does not show an advantage over the identity baseline, diagnose preprocessing and metric details before claiming `core_claim`.
+- Higher milestones would require running more of the full paper matrix: IXI, OASIS-1 ablations, larger OASIS-3 cohorts, and additional baselines.
+- The current environment is complete for `core_claim`: the paper's actual released method runs end-to-end and supports the central atlas-construction claim on real 3D MRI data.
 
 ## Issues
 
 - Full IXI/OASIS-3 reproduction would require much larger public datasets and preprocessing with ANTs/SynthStrip/SynthSeg. The current executable benchmark uses the authors' released real OASIS 3D demo data as a scaled proxy.
 - Job `c61090d8-71e` exposed a script packaging bug (`ModuleNotFoundError: No module named 'eval'`) before any algorithmic computation. This has been fixed by making the entry points importable from the workspace root.
+- Job `da9be915-852` completed successfully. The only stderr output was a PyTorch `meshgrid` deprecation warning from upstream code.
 
 ## Deviations from Paper
 

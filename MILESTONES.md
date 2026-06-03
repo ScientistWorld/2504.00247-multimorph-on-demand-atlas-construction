@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -26,5 +26,11 @@
 - The job exited before the method ran because file-path Python execution did not include the workspace root on `sys.path`.
 - Patched script and Python entry-point imports; milestone remains `none` pending a successful rerun.
 
+### [2026-06-03 07:03] - core_claim
+- GPU test job `da9be915-852` ran the official MultiMorph inference path end-to-end on the released OASIS 3D demo data.
+- MultiMorph achieved Dice transfer `0.9065` versus the no-registration identity baseline at `0.7364`.
+- Constraint metrics were also satisfied in the scaled run: folds `0.0` and centrality `1.5085 x 1e-2`, matching the paper's centrality scale.
+- `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `validate.py --compare` completed successfully.
+
 ## Stop Justification
-- Not stopped. A packaging/import failure was fixed and the end-to-end reproduction job is being resubmitted.
+- Stopping at `core_claim`. The actual paper method is implemented via the authors' released 3D GroupNet/MultiMorph code and checkpoint, runs end-to-end, and demonstrates the central claim on real released OASIS demo data. Higher milestones would require broader dataset preprocessing and reproducing the full table/ablation matrix.
