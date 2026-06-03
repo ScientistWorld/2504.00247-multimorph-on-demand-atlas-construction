@@ -15,4 +15,4 @@
 - MultiMorph averaged Dice transfer `0.9101` on subgroup atlases versus identity baseline `0.7576`, with folds `0.0` and centrality `1.2547 x 1e-2`.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require expanding to larger IXI/OASIS cohorts, implementing additional paper baselines, or reproducing component ablations.
+- Completed at milestone `core_claim_plus`.

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: core_claim
-notes: "Audit found the existing core_claim reproduction solid. This job reruns the packaged reproduction and adds a subgroup atlas construction sweep on two disjoint two-volume OASIS demo groups to test the paper's flexible group-size claim."
+action: done
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: "Job 1223f90f-018 completed successfully. The expanded suite validates and reproduces the core atlas construction claim plus a subgroup/flexible-size setting: MultiMorph Dice 0.9065 vs identity 0.7364 on the four-volume OASIS demo group, and Dice 0.9101 vs identity 0.7576 on two disjoint two-volume subgroup atlases, with low centrality and no folds."
