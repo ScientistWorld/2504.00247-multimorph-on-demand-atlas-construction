@@ -15,6 +15,22 @@
           "transform_count": 4.0
         }
       }
+    },
+    "subgroup_atlas_construction": {
+      "results": {
+        "identity_mean": {
+          "centrality_x1e2": 0.0,
+          "dice_transfer": 0.7576234240212796,
+          "folds": 0.0,
+          "transform_count": 0.0
+        },
+        "multimorph": {
+          "centrality_x1e2": 1.2547231279313564,
+          "dice_transfer": 0.9101145780976561,
+          "folds": 0.0,
+          "transform_count": 2.0
+        }
+      }
     }
   }
 }
