@@ -1,0 +1,56 @@
+{
+  "experiments": {
+    "ixi_t1_full_atlas": {
+      "description": "Full held-out IXI T1-w atlas construction from Table 1. Runtime is omitted from scoring because wall-clock speed is hardware-dependent.",
+      "weight": 0.35,
+      "primary_metric": "dice_transfer",
+      "metrics": {
+        "dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
+        "folds": {"higher_is_better": false, "coefficient": -0.4},
+        "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6},
+        "transform_count": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "ANTs": {"type": "baseline", "dice_transfer": 0.863, "folds": 524.2, "centrality_x1e2": 10.4},
+        "AtlasMorph": {"type": "baseline", "dice_transfer": 0.894, "folds": 47.9, "centrality_x1e2": 7.8},
+        "Aladdin": {"type": "baseline", "dice_transfer": 0.885, "folds": 0.0, "centrality_x1e2": 106.8},
+        "multimorph": {"type": "proposed", "dice_transfer": 0.913, "folds": 1.1, "centrality_x1e2": 1.4, "transform_count": 319},
+        "identity_mean": {"type": "baseline"}
+      }
+    },
+    "oasis3_t1_atlas": {
+      "description": "OASIS-3 T1-w atlas construction from Table 3; this reproduction runs the released OASIS 3D demo data with the same metrics.",
+      "weight": 0.45,
+      "primary_metric": "dice_transfer",
+      "metrics": {
+        "dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
+        "folds": {"higher_is_better": false, "coefficient": -0.4},
+        "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6},
+        "transform_count": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "ANTs": {"type": "baseline", "dice_transfer": 0.886, "folds": 765.0, "centrality_x1e2": 9.5},
+        "AtlasMorph": {"type": "baseline", "dice_transfer": 0.881, "folds": 50.2, "centrality_x1e2": 8.0},
+        "Aladdin": {"type": "baseline", "dice_transfer": 0.878, "folds": 0.0, "centrality_x1e2": 175.9},
+        "multimorph": {"type": "proposed", "dice_transfer": 0.910, "folds": 1.2, "centrality_x1e2": 1.5, "transform_count": 212},
+        "identity_mean": {"type": "baseline"}
+      }
+    },
+    "oasis1_ablation_components": {
+      "description": "OASIS-1 component ablations from Table 4, measuring benefit and centrality/regularity constraints.",
+      "weight": 0.20,
+      "primary_metric": "dice_transfer",
+      "metrics": {
+        "dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
+        "folds": {"higher_is_better": false, "coefficient": -0.4},
+        "centrality_x1e3": {"higher_is_better": false, "coefficient": -0.7}
+      },
+      "results": {
+        "no_centrality_gb_mean": {"type": "proposed", "dice_transfer": 0.892, "folds": 0.0, "centrality_x1e3": 16125.0},
+        "centrality_no_gb": {"type": "proposed", "dice_transfer": 0.870, "folds": 0.1, "centrality_x1e3": 9.9},
+        "centrality_gb_mean": {"type": "proposed", "dice_transfer": 0.884, "folds": 1.1, "centrality_x1e3": 12.0},
+        "centrality_gb_mean_dice": {"type": "proposed", "dice_transfer": 0.919, "folds": 5.4, "centrality_x1e3": 18.6}
+      }
+    }
+  }
+}

@@ -1,17 +1,11 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Construct an anatomical atlas for a group of 3D brain MRI volumes. Given a set of coarsely preprocessed images and optional anatomical label maps, the system should produce a group-specific reference image and reference segmentation in a common coordinate frame.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The atlas should align the anatomy of the input subjects while remaining central to the group. A useful solution should not simply choose one subject as a template or bias all subjects toward an arbitrary external reference.
 
-## Research Question
+Inputs for the packaged benchmark are the released OASIS 3D demo volumes and segmentations from the public MultiMorph repository. They are fetched by `scripts/download.sh` into `data/downloads/multimorph_release/`.
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Expected method output format:
+- `artifacts.npz` containing `atlas`, `atlas_segmentation`, `warped_segmentations`, `displacement`, and `velocity`.
+- `metadata.json` containing at least `method`, `n_images`, `image_shape`, and `transform_count`.

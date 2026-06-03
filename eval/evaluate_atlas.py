@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Evaluate atlas-construction artifacts without importing method code."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+WORKSPACE = Path(__file__).resolve().parents[1]
+
+
+def dice_to_atlas(warped_segmentations: np.ndarray, atlas_segmentation: np.ndarray) -> float:
+    warped = np.asarray(warped_segmentations).squeeze()
+    atlas = np.asarray(atlas_segmentation).squeeze()
+    if warped.ndim == 3:
+        warped = warped[None, ...]
+    if atlas.ndim == 4:
+        atlas = atlas.squeeze(0)
+    labels = sorted(set(np.unique(warped).astype(int).tolist()) | set(np.unique(atlas).astype(int).tolist()))
+    labels = [label for label in labels if label != 0]
+    scores = []
+    for subject in warped:
+        subject_scores = []
+        for label in labels:
+            a = subject == label
+            b = atlas == label
+            denom = int(a.sum() + b.sum())
+            if denom > 0:
+                subject_scores.append((2.0 * int(np.logical_and(a, b).sum())) / denom)
+        if subject_scores:
+            scores.append(float(np.mean(subject_scores)))
+    return float(np.mean(scores)) if scores else 0.0
+
+
+def jacobian_fold_count(displacement: np.ndarray) -> float:
+    disp = np.asarray(displacement)
+    if disp.size == 0:
+        return 0.0
+    if disp.ndim == 6:
+        disp = disp.squeeze(0)
+    if disp.ndim != 5 or disp.shape[1] != 3:
+        raise ValueError(f"expected displacement shape (G,3,H,W,D), got {disp.shape}")
+    fold_counts = []
+    for field in disp:
+        gradients = [np.gradient(field[c]) for c in range(3)]
+        j00 = 1.0 + gradients[0][0]
+        j01 = gradients[0][1]
+        j02 = gradients[0][2]
+        j10 = gradients[1][0]
+        j11 = 1.0 + gradients[1][1]
+        j12 = gradients[1][2]
+        j20 = gradients[2][0]
+        j21 = gradients[2][1]
+        j22 = 1.0 + gradients[2][2]
+        det = (
+            j00 * (j11 * j22 - j12 * j21)
+            - j01 * (j10 * j22 - j12 * j20)
+            + j02 * (j10 * j21 - j11 * j20)
+        )
+        fold_counts.append(float(np.sum(det < 0)))
+    return float(np.mean(fold_counts)) if fold_counts else 0.0
+
+
+def centrality_x1e2(displacement: np.ndarray) -> float:
+    disp = np.asarray(displacement)
+    if disp.size == 0:
+        return 0.0
+    if disp.ndim == 6:
+        disp = disp.squeeze(0)
+    mean_disp = np.mean(disp, axis=0)
+    return float(np.mean(np.sum(mean_disp * mean_disp, axis=0)) * 100.0)
+
+
+def evaluate_run(run_dir: Path) -> dict[str, float]:
+    artifacts = np.load(run_dir / "artifacts.npz")
+    metadata = json.loads((run_dir / "metadata.json").read_text())
+    return {
+        "dice_transfer": dice_to_atlas(artifacts["warped_segmentations"], artifacts["atlas_segmentation"]),
+        "folds": jacobian_fold_count(artifacts["displacement"]),
+        "centrality_x1e2": centrality_x1e2(artifacts["displacement"]),
+        "transform_count": float(metadata.get("transform_count", 0)),
+    }
+
+
+def run(args: argparse.Namespace) -> None:
+    results = {}
+    for method_name, run_dir in args.run:
+        results[method_name] = evaluate_run(Path(run_dir))
+
+    scores = {"experiments": {args.experiment: {"results": results}}}
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(scores, indent=2) + "\n")
+    print(json.dumps(scores, indent=2))
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--experiment", default="oasis3_t1_atlas")
+    parser.add_argument("--output", type=Path, default=WORKSPACE / "scoring/scores.json")
+    parser.add_argument(
+        "--run",
+        action="append",
+        nargs=2,
+        metavar=("METHOD_NAME", "RUN_DIR"),
+        required=True,
+        help="Method name and directory containing artifacts.npz/metadata.json.",
+    )
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    run(parse_args())

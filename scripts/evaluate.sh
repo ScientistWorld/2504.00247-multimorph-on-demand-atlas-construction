@@ -26,5 +26,8 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+python eval/evaluate_atlas.py \
+  --experiment oasis3_t1_atlas \
+  --run identity_mean outputs/identity_baseline \
+  --run multimorph outputs/multimorph_demo \
+  --output scoring/scores.json

@@ -1,15 +1,13 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Evaluation reads saved artifacts only. It does not import or call the paper method.
 
-## Metrics
+Primary benefit metric:
+- `dice_transfer`: mean Dice overlap between each warped subject segmentation and the constructed atlas segmentation, averaged over non-background labels.
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+Constraint metrics:
+- `folds`: mean number of voxels per transform with negative Jacobian determinant, indicating topology-breaking local folding.
+- `centrality_x1e2`: mean squared group-average displacement field, multiplied by 100 to match the scale used in the paper's main tables. Lower values indicate a less biased central atlas.
+- `transform_count`: number of per-subject transforms produced. It is a hardware-independent proxy for computation scale, included instead of wall-clock runtime.
 
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The packaged executable experiment is `oasis3_t1_atlas`. It uses the released OASIS 3D demo group as a scaled real-data proxy for the paper's OASIS-3 T1-w atlas experiment. The reference file also records the paper's IXI generalization and OASIS-1 ablation numbers for context and future expansion.

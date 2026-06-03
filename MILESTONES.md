@@ -15,7 +15,11 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-03 00:00] - none
+- Read the paper and extracted datasets, model architecture, losses, metrics, baselines, and reported tables.
+- Cloned the official MultiMorph implementation and separated method code from downloaded model/data assets.
+- Implemented wrappers for the released method, a no-registration baseline, and a method-agnostic evaluator.
+- Prepared the first CPU smoke job; no milestone above `none` is claimed until the job completes successfully.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. First end-to-end reproduction job is being prepared.

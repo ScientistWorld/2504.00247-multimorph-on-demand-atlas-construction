@@ -17,4 +17,7 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python baseline/identity_atlas.py \
+  --release-root data/downloads/multimorph_release \
+  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --output-dir outputs/identity_baseline

@@ -16,4 +16,10 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch==2.3.1 \
+  torchvision==0.18.1 \
+  numpy==1.26.4 \
+  pandas==2.2.2 \
+  nibabel==5.2.1 \
+  einops==0.8.0

@@ -2,19 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified MultiMorph's core algorithm: GroupBlock feature sharing, centrality velocity subtraction, SVF integration, warping, and atlas averaging.
+- Cloned the authors' public implementation and packaged the released CVPR checkpoint plus OASIS 3D demo data under `data/downloads/`.
+- Added a method wrapper that runs the official `GroupNet3D` inference path and saves reusable artifacts.
+- Added a no-registration mean/mode atlas baseline and a method-agnostic evaluator for Dice transfer, folds, centrality, and transform count.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The next submitted CPU job will run `scripts/reproduce.sh` and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the first end-to-end job.
+- Inspect `scoring/scores.json` and compare against the paper's reported OASIS-3 T1-w metrics.
+- If the method runs but the scaled demo does not show an advantage over the identity baseline, diagnose preprocessing and metric details before claiming `core_claim`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- Full IXI/OASIS-3 reproduction would require much larger public datasets and preprocessing with ANTs/SynthStrip/SynthSeg. The current executable benchmark uses the authors' released real OASIS 3D demo data as a scaled proxy.
 
 ## Deviations from Paper
 
@@ -32,6 +37,5 @@
        - Wrote a generic model trained to approximate the method's outputs
          instead of implementing the method's computational steps
 
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Scale/data: the paper's primary experiments use hundreds of IXI and OASIS-3 volumes. This initial runnable reproduction uses the public release's four 3D OASIS demo volumes because they ship with the authors' checkpoint and can be evaluated quickly. The algorithm itself is not replaced.
+- Runtime metric: wall-clock construction time is not scored because hardware varies. `transform_count` is included as a machine-independent computation-scale proxy.

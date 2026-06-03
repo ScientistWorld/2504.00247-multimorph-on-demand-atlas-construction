@@ -10,5 +10,10 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/run_multimorph.py \
+  --release-root data/downloads/multimorph_release \
+  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --model-path data/downloads/multimorph_release/models/model_cvpr.pt \
+  --output-dir outputs/multimorph_demo
+
+bash scripts/evaluate.sh
