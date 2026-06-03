@@ -40,6 +40,7 @@
        - Replaced the paper's algorithm with a fundamentally different one
        - Wrote a generic model trained to approximate the method's outputs
          instead of implementing the method's computational steps
+-->
 
 - Scale/data: the paper's primary experiments use hundreds of IXI and OASIS-3 volumes. This initial runnable reproduction uses the public release's four 3D OASIS demo volumes because they ship with the authors' checkpoint and can be evaluated quickly. The algorithm itself is not replaced.
 - Runtime metric: wall-clock construction time is not scored because hardware varies. `transform_count` is included as a machine-independent computation-scale proxy.
