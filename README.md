@@ -2,7 +2,7 @@
 
 MultiMorph constructs group-specific brain MRI atlases in a single forward pass. Its core idea is a group-aware 3D UNet whose convolutional layers share mean feature summaries across all input subjects, followed by a centrality layer that forces the predicted velocity fields to have zero group mean.
 
-The paper reports better Dice alignment than ANTs SyGN, AtlasMorph, and Aladdin while maintaining low deformation folding and much lower atlas bias. This reproduction packages the authors' released code and checkpoint, adds a no-registration baseline, and evaluates atlas alignment, field regularity, and centrality on the released OASIS 3D demo data.
+The paper reports better Dice alignment than ANTs SyGN, AtlasMorph, and Aladdin while maintaining low deformation folding and much lower atlas bias. This reproduction packages the authors' released code and checkpoint, adds no-registration and optimization-based iterative baselines, and evaluates atlas alignment, split segmentation transfer, field regularity, centrality, and runtime diagnostics on the released OASIS 3D demo data.
 
 ---
 
@@ -38,15 +38,18 @@ Paper training details for the released model include Adam with learning rate `1
 
 Evaluation reads saved artifacts only. It does not import or call the paper method.
 
-Primary benefit metric:
-- `dice_transfer`: mean Dice overlap between each warped subject segmentation and the constructed atlas segmentation, averaged over non-background labels.
+Primary benefit metrics:
+- `split_dice_transfer`: mean Dice overlap between held-out warped subject segmentations and atlas labels built from the first half of warped subjects. This is the closest packaged analogue of the paper's segmentation-transfer protocol.
+- `dice_transfer`: mean Dice overlap between each warped subject segmentation and the constructed atlas segmentation, averaged over non-background labels. This is retained as an atlas-consistency diagnostic.
 
 Constraint metrics:
 - `folds`: mean number of voxels per transform with negative Jacobian determinant, indicating topology-breaking local folding.
 - `centrality_x1e2`: mean squared group-average displacement field, multiplied by 100 to match the scale used in the paper's main tables. Lower values indicate a less biased central atlas.
-- `transform_count`: number of per-subject transforms produced. It is a hardware-independent proxy for computation scale, included instead of wall-clock runtime.
+- `transform_count`: number of per-subject transforms produced.
+- `optimization_steps`: number of explicit optimization steps used by iterative baselines. It is a hardware-independent computation-scale proxy.
+- `construction_time_min`: observed runtime, reported only as a diagnostic with zero scoring coefficient because wall-clock time depends on hardware.
 
-The packaged executable experiment is `oasis3_t1_atlas`. It uses the released OASIS 3D demo group as a scaled real-data proxy for the paper's OASIS-3 T1-w atlas experiment. The reference file also records the paper's IXI generalization and OASIS-1 ablation numbers for context and future expansion.
+The packaged executable experiments are `oasis3_t1_atlas` and `subgroup_atlas_construction`. They use the released OASIS 3D demo group as scaled real-data proxies for the paper's larger OASIS-3 and subgroup experiments. The reference file also records the paper's IXI generalization and OASIS-1 ablation numbers for context and future expansion.
 
 ---
 
@@ -99,12 +102,30 @@ The packaged executable experiment is `oasis3_t1_atlas`. It uses the released OA
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.1h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-03 07:16] - method_runs
+- The released MultiMorph inference path executes end-to-end on the public OASIS 3D demo data.
+- Earlier scores showed strong Dice against an identity atlas baseline, but this is not enough to claim the paper's comparative core result.
+- Added an optimization-based iterative atlas baseline and split-transfer metric; the next compute job will determine whether the scaled benchmark supports `core_claim`.
+
+### [2026-06-03 07:33] - core_claim_plus
+- Job `e304fe33-778` completed the full scaled reproduction suite and regenerated `scoring/scores.json`.
+- On the real OASIS 3D demo atlas task, MultiMorph beat both identity and iterative atlas baselines on held-out split Dice transfer: `0.8430` vs `0.5689` and `0.7981`, with `0` folds and centrality `1.5085 x 1e-2`.
+- On the subgroup atlas construction setting, MultiMorph again beat both baselines on held-out split Dice transfer: `0.8269` vs `0.5810` and `0.7601`, with `0` folds and centrality `1.2547 x 1e-2`.
+- This restores `core_claim_plus` for a scaled real-data reproduction of the paper's central atlas-quality and flexible group-size claims. Full-scale speed claims and the full IXI/OASIS/baseline matrix remain unreproduced.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
