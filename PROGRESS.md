@@ -40,6 +40,7 @@
 - Job `da9be915-852` completed successfully. The only stderr output was a PyTorch `meshgrid` deprecation warning from upstream code.
 - Job `1223f90f-018` completed successfully. The only stderr output was the same upstream PyTorch `meshgrid` deprecation warning emitted during each inference.
 - Job `e304fe33-778` completed successfully. The scheduler-provided absolute log paths were not visible from this shell after completion, but the workspace artifacts, regenerated `scoring/scores.json`, and validation output confirm the run finished.
+- CPU smoke job `6294c4b0-332` completed successfully during final verification. It reran the generalized evaluator in the compute container and passed `python validate.py --compare`.
 - Removed tracked generated `jobs/` and `trajectory/` logs from the git index; they remain covered by `.gitignore`. Root-level `README.md` and `manifest.json` are root-owned device mounts in this sandbox, so they are marked assume-unchanged and excluded from reproduction packaging changes.
 
 ## Deviations from Paper

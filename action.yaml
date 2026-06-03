@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU smoke test for generalized evaluate.sh discovery path after final verification fixes."
+notes: "Final verification passed: generalized evaluator smoke-tested in the container, validation passes, and the workspace is ready for gym use."
