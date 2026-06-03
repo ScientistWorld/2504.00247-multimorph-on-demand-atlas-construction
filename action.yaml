@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
-milestone: none
-notes: "GPU smoke rerun after import-path fix: run baseline, official MultiMorph inference on released OASIS 3D demo data, evaluate Dice/folds/centrality, and validate scores."
+action: done
+milestone: core_claim
+notes: "Core claim reproduced: official MultiMorph 3D inference ran end-to-end on released OASIS demo data, scoring Dice 0.9065 versus identity baseline 0.7364 with zero folds and centrality 1.5085e-2."
