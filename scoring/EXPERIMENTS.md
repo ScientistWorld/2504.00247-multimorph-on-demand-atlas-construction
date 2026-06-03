@@ -2,9 +2,9 @@
 
 ## oasis3_t1_atlas
 
-This executable experiment checks whether a method can build a useful central atlas from a small group of real 3D brain MRI volumes. It measures anatomical label agreement after mapping subjects into atlas space, while also checking that the estimated transforms remain regular and central.
+This executable experiment checks whether a method can build a useful central atlas from a small group of real 3D brain MRI volumes. It measures held-out segmentation transfer and anatomical label agreement after mapping subjects into atlas space, while also checking that the estimated transforms remain regular and central.
 
-The included baseline constructs a mean image and voxelwise mode segmentation without registration. It verifies that the evaluator responds to output artifacts and provides a sanity check for the benefit of group registration.
+The included baselines construct a mean image without registration and run a scaled optimization-based iterative atlas builder. They verify that the evaluator responds to output artifacts and provide sanity checks for the benefit and cost of group registration.
 
 ## subgroup_atlas_construction
 

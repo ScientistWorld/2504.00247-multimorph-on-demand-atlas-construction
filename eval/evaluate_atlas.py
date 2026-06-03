@@ -37,6 +37,21 @@ def dice_to_atlas(warped_segmentations: np.ndarray, atlas_segmentation: np.ndarr
     return float(np.mean(scores)) if scores else 0.0
 
 
+def split_dice_transfer(warped_segmentations: np.ndarray) -> float:
+    """Dice from atlas labels built on one split to held-out warped labels."""
+    warped = np.asarray(warped_segmentations).squeeze()
+    if warped.ndim == 3:
+        return 0.0
+    midpoint = warped.shape[0] // 2
+    if midpoint == 0 or midpoint == warped.shape[0]:
+        return 0.0
+    train = warped[:midpoint].astype(int)
+    labels = np.unique(train)
+    counts = np.stack([(train == label).sum(axis=0) for label in labels], axis=0)
+    atlas_segmentation = labels[np.argmax(counts, axis=0)]
+    return dice_to_atlas(warped[midpoint:], atlas_segmentation)
+
+
 def jacobian_fold_count(displacement: np.ndarray) -> float:
     disp = np.asarray(displacement)
     if disp.size == 0:
@@ -81,9 +96,12 @@ def evaluate_run(run_dir: Path) -> dict[str, float]:
     metadata = json.loads((run_dir / "metadata.json").read_text())
     return {
         "dice_transfer": dice_to_atlas(artifacts["warped_segmentations"], artifacts["atlas_segmentation"]),
+        "split_dice_transfer": split_dice_transfer(artifacts["warped_segmentations"]),
         "folds": jacobian_fold_count(artifacts["displacement"]),
         "centrality_x1e2": centrality_x1e2(artifacts["displacement"]),
         "transform_count": float(metadata.get("transform_count", 0)),
+        "optimization_steps": float(metadata.get("optimization_steps", 0)),
+        "construction_time_min": float(metadata.get("elapsed_seconds", 0.0)) / 60.0,
     }
 
 

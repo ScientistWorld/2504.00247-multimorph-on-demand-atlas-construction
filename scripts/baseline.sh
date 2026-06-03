@@ -36,3 +36,28 @@ python baseline/identity_atlas.py \
   --output-dir outputs/identity_pair_23 \
   --offset 2 \
   --limit 2
+
+python baseline/iterative_atlas.py \
+  --release-root data/downloads/multimorph_release \
+  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --output-dir outputs/iterative_baseline \
+  --steps 80 \
+  --downsample 2
+
+python baseline/iterative_atlas.py \
+  --release-root data/downloads/multimorph_release \
+  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --output-dir outputs/iterative_pair_01 \
+  --offset 0 \
+  --limit 2 \
+  --steps 60 \
+  --downsample 2
+
+python baseline/iterative_atlas.py \
+  --release-root data/downloads/multimorph_release \
+  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --output-dir outputs/iterative_pair_23 \
+  --offset 2 \
+  --limit 2 \
+  --steps 60 \
+  --downsample 2

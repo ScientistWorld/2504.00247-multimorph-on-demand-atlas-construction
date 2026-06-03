@@ -3,55 +3,66 @@
     "ixi_t1_full_atlas": {
       "description": "Full held-out IXI T1-w atlas construction from Table 1. Runtime is omitted from scoring because wall-clock speed is hardware-dependent.",
       "weight": 0.30,
-      "primary_metric": "dice_transfer",
+      "primary_metric": "split_dice_transfer",
       "metrics": {
+        "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
         "dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
         "folds": {"higher_is_better": false, "coefficient": -0.4},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6},
-        "transform_count": {"higher_is_better": false, "coefficient": -0.2}
+        "transform_count": {"higher_is_better": false, "coefficient": -0.2},
+        "optimization_steps": {"higher_is_better": false, "coefficient": -0.2},
+        "construction_time_min": {"higher_is_better": false, "coefficient": 0.0}
       },
       "results": {
-        "ANTs": {"type": "baseline", "dice_transfer": 0.863, "folds": 524.2, "centrality_x1e2": 10.4},
-        "AtlasMorph": {"type": "baseline", "dice_transfer": 0.894, "folds": 47.9, "centrality_x1e2": 7.8},
-        "Aladdin": {"type": "baseline", "dice_transfer": 0.885, "folds": 0.0, "centrality_x1e2": 106.8},
-        "multimorph": {"type": "proposed", "dice_transfer": 0.913, "folds": 1.1, "centrality_x1e2": 1.4, "transform_count": 319},
+        "ANTs": {"type": "baseline", "split_dice_transfer": 0.863, "dice_transfer": 0.863, "folds": 524.2, "centrality_x1e2": 10.4, "construction_time_min": 4345.2},
+        "AtlasMorph": {"type": "baseline", "split_dice_transfer": 0.894, "dice_transfer": 0.894, "folds": 47.9, "centrality_x1e2": 7.8, "construction_time_min": 1141.5},
+        "Aladdin": {"type": "baseline", "split_dice_transfer": 0.885, "dice_transfer": 0.885, "folds": 0.0, "centrality_x1e2": 106.8, "construction_time_min": 325.2},
+        "multimorph": {"type": "proposed", "split_dice_transfer": 0.913, "dice_transfer": 0.913, "folds": 1.1, "centrality_x1e2": 1.4, "transform_count": 319, "optimization_steps": 0, "construction_time_min": 10.5},
         "identity_mean": {"type": "baseline"}
       }
     },
     "oasis3_t1_atlas": {
-      "description": "OASIS-3 T1-w atlas construction from Table 3; this reproduction runs the released OASIS 3D demo data with the same metrics.",
+      "description": "OASIS-3 T1-w atlas construction from Table 3. The executable benchmark is a scaled real-data proxy using the released OASIS 3D demo volumes.",
       "weight": 0.35,
-      "primary_metric": "dice_transfer",
+      "primary_metric": "split_dice_transfer",
       "metrics": {
+        "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
         "dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
         "folds": {"higher_is_better": false, "coefficient": -0.4},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6},
-        "transform_count": {"higher_is_better": false, "coefficient": -0.2}
+        "transform_count": {"higher_is_better": false, "coefficient": -0.2},
+        "optimization_steps": {"higher_is_better": false, "coefficient": -0.2},
+        "construction_time_min": {"higher_is_better": false, "coefficient": 0.0}
       },
       "results": {
-        "ANTs": {"type": "baseline", "dice_transfer": 0.886, "folds": 765.0, "centrality_x1e2": 9.5},
-        "AtlasMorph": {"type": "baseline", "dice_transfer": 0.881, "folds": 50.2, "centrality_x1e2": 8.0},
-        "Aladdin": {"type": "baseline", "dice_transfer": 0.878, "folds": 0.0, "centrality_x1e2": 175.9},
-        "multimorph": {"type": "proposed", "dice_transfer": 0.910, "folds": 1.2, "centrality_x1e2": 1.5, "transform_count": 212},
-        "identity_mean": {"type": "baseline"}
+        "ANTs": {"type": "baseline", "split_dice_transfer": 0.886, "dice_transfer": 0.886, "folds": 765.0, "centrality_x1e2": 9.5, "construction_time_min": 2858.0},
+        "AtlasMorph": {"type": "baseline", "split_dice_transfer": 0.881, "dice_transfer": 0.881, "folds": 50.2, "centrality_x1e2": 8.0, "construction_time_min": 688.0},
+        "Aladdin": {"type": "baseline", "split_dice_transfer": 0.878, "dice_transfer": 0.878, "folds": 0.0, "centrality_x1e2": 175.9, "construction_time_min": 277.0},
+        "multimorph": {"type": "proposed", "split_dice_transfer": 0.910, "dice_transfer": 0.910, "folds": 1.2, "centrality_x1e2": 1.5, "transform_count": 212, "optimization_steps": 0, "construction_time_min": 5.9},
+        "identity_mean": {"type": "baseline"},
+        "iterative_atlas": {"type": "baseline"}
       }
     },
     "subgroup_atlas_construction": {
       "description": "Subgroup atlas construction from Table 2, averaged over population subgroup sizes. The executable reproduction uses two disjoint two-volume OASIS demo subgroups as a scaled flexible-input check.",
       "weight": 0.15,
-      "primary_metric": "dice_transfer",
+      "primary_metric": "split_dice_transfer",
       "metrics": {
+        "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
         "dice_transfer": {"higher_is_better": true, "coefficient": 1.0},
         "folds": {"higher_is_better": false, "coefficient": -0.4},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6},
-        "transform_count": {"higher_is_better": false, "coefficient": -0.2}
+        "transform_count": {"higher_is_better": false, "coefficient": -0.2},
+        "optimization_steps": {"higher_is_better": false, "coefficient": -0.2},
+        "construction_time_min": {"higher_is_better": false, "coefficient": 0.0}
       },
       "results": {
-        "ANTs": {"type": "baseline", "dice_transfer": 0.875, "folds": 447.0, "centrality_x1e2": 8.7},
-        "AtlasMorph": {"type": "baseline", "dice_transfer": 0.893, "folds": 50.0, "centrality_x1e2": 9.7},
-        "Aladdin": {"type": "baseline", "dice_transfer": 0.877, "folds": 0.0, "centrality_x1e2": 173.0},
-        "multimorph": {"type": "proposed", "dice_transfer": 0.904, "folds": 1.3, "centrality_x1e2": 1.4, "transform_count": 60},
-        "identity_mean": {"type": "baseline"}
+        "ANTs": {"type": "baseline", "split_dice_transfer": 0.875, "dice_transfer": 0.875, "folds": 447.0, "centrality_x1e2": 8.7, "construction_time_min": 436.0},
+        "AtlasMorph": {"type": "baseline", "split_dice_transfer": 0.893, "dice_transfer": 0.893, "folds": 50.0, "centrality_x1e2": 9.7, "construction_time_min": 17.0},
+        "Aladdin": {"type": "baseline", "split_dice_transfer": 0.877, "dice_transfer": 0.877, "folds": 0.0, "centrality_x1e2": 173.0, "construction_time_min": 12.0},
+        "multimorph": {"type": "proposed", "split_dice_transfer": 0.904, "dice_transfer": 0.904, "folds": 1.3, "centrality_x1e2": 1.4, "optimization_steps": 0, "construction_time_min": 1.5},
+        "identity_mean": {"type": "baseline"},
+        "iterative_atlas": {"type": "baseline"}
       }
     },
     "oasis1_ablation_components": {

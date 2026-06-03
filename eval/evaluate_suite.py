@@ -24,6 +24,7 @@ def main() -> None:
             "oasis3_t1_atlas": {
                 "results": {
                     "identity_mean": evaluate_run(WORKSPACE / "outputs/identity_baseline"),
+                    "iterative_atlas": evaluate_run(WORKSPACE / "outputs/iterative_baseline"),
                     "multimorph": evaluate_run(WORKSPACE / "outputs/multimorph_demo"),
                 }
             },
@@ -33,6 +34,12 @@ def main() -> None:
                         [
                             WORKSPACE / "outputs/identity_pair_01",
                             WORKSPACE / "outputs/identity_pair_23",
+                        ]
+                    ),
+                    "iterative_atlas": average_runs(
+                        [
+                            WORKSPACE / "outputs/iterative_pair_01",
+                            WORKSPACE / "outputs/iterative_pair_23",
                         ]
                     ),
                     "multimorph": average_runs(

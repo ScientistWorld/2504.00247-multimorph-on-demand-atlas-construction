@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 WORKSPACE = Path(__file__).resolve().parents[1]
@@ -31,6 +32,7 @@ def _resolve_csv(csv_path: Path, release_root: Path) -> pd.DataFrame:
 
 
 def run(args: argparse.Namespace) -> None:
+    start = time.perf_counter()
     release_root = args.release_root.resolve()
     csv_data = _resolve_csv(args.csv_path.resolve(), release_root)
     if args.offset:
@@ -76,6 +78,8 @@ def run(args: argparse.Namespace) -> None:
         "limit": args.limit,
         "image_shape": list(map(int, image_tensor.shape[-3:])),
         "transform_count": 0,
+        "optimization_steps": 0,
+        "elapsed_seconds": time.perf_counter() - start,
     }
     (output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(json.dumps(metadata, indent=2))
