@@ -9,7 +9,8 @@
 
 ## Results
 
-- No reproduced scores yet. The next submitted CPU job will run `scripts/reproduce.sh` and write `scoring/scores.json`.
+- No reproduced scores yet. CPU job `c61090d8-71e` failed before method execution because Python entry points launched by file path could not import the workspace `eval` package.
+- Patched the Python entry points and scripts to put `/home/user` on `PYTHONPATH`; the next submitted CPU job will rerun `scripts/reproduce.sh` and write `scoring/scores.json`.
 
 ## Remaining
 
@@ -20,6 +21,7 @@
 ## Issues
 
 - Full IXI/OASIS-3 reproduction would require much larger public datasets and preprocessing with ANTs/SynthStrip/SynthSeg. The current executable benchmark uses the authors' released real OASIS 3D demo data as a scaled proxy.
+- Job `c61090d8-71e` exposed a script packaging bug (`ModuleNotFoundError: No module named 'eval'`) before any algorithmic computation. This has been fixed by making the entry points importable from the workspace root.
 
 ## Deviations from Paper
 

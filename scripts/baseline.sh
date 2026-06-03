@@ -16,6 +16,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 python baseline/identity_atlas.py \
   --release-root data/downloads/multimorph_release \

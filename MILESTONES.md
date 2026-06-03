@@ -21,5 +21,10 @@
 - Implemented wrappers for the released method, a no-registration baseline, and a method-agnostic evaluator.
 - Prepared the first CPU smoke job; no milestone above `none` is claimed until the job completes successfully.
 
+### [2026-06-03 06:59] - none
+- Reviewed failed CPU job `c61090d8-71e`.
+- The job exited before the method ran because file-path Python execution did not include the workspace root on `sys.path`.
+- Patched script and Python entry-point imports; milestone remains `none` pending a successful rerun.
+
 ## Stop Justification
-- Not stopped. First end-to-end reproduction job is being prepared.
+- Not stopped. A packaging/import failure was fixed and the end-to-end reproduction job is being resubmitted.

@@ -5,7 +5,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
+
+WORKSPACE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WORKSPACE))
 
 import nibabel as nib
 import numpy as np
@@ -13,9 +17,6 @@ import pandas as pd
 import torch
 
 from eval.common import clip_unit, load_reoriented_ras, pad_to_divisible
-
-
-WORKSPACE = Path(__file__).resolve().parents[1]
 
 
 def _resolve_csv(csv_path: Path, release_root: Path) -> pd.DataFrame:

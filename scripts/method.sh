@@ -9,6 +9,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 python method/run_multimorph.py \
   --release-root data/downloads/multimorph_release \
