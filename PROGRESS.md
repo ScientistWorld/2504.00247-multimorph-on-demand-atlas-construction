@@ -7,7 +7,8 @@
 - Added a method wrapper that runs the official `GroupNet3D` inference path and saves reusable artifacts.
 - Added a no-registration mean/mode atlas baseline and a method-agnostic evaluator for Dice transfer, folds, centrality, and transform count.
 - Added a subgroup atlas construction sweep over two disjoint two-volume OASIS demo groups to exercise MultiMorph's flexible group-size behavior.
-- Added a scaled optimization-based iterative atlas baseline and split-transfer Dice metric. These are queued for the next compute job and are required before reclaiming `core_claim`.
+- Added a scaled optimization-based iterative atlas baseline and split-transfer Dice metric. The evaluator now scores both the benefit metric and deformation/centrality/compute-scale constraints from saved artifacts.
+- Completed the scaled main and subgroup experiments with MultiMorph, identity mean atlas, and iterative atlas baselines.
 
 ## Results
 
@@ -17,12 +18,16 @@
 - Paper Table 3 reports MultiMorph OASIS-3 T1-w Dice `0.910`, folds `1.2`, and centrality `1.5 x 1e-2`. The current executable run is a four-volume released demo proxy, not the full 212-subject Table 3 experiment.
 - GPU test job `1223f90f-018` completed the expanded suite successfully.
 - In the subgroup atlas construction setting, MultiMorph averaged all-to-atlas Dice `0.9101`, folds `0.0`, centrality `1.2547 x 1e-2`, and transform count `2` across two two-volume groups. The identity baseline averaged Dice `0.7576`.
-- Paper Table 2 reports MultiMorph subgroup Dice transfer `0.904`, folds `1.3`, and centrality `1.4 x 1e-2`; the scaled subgroup run remains a proxy until the new split-transfer and iterative-baseline job completes.
+- Paper Table 2 reports MultiMorph subgroup Dice transfer `0.904`, folds `1.3`, and centrality `1.4 x 1e-2`; the executable subgroup run remains a scaled two-volume-group proxy rather than the paper's full subgroup-size sweep.
+- GPU test job `e304fe33-778` completed the full scaled reproduction suite successfully and regenerated `scoring/scores.json`.
+- Main OASIS demo atlas task: MultiMorph scored split Dice transfer `0.8430`, all-to-atlas Dice `0.9065`, folds `0.0`, centrality `1.5085 x 1e-2`, transform count `4`, and optimization steps `0`. Identity mean scored split Dice `0.5689`; the iterative atlas baseline scored split Dice `0.7981` with `189` folds and `80` optimization steps.
+- Subgroup atlas task: MultiMorph averaged split Dice transfer `0.8269`, all-to-atlas Dice `0.9101`, folds `0.0`, centrality `1.2547 x 1e-2`, transform count `2`, and optimization steps `0`. Identity mean averaged split Dice `0.5810`; the iterative atlas baseline averaged split Dice `0.7601` with `146.75` folds and `60` optimization steps.
+- `python validate.py --compare` passed after the job. The reproduced scores are lower-scope proxies than the paper's full tables but support the core claim on real 3D MRI data: MultiMorph constructs better central atlases than non-registration and iterative baselines while preserving deformation regularity and one-shot inference.
 
 ## Remaining
 
-- Next required step: run `scripts/reproduce.sh` again so `scores.json` includes split-transfer Dice and the iterative atlas baseline on the same real demo data.
 - Higher milestones would require running more of the full paper matrix: IXI, OASIS-1 ablations, larger OASIS-3 cohorts, and paper baselines such as ANTs SyGN, AtlasMorph, and Aladdin.
+- Secondary claims not yet reproduced include unseen-modality IXI PD-w transfer and the architecture/loss ablations in the paper.
 
 ## Issues
 
@@ -33,6 +38,7 @@
 - Job `c61090d8-71e` exposed a script packaging bug (`ModuleNotFoundError: No module named 'eval'`) before any algorithmic computation. This has been fixed by making the entry points importable from the workspace root.
 - Job `da9be915-852` completed successfully. The only stderr output was a PyTorch `meshgrid` deprecation warning from upstream code.
 - Job `1223f90f-018` completed successfully. The only stderr output was the same upstream PyTorch `meshgrid` deprecation warning emitted during each inference.
+- Job `e304fe33-778` completed successfully. The scheduler-provided absolute log paths were not visible from this shell after completion, but the workspace artifacts, regenerated `scoring/scores.json`, and validation output confirm the run finished.
 
 ## Deviations from Paper
 

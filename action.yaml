@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: true
-milestone: method_runs
-notes: "Run baseline + MultiMorph + evaluation with the new iterative atlas baseline and split-transfer Dice metric to test whether the scaled benchmark supports core_claim."
+milestone: core_claim_plus
+notes: "Job e304fe33-778 validated the scaled real-data main and subgroup reproduction: MultiMorph beats identity and iterative atlas baselines on split Dice while preserving folds/centrality constraints. Full IXI/OASIS-scale and secondary ablation results remain future work."
