@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "arxiv_id": "2504.00247",
+    "title": "MultiMorph: On-demand Atlas Construction",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-medical-imaging",
+      "area-medical-imaging",
+      "category-registration",
+      "method-deep-learning-registration",
+      "secondary-domain-cv",
+      "secondary-area-medical-vision",
+      "secondary-category-atlas-construction",
+      "secondary-method-group-registration",
+      "selection-category-vision-restoration"
+    ]
+  },
+  "reproduction": {
+    "milestone": "core_claim",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.017,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.017,
+    "total_gpu_hours_used": 0.017,
+    "current_iteration_cpu_hours_used": 0.024,
+    "total_cpu_hours_used": 0.024,
+    "gpu_budget": 30,
+    "duration_sec": 1136.2,
+    "cost_usd": null,
+    "input_tokens": 3492633,
+    "output_tokens": 27648,
+    "cached_input_tokens": 3206272,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 3492633,
+    "num_turns": 107,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 619.9326150417328,
+      "building": 0.07628035545349121,
+      "installing": 276.5139820575714,
+      "waiting": 131.9351282119751
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780469119.1728508,
+      "finished_at": 1780470255.3629098,
+      "duration_sec": 1136.2,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.017,
+      "total_gpu_hours_used": 0.017,
+      "cpu_hours_used": 0.024,
+      "time_breakdown": {
+        "working": 619.9326150417328,
+        "building": 0.07628035545349121,
+        "installing": 276.5139820575714,
+        "waiting": 131.9351282119751
+      },
+      "cost_usd": null,
+      "input_tokens": 3492633,
+      "output_tokens": 27648,
+      "cached_input_tokens": 3206272,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 3492633,
+      "num_turns": 107,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 96,
+        "file_edit": 11
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "c61090d8-71e",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "3d0cc35b",
+          "status": "failed",
+          "returncode": 1,
+          "duration_sec": 24.9,
+          "submitted_at": 1780469886.6128397,
+          "started_at": 1780469888.3607945,
+          "completed_at": 1780469913.2760224
+        },
+        {
+          "run_id": "da9be915-852",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 1,
+          "num_cpus": 1,
+          "resource": "ailab-1",
+          "hive_job_id": "dccfa995",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 60.0,
+          "submitted_at": 1780470045.8199842,
+          "started_at": 1780470093.3502543,
+          "completed_at": 1780470153.3820925
+        }
+      ],
+      "progress_log": "### [2026-06-03 00:00] - none\n- Read the paper and extracted datasets, model architecture, losses, metrics, baselines, and reported tables.\n- Cloned the official MultiMorph implementation and separated method code from downloaded model/data assets.\n- Implemented wrappers for the released method, a no-registration baseline, and a method-agnostic evaluator.\n- Prepared the first CPU smoke job; no milestone above `none` is claimed until the job completes successfully.\n\n### [2026-06-03 06:59] - none\n- Reviewed failed CPU job `c61090d8-71e`.\n- The job exited before the method ran because file-path Python execution did not include the workspace root on `sys.path`.\n- Patched script and Python entry-point imports; milestone remains `none` pending a successful rerun.\n\n### [2026-06-03 07:03] - core_claim\n- GPU test job `da9be915-852` ran the official MultiMorph inference path end-to-end on the released OASIS 3D demo data.\n- MultiMorph achieved Dice transfer `0.9065` versus the no-registration identity baseline at `0.7364`.\n- Constraint metrics were also satisfied in the scaled run: folds `0.0` and centrality `1.5085 x 1e-2`, matching the paper's centrality scale.\n- `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `validate.py --compare` completed successfully."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}

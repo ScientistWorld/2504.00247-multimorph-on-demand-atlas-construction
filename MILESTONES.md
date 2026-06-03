@@ -33,4 +33,4 @@
 - `scripts/reproduce.sh`, `scripts/evaluate.sh`, and `validate.py --compare` completed successfully.
 
 ## Stop Justification
-- Stopping at `core_claim`. The actual paper method is implemented via the authors' released 3D GroupNet/MultiMorph code and checkpoint, runs end-to-end, and demonstrates the central claim on real released OASIS demo data. Higher milestones would require broader dataset preprocessing and reproducing the full table/ablation matrix.
+- Completed at milestone `core_claim`.
