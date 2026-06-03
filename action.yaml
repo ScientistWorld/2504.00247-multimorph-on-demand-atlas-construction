@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Artifact-level train/test split: full-atlas subject halves and subgroup pair split; 7 train metrics, 7 test metrics per executable experiment; scripts written, scores produced later."
