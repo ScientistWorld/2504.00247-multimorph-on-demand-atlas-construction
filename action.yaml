@@ -1,5 +1,5 @@
 action: submit
-gpus: 0
+gpus: 1
 test: true
 milestone: none
-notes: "CPU smoke job: run the no-registration baseline, official MultiMorph inference on released OASIS 3D demo data, evaluate Dice/folds/centrality, and validate scores."
+notes: "GPU smoke rerun after import-path fix: run baseline, official MultiMorph inference on released OASIS 3D demo data, evaluate Dice/folds/centrality, and validate scores."
