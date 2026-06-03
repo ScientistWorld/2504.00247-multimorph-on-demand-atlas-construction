@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rerun split evaluation after fixing transform_count, centrality, and saturated label-count scoring."
+notes: "Subject-half full-atlas split plus disjoint subgroup-pair split; 60 train values, 60 test values; multimorph primary metrics differ by <=0.0022 between train/test while identity gap is larger; reporting-only label counts remain saturated at 31."
