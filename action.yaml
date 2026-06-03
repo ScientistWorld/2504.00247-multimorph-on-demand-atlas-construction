@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Finished at core_claim_plus. scripts/run.sh replays reproduce.sh, validate.py --compare passes, and packaging audit found no reproduction-blocking issues."
+notes: "CPU smoke test for generalized evaluate.sh discovery path after final verification fixes."

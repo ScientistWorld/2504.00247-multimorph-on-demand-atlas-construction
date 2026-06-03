@@ -1,6 +1,6 @@
 # Evaluation
 
-Evaluation reads saved artifacts only. It does not import or call the paper method.
+Evaluation reads saved artifacts only. It does not import or call any atlas-construction method.
 
 Primary benefit metrics:
 - `split_dice_transfer`: mean Dice overlap between held-out warped subject segmentations and atlas labels built from the first half of warped subjects. This is the closest packaged analogue of the paper's segmentation-transfer protocol.

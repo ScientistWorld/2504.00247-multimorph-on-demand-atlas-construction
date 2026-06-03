@@ -16,4 +16,4 @@ Paper reference experiment for held-out IXI T1-w generalization. It is recorded 
 
 ## oasis1_ablation_components
 
-Paper reference ablation showing that centrality, group interaction, and segmentation supervision affect atlas quality and constraints. It is recorded for future expansion.
+Paper reference ablation showing that alternative design choices affect atlas quality and deformation constraints. It is recorded for future expansion but is not run by the current lightweight reproduction.
