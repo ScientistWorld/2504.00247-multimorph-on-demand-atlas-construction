@@ -29,6 +29,7 @@
 - Full IXI/OASIS-3 reproduction would require much larger public datasets and preprocessing with ANTs/SynthStrip/SynthSeg. The current executable benchmark uses the authors' released real OASIS 3D demo data as a scaled proxy.
 - The current benchmark does not execute IXI PD-w unseen-modality generalization or the full paper baseline matrix.
 - The old all-to-atlas Dice metric used atlas labels built from the same warped subjects. `split_dice_transfer` has been added to better match the paper's segmentation-transfer protocol.
+- Fixed the pending split-transfer evaluator so held-out labels do not affect the scored label set, and fixed the iterative baseline atlas artifacts to follow the same 5D shape contract as the other methods.
 - Job `c61090d8-71e` exposed a script packaging bug (`ModuleNotFoundError: No module named 'eval'`) before any algorithmic computation. This has been fixed by making the entry points importable from the workspace root.
 - Job `da9be915-852` completed successfully. The only stderr output was a PyTorch `meshgrid` deprecation warning from upstream code.
 - Job `1223f90f-018` completed successfully. The only stderr output was the same upstream PyTorch `meshgrid` deprecation warning emitted during each inference.

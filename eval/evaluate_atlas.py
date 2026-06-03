@@ -14,15 +14,50 @@ sys.path.insert(0, str(WORKSPACE))
 import numpy as np
 
 
-def dice_to_atlas(warped_segmentations: np.ndarray, atlas_segmentation: np.ndarray) -> float:
-    warped = np.asarray(warped_segmentations).squeeze()
-    atlas = np.asarray(atlas_segmentation).squeeze()
-    if warped.ndim == 3:
+def _normalize_warped_segmentations(warped_segmentations: np.ndarray) -> np.ndarray:
+    warped = np.asarray(warped_segmentations)
+    if warped.ndim == 6 and warped.shape[0] == 1 and warped.shape[2] == 1:
+        warped = warped[0, :, 0]
+    elif warped.ndim == 5 and warped.shape[1] == 1:
+        warped = warped[:, 0]
+    elif warped.ndim == 4:
+        pass
+    elif warped.ndim == 3:
         warped = warped[None, ...]
-    if atlas.ndim == 4:
-        atlas = atlas.squeeze(0)
-    labels = sorted(set(np.unique(warped).astype(int).tolist()) | set(np.unique(atlas).astype(int).tolist()))
-    labels = [label for label in labels if label != 0]
+    else:
+        raise ValueError(f"expected warped segmentations as (G,1,H,W,D), got {warped.shape}")
+    if warped.ndim != 4:
+        raise ValueError(f"expected normalized warped segmentations as (G,H,W,D), got {warped.shape}")
+    return warped.astype(int, copy=False)
+
+
+def _normalize_atlas_segmentation(atlas_segmentation: np.ndarray) -> np.ndarray:
+    atlas = np.asarray(atlas_segmentation)
+    if atlas.ndim == 6 and atlas.shape[0] == 1 and atlas.shape[1] == 1 and atlas.shape[2] == 1:
+        atlas = atlas[0, 0, 0]
+    elif atlas.ndim == 5 and atlas.shape[0] == 1 and atlas.shape[1] == 1:
+        atlas = atlas[0, 0]
+    elif atlas.ndim == 4 and atlas.shape[0] == 1:
+        atlas = atlas[0]
+    elif atlas.ndim == 3:
+        pass
+    else:
+        raise ValueError(f"expected atlas segmentation as (1,1,H,W,D) or (H,W,D), got {atlas.shape}")
+    if atlas.ndim != 3:
+        raise ValueError(f"expected normalized atlas segmentation as (H,W,D), got {atlas.shape}")
+    return atlas.astype(int, copy=False)
+
+
+def _dice_to_atlas_with_labels(
+    warped_segmentations: np.ndarray,
+    atlas_segmentation: np.ndarray,
+    labels: list[int] | None = None,
+) -> float:
+    warped = _normalize_warped_segmentations(warped_segmentations)
+    atlas = _normalize_atlas_segmentation(atlas_segmentation)
+    if labels is None:
+        labels = sorted(set(np.unique(warped).tolist()) | set(np.unique(atlas).tolist()))
+    labels = [int(label) for label in labels if int(label) != 0]
     scores = []
     for subject in warped:
         subject_scores = []
@@ -37,19 +72,25 @@ def dice_to_atlas(warped_segmentations: np.ndarray, atlas_segmentation: np.ndarr
     return float(np.mean(scores)) if scores else 0.0
 
 
+def dice_to_atlas(warped_segmentations: np.ndarray, atlas_segmentation: np.ndarray) -> float:
+    return _dice_to_atlas_with_labels(warped_segmentations, atlas_segmentation)
+
+
 def split_dice_transfer(warped_segmentations: np.ndarray) -> float:
     """Dice from atlas labels built on one split to held-out warped labels."""
-    warped = np.asarray(warped_segmentations).squeeze()
-    if warped.ndim == 3:
-        return 0.0
+    warped = _normalize_warped_segmentations(warped_segmentations)
     midpoint = warped.shape[0] // 2
     if midpoint == 0 or midpoint == warped.shape[0]:
         return 0.0
-    train = warped[:midpoint].astype(int)
+    train = warped[:midpoint]
     labels = np.unique(train)
     counts = np.stack([(train == label).sum(axis=0) for label in labels], axis=0)
     atlas_segmentation = labels[np.argmax(counts, axis=0)]
-    return dice_to_atlas(warped[midpoint:], atlas_segmentation)
+    return _dice_to_atlas_with_labels(
+        warped[midpoint:],
+        atlas_segmentation,
+        labels=[int(label) for label in labels if int(label) != 0],
+    )
 
 
 def jacobian_fold_count(displacement: np.ndarray) -> float:

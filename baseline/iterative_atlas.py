@@ -168,8 +168,8 @@ def run(args: argparse.Namespace) -> None:
 
     warped_images = warp_tensor(images, displacement, mode="bilinear")
     warped_segmentations = warp_tensor(segmentations, displacement, mode="nearest")
-    atlas = warped_images.mean(dim=0, keepdim=True).unsqueeze(0)
-    atlas_segmentation = torch.mode(warped_segmentations, dim=0, keepdim=True).values.unsqueeze(0)
+    atlas = warped_images.mean(dim=0, keepdim=True)
+    atlas_segmentation = torch.mode(warped_segmentations, dim=0, keepdim=True).values
 
     np.savez_compressed(
         output_dir / "artifacts.npz",
