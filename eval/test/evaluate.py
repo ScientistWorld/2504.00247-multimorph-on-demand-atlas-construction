@@ -154,6 +154,29 @@ def atlas_label_count(atlas_segmentation: np.ndarray) -> float:
     return float(nonbackground_label_count(normalize_atlas_segmentation(atlas_segmentation)))
 
 
+def label_volume_similarity(warped_segmentations: np.ndarray, atlas_segmentation: np.ndarray) -> float:
+    warped = normalize_warped_segmentations(warped_segmentations)
+    atlas = normalize_atlas_segmentation(atlas_segmentation)
+    labels = [int(label) for label in sorted(set(np.unique(warped).tolist()) | set(np.unique(atlas).tolist())) if int(label) != 0]
+    if not labels:
+        return 0.0
+
+    atlas_volumes = np.array([np.sum(atlas == label) for label in labels], dtype=np.float64)
+    if float(atlas_volumes.sum()) <= 0.0:
+        return 0.0
+    atlas_distribution = atlas_volumes / atlas_volumes.sum()
+
+    similarities = []
+    for subject in warped:
+        subject_volumes = np.array([np.sum(subject == label) for label in labels], dtype=np.float64)
+        if float(subject_volumes.sum()) <= 0.0:
+            similarities.append(0.0)
+            continue
+        subject_distribution = subject_volumes / subject_volumes.sum()
+        similarities.append(1.0 - 0.5 * float(np.abs(subject_distribution - atlas_distribution).sum()))
+    return float(np.mean(similarities)) if similarities else 0.0
+
+
 def load_metadata(run_dir: Path) -> dict:
     return json.loads((run_dir / "metadata.json").read_text())
 
@@ -263,11 +286,12 @@ def evaluate_run(run_dir: Path, indices: list[int] | None = None) -> dict[str, f
     return {
         "dice_transfer": dice_to_atlas_with_labels(warped, artifacts["atlas_segmentation"]),
         "split_dice_transfer": split_dice_transfer(warped),
+        "label_volume_similarity": label_volume_similarity(warped, artifacts["atlas_segmentation"]),
         "subject_label_count": subject_label_count(warped),
         "atlas_label_count": atlas_label_count(artifacts["atlas_segmentation"]),
         "folds": jacobian_fold_count(disp),
-        "centrality_x1e2": centrality_x1e2(disp),
-        "transform_count": float(metadata.get("transform_count", 0.0)) * fraction,
+        "centrality_x1e2": centrality_x1e2(disp_all),
+        "transform_count": float(metadata.get("transform_count", 0.0)),
         "optimization_steps": float(metadata.get("optimization_steps", 0.0)),
         "construction_time_min": (float(metadata.get("elapsed_seconds", 0.0)) * fraction) / 60.0,
     }

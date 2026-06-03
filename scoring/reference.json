@@ -28,8 +28,9 @@
       "metrics": {
         "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped group to the remaining subjects."},
         "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement between warped subjects and the constructed atlas segmentation."},
-        "subject_label_count": {"higher_is_better": true, "coefficient": 0.3, "description": "Average number of non-background labels preserved per warped subject, catching collapsed-label shortcuts."},
-        "atlas_label_count": {"higher_is_better": true, "coefficient": 0.2, "description": "Number of non-background labels present in the atlas segmentation, catching degenerate single-label atlases."},
+        "label_volume_similarity": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity between atlas and subject non-background label-volume distributions, catching collapsed or anatomically imbalanced label shortcuts."},
+        "subject_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels preserved per warped subject."},
+        "atlas_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels present in the atlas segmentation."},
         "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
         "transform_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Number of subject transforms used, discouraging brute-force construction."},
@@ -52,8 +53,9 @@
       "metrics": {
         "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped subgroup to the remaining subjects."},
         "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement between warped subgroup subjects and the constructed atlas segmentation."},
-        "subject_label_count": {"higher_is_better": true, "coefficient": 0.3, "description": "Average number of non-background labels preserved per warped subject, catching collapsed-label shortcuts."},
-        "atlas_label_count": {"higher_is_better": true, "coefficient": 0.2, "description": "Number of non-background labels present in the atlas segmentation, catching degenerate single-label atlases."},
+        "label_volume_similarity": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity between atlas and subgroup subject non-background label-volume distributions, catching collapsed or anatomically imbalanced label shortcuts."},
+        "subject_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels preserved per warped subject."},
+        "atlas_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels present in the atlas segmentation."},
         "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
         "transform_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Number of subject transforms used, discouraging brute-force construction."},
