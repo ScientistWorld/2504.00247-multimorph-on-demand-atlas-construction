@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "oasis3_t1_atlas": {
+      "results": {
+        "identity_mean": {
+          "dice_transfer": 0.7364236118406888,
+          "folds": 0.0,
+          "centrality_x1e2": 0.0,
+          "transform_count": 0.0
+        },
+        "multimorph": {
+          "dice_transfer": 0.9064826814568863,
+          "folds": 0.0,
+          "centrality_x1e2": 1.5085146762430668,
+          "transform_count": 4.0
+        }
+      }
+    }
+  }
+}
