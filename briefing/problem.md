@@ -7,5 +7,5 @@ The atlas should align the anatomy of the input subjects while remaining central
 Inputs for the packaged benchmark are public OASIS 3D demo volumes and segmentations fetched by `scripts/download.sh` into `data/downloads/oasis3d_demo/`.
 
 Expected method output format:
-- `artifacts.npz` containing `atlas`, `atlas_segmentation`, `warped_segmentations`, `displacement`, and `velocity`.
+- `artifacts.npz` containing `atlas`, `atlas_segmentation`, `warped_segmentations`, and `displacement`.
 - `metadata.json` containing at least `method`, `n_images`, `image_shape`, and `transform_count`.

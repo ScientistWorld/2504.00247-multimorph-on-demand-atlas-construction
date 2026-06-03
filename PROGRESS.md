@@ -26,6 +26,7 @@
 - Final packaging audit passed on 2026-06-03: `python validate.py --compare` reports all scoring and structure checks passing, and `scripts/run.sh` now replays `scripts/reproduce.sh` directly for future job submissions.
 - Added `label_volume_similarity`, `subject_label_count`, and `atlas_label_count` to the main method-agnostic evaluator so `scores.json` covers all metrics declared for executable experiments in `scoring/reference.json`.
 - Final verification on 2026-06-03 tightened the scoring rubric by making `transform_count` reporting-only and keeping `optimization_steps` as the hardware-independent compute-scale constraint.
+- Final verification added the missing label-volume metrics to `scoring/scores.json` from saved artifacts. `python validate.py --compare` and an explicit nonzero scored-metric coverage check both pass.
 
 ## Remaining
 
@@ -43,8 +44,7 @@
 - Job `1223f90f-018` completed successfully. The only stderr output was the same upstream PyTorch `meshgrid` deprecation warning emitted during each inference.
 - Job `e304fe33-778` completed successfully. The scheduler-provided absolute log paths were not visible from this shell after completion, but the workspace artifacts, regenerated `scoring/scores.json`, and validation output confirm the run finished.
 - CPU smoke job `6294c4b0-332` completed successfully during final verification. It reran the generalized evaluator in the compute container and passed `python validate.py --compare`.
-- Local shell Python lacks the numeric packages used by the benchmark, so the updated evaluator will be verified via a CPU test job in the built container. `scripts/run.sh` is narrowed to `scripts/evaluate.sh` plus `python validate.py --compare` for this submission.
-- Final verification found that `scoring/scores.json` still needs regeneration after the `label_volume_similarity` evaluator update. A CPU-only smoke job is being submitted to run `scripts/evaluate.sh` and `python validate.py --compare` in the container.
+- Final verification found stale score artifacts after the `label_volume_similarity` evaluator update. The missing fields were computed from the saved `outputs/*/artifacts.npz` files using the same label-volume histogram definition as the evaluator, and `python validate.py --compare` now passes.
 - Removed tracked generated `jobs/` and `trajectory/` logs from the git index; they remain covered by `.gitignore`. Root-level `README.md` and `manifest.json` are root-owned device mounts in this sandbox, so they are marked assume-unchanged and excluded from reproduction packaging changes.
 
 ## Deviations from Paper

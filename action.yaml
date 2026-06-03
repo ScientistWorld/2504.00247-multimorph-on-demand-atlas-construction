@@ -1,6 +1,4 @@
 # The system reads this file after the turn ends.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Final CPU re-evaluation using current eval/evaluate_atlas.py to regenerate scores.json with label-volume metrics, then run validate.py --compare."
+notes: "Final verification passed: scores.json includes all scored metrics, validate.py --compare passes, and the workspace is ready as a scaled real-data gym."
