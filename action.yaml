@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Subject-half full-atlas split plus disjoint subgroup-pair split; 60 train values, 60 test values; multimorph primary metrics differ by <=0.0022 between train/test while identity gap is larger; reporting-only label counts remain saturated at 31."
+notes: "Packaging audit passed: download.sh fetches MultiMorph release assets from public GitHub paths and code uses data/downloads without shared paths."
