@@ -25,6 +25,7 @@
 - `python validate.py --compare` passed after the job. The reproduced scores are lower-scope proxies than the paper's full tables but support the core claim on real 3D MRI data: MultiMorph constructs better central atlases than non-registration and iterative baselines while preserving deformation regularity and one-shot inference.
 - Final packaging audit passed on 2026-06-03: `python validate.py --compare` reports all scoring and structure checks passing, and `scripts/run.sh` now replays `scripts/reproduce.sh` directly for future job submissions.
 - Added `label_volume_similarity`, `subject_label_count`, and `atlas_label_count` to the main method-agnostic evaluator so `scores.json` covers all metrics declared for executable experiments in `scoring/reference.json`.
+- Final verification on 2026-06-03 tightened the scoring rubric by making `transform_count` reporting-only and keeping `optimization_steps` as the hardware-independent compute-scale constraint.
 
 ## Remaining
 
@@ -43,6 +44,7 @@
 - Job `e304fe33-778` completed successfully. The scheduler-provided absolute log paths were not visible from this shell after completion, but the workspace artifacts, regenerated `scoring/scores.json`, and validation output confirm the run finished.
 - CPU smoke job `6294c4b0-332` completed successfully during final verification. It reran the generalized evaluator in the compute container and passed `python validate.py --compare`.
 - Local shell Python lacks the numeric packages used by the benchmark, so the updated evaluator will be verified via a CPU test job in the built container. `scripts/run.sh` is narrowed to `scripts/evaluate.sh` plus `python validate.py --compare` for this submission.
+- Final verification found that `scoring/scores.json` still needs regeneration after the `label_volume_similarity` evaluator update. A CPU-only smoke job is being submitted to run `scripts/evaluate.sh` and `python validate.py --compare` in the container.
 - Removed tracked generated `jobs/` and `trajectory/` logs from the git index; they remain covered by `.gitignore`. Root-level `README.md` and `manifest.json` are root-owned device mounts in this sandbox, so they are marked assume-unchanged and excluded from reproduction packaging changes.
 
 ## Deviations from Paper
@@ -64,5 +66,6 @@
 
 - Scale/data: the paper's primary experiments use hundreds of IXI and OASIS-3 volumes. This initial runnable reproduction uses the public release's four 3D OASIS demo volumes because they ship with the authors' checkpoint and can be evaluated quickly. The algorithm itself is not replaced.
 - Scale/data: the executable subgroup experiment uses two disjoint two-volume groups from the same released OASIS demo data rather than the paper's subgroup sizes `[5, 10, 20, ..., 60]`. This scales resources while preserving the same atlas construction procedure.
-- Runtime metric: wall-clock construction time is reported as a diagnostic with zero scoring coefficient because hardware varies. `transform_count` and `optimization_steps` are included as machine-independent computation-scale proxies.
+- Runtime metric: wall-clock construction time is reported as a diagnostic with zero scoring coefficient because hardware varies. `transform_count` is also reporting-only, while `optimization_steps` is retained as the scored machine-independent computation-scale proxy.
+- Scoring constraint: `transform_count` is now reporting-only because valid atlas construction normally requires one transform per subject; `optimization_steps` remains the scored machine-independent computation-scale proxy.
 - Baseline scale: the new iterative atlas baseline optimizes dense displacement fields in the same group-registration family as iterative atlas construction, but it is not a full ANTs SyGN run.

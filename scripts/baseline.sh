@@ -19,34 +19,34 @@ cd /home/user
 export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 python baseline/identity_atlas.py \
-  --release-root data/downloads/multimorph_release \
-  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --release-root data/downloads/oasis3d_demo \
+  --csv-path data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv \
   --output-dir outputs/identity_baseline
 
 python baseline/identity_atlas.py \
-  --release-root data/downloads/multimorph_release \
-  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --release-root data/downloads/oasis3d_demo \
+  --csv-path data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv \
   --output-dir outputs/identity_pair_01 \
   --offset 0 \
   --limit 2
 
 python baseline/identity_atlas.py \
-  --release-root data/downloads/multimorph_release \
-  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --release-root data/downloads/oasis3d_demo \
+  --csv-path data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv \
   --output-dir outputs/identity_pair_23 \
   --offset 2 \
   --limit 2
 
 python baseline/iterative_atlas.py \
-  --release-root data/downloads/multimorph_release \
-  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --release-root data/downloads/oasis3d_demo \
+  --csv-path data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv \
   --output-dir outputs/iterative_baseline \
   --steps 80 \
   --downsample 2
 
 python baseline/iterative_atlas.py \
-  --release-root data/downloads/multimorph_release \
-  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --release-root data/downloads/oasis3d_demo \
+  --csv-path data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv \
   --output-dir outputs/iterative_pair_01 \
   --offset 0 \
   --limit 2 \
@@ -54,8 +54,8 @@ python baseline/iterative_atlas.py \
   --downsample 2
 
 python baseline/iterative_atlas.py \
-  --release-root data/downloads/multimorph_release \
-  --csv-path data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv \
+  --release-root data/downloads/oasis3d_demo \
+  --csv-path data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv \
   --output-dir outputs/iterative_pair_23 \
   --offset 2 \
   --limit 2 \

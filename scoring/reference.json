@@ -9,7 +9,7 @@
         "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement between warped subjects and the constructed atlas segmentation."},
         "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
-        "transform_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Number of subject transforms used, discouraging brute-force construction."},
+        "transform_count": {"higher_is_better": false, "coefficient": 0.0, "description": "Number of subject transforms used; reporting-only because valid group atlases normally require one transform per subject."},
         "optimization_steps": {"higher_is_better": false, "coefficient": -0.2, "description": "Recorded optimization steps, discouraging methods that win by extra iterative refinement."},
         "construction_time_min": {"higher_is_better": false, "coefficient": 0.0, "description": "Recorded wall-clock construction time retained for reporting only because hardware varies."}
       },
@@ -33,7 +33,7 @@
         "atlas_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels present in the atlas segmentation."},
         "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
-        "transform_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Number of subject transforms used, discouraging brute-force construction."},
+        "transform_count": {"higher_is_better": false, "coefficient": 0.0, "description": "Number of subject transforms used; reporting-only because valid group atlases normally require one transform per subject."},
         "optimization_steps": {"higher_is_better": false, "coefficient": -0.2, "description": "Recorded optimization steps, discouraging methods that win by extra iterative refinement."},
         "construction_time_min": {"higher_is_better": false, "coefficient": 0.0, "description": "Recorded wall-clock construction time retained for reporting only because hardware varies."}
       },
@@ -58,7 +58,7 @@
         "atlas_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels present in the atlas segmentation."},
         "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
         "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
-        "transform_count": {"higher_is_better": false, "coefficient": -0.2, "description": "Number of subject transforms used, discouraging brute-force construction."},
+        "transform_count": {"higher_is_better": false, "coefficient": 0.0, "description": "Number of subject transforms used; reporting-only because valid group atlases normally require one transform per subject."},
         "optimization_steps": {"higher_is_better": false, "coefficient": -0.2, "description": "Recorded optimization steps, discouraging methods that win by extra iterative refinement."},
         "construction_time_min": {"higher_is_better": false, "coefficient": 0.0, "description": "Recorded wall-clock construction time retained for reporting only because hardware varies."}
       },

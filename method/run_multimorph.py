@@ -138,9 +138,9 @@ def run(args: argparse.Namespace) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--release-root", type=Path, default=WORKSPACE / "data/downloads/multimorph_release")
-    parser.add_argument("--csv-path", type=Path, default=WORKSPACE / "data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv")
-    parser.add_argument("--model-path", type=Path, default=WORKSPACE / "data/downloads/multimorph_release/models/model_cvpr.pt")
+    parser.add_argument("--release-root", type=Path, default=WORKSPACE / "data/downloads/oasis3d_demo")
+    parser.add_argument("--csv-path", type=Path, default=WORKSPACE / "data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv")
+    parser.add_argument("--model-path", type=Path, default=WORKSPACE / "data/downloads/oasis3d_demo/models/model_cvpr.pt")
     parser.add_argument("--output-dir", type=Path, default=WORKSPACE / "outputs/multimorph_demo")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--offset", type=int, default=0, help="Skip this many rows from the metadata CSV.")
