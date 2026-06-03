@@ -49,6 +49,12 @@ def run(args: argparse.Namespace) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     csv_data = _resolve_csv(csv_path, release_root)
+    if args.offset:
+        csv_data = csv_data.iloc[args.offset :].reset_index(drop=True)
+    if args.limit is not None:
+        csv_data = csv_data.iloc[: args.limit].reset_index(drop=True)
+    if len(csv_data) < 2:
+        raise ValueError("MultiMorph atlas construction requires at least two images")
     segmentations = csv_data["segmentation_path"].tolist() if "segmentation_path" in csv_data else None
     dataset = SubGroupLoader3D(
         data=csv_data["img_path"].tolist(),
@@ -119,6 +125,8 @@ def run(args: argparse.Namespace) -> None:
         "model_path": str(args.model_path),
         "csv_path": str(csv_path),
         "n_images": int(image.shape[1]),
+        "offset": args.offset,
+        "limit": args.limit,
         "image_shape": list(map(int, image.shape[-3:])),
         "elapsed_seconds": elapsed,
         "transform_count": int(image.shape[1]),
@@ -135,6 +143,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model-path", type=Path, default=WORKSPACE / "data/downloads/multimorph_release/models/model_cvpr.pt")
     parser.add_argument("--output-dir", type=Path, default=WORKSPACE / "outputs/multimorph_demo")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--offset", type=int, default=0, help="Skip this many rows from the metadata CSV.")
+    parser.add_argument("--limit", type=int, default=None, help="Use at most this many rows from the metadata CSV.")
     return parser.parse_args()
 
 

@@ -6,6 +6,10 @@ This executable experiment checks whether a method can build a useful central at
 
 The included baseline constructs a mean image and voxelwise mode segmentation without registration. It verifies that the evaluator responds to output artifacts and provides a sanity check for the benefit of group registration.
 
+## subgroup_atlas_construction
+
+This executable experiment checks whether the same atlas-construction interface works for smaller population subgroups. The current reproduction averages two disjoint two-volume OASIS demo subgroups, providing a scaled version of the paper's subgroup evaluation while keeping the metrics and artifact format fixed.
+
 ## ixi_t1_full_atlas
 
 Paper reference experiment for held-out IXI T1-w generalization. It is recorded for future expansion but is not run by the current lightweight reproduction.

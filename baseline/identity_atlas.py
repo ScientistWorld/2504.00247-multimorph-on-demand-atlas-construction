@@ -33,6 +33,12 @@ def _resolve_csv(csv_path: Path, release_root: Path) -> pd.DataFrame:
 def run(args: argparse.Namespace) -> None:
     release_root = args.release_root.resolve()
     csv_data = _resolve_csv(args.csv_path.resolve(), release_root)
+    if args.offset:
+        csv_data = csv_data.iloc[args.offset :].reset_index(drop=True)
+    if args.limit is not None:
+        csv_data = csv_data.iloc[: args.limit].reset_index(drop=True)
+    if len(csv_data) < 2:
+        raise ValueError("Identity atlas baseline requires at least two images")
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -66,6 +72,8 @@ def run(args: argparse.Namespace) -> None:
         "method": "identity_mean",
         "algorithm": "unregistered mean image and voxelwise mode segmentation",
         "n_images": int(image_tensor.shape[1]),
+        "offset": args.offset,
+        "limit": args.limit,
         "image_shape": list(map(int, image_tensor.shape[-3:])),
         "transform_count": 0,
     }
@@ -78,6 +86,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--release-root", type=Path, default=WORKSPACE / "data/downloads/multimorph_release")
     parser.add_argument("--csv-path", type=Path, default=WORKSPACE / "data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv")
     parser.add_argument("--output-dir", type=Path, default=WORKSPACE / "outputs/identity_baseline")
+    parser.add_argument("--offset", type=int, default=0, help="Skip this many rows from the metadata CSV.")
+    parser.add_argument("--limit", type=int, default=None, help="Use at most this many rows from the metadata CSV.")
     return parser.parse_args()
 
 

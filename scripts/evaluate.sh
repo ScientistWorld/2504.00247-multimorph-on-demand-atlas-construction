@@ -27,8 +27,4 @@ export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
 mkdir -p scoring
 
-python eval/evaluate_atlas.py \
-  --experiment oasis3_t1_atlas \
-  --run identity_mean outputs/identity_baseline \
-  --run multimorph outputs/multimorph_demo \
-  --output scoring/scores.json
+python eval/evaluate_suite.py
