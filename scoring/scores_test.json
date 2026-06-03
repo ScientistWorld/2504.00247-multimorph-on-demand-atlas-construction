@@ -1,0 +1,79 @@
+{
+  "slice": "test",
+  "experiments": {
+    "oasis3_t1_atlas": {
+      "results": {
+        "identity_mean": {
+          "dice_transfer": 0.7719009178777737,
+          "split_dice_transfer": 0.6281725831629386,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 0.0,
+          "centrality_x1e2": 0.0,
+          "transform_count": 0.0,
+          "optimization_steps": 0.0,
+          "construction_time_min": 0.040517601549314955
+        },
+        "iterative_atlas": {
+          "dice_transfer": 0.8771266721378561,
+          "split_dice_transfer": 0.7838577198111556,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 125.5,
+          "centrality_x1e2": 33.53641629219055,
+          "transform_count": 2.0,
+          "optimization_steps": 80.0,
+          "construction_time_min": 0.04230014280086228
+        },
+        "multimorph": {
+          "dice_transfer": 0.9079911870217743,
+          "split_dice_transfer": 0.8431905669638446,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 0.0,
+          "centrality_x1e2": 38.06428909301758,
+          "transform_count": 2.0,
+          "optimization_steps": 0.0,
+          "construction_time_min": 0.1260728099916984
+        }
+      }
+    },
+    "subgroup_atlas_construction": {
+      "results": {
+        "identity_mean": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 0.0,
+          "construction_time_min": 0.0422560948820319,
+          "dice_transfer": 0.7920428218795871,
+          "folds": 0.0,
+          "optimization_steps": 0.0,
+          "split_dice_transfer": 0.6281725831629386,
+          "subject_label_count": 31.0,
+          "transform_count": 0.0
+        },
+        "iterative_atlas": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 0.0,
+          "construction_time_min": 0.06358226280038555,
+          "dice_transfer": 0.8751417202789514,
+          "folds": 49.5,
+          "optimization_steps": 60.0,
+          "split_dice_transfer": 0.7639035318731485,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        },
+        "multimorph": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 1.127568632364273,
+          "construction_time_min": 0.14700052758368354,
+          "dice_transfer": 0.9102855059735984,
+          "folds": 0.0,
+          "optimization_steps": 0.0,
+          "split_dice_transfer": 0.8277757496926696,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        }
+      }
+    }
+  }
+}
