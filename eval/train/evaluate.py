@@ -139,6 +139,19 @@ def centrality_x1e2(displacement: np.ndarray) -> float:
     return float(np.mean(np.sum(mean_disp * mean_disp, axis=0)) * 100.0)
 
 
+def nonbackground_label_count(segmentation: np.ndarray) -> int:
+    return len([label for label in np.unique(segmentation).tolist() if int(label) != 0])
+
+
+def subject_label_count(warped_segmentations: np.ndarray) -> float:
+    warped = normalize_warped_segmentations(warped_segmentations)
+    return float(np.mean([nonbackground_label_count(subject) for subject in warped]))
+
+
+def atlas_label_count(atlas_segmentation: np.ndarray) -> float:
+    return float(nonbackground_label_count(normalize_atlas_segmentation(atlas_segmentation)))
+
+
 def load_metadata(run_dir: Path) -> dict:
     return json.loads((run_dir / "metadata.json").read_text())
 
@@ -175,7 +188,7 @@ def discover_runs() -> tuple[dict[str, Path], dict[str, tuple[Path, Path]]]:
             add_unique(pair_01, key, run_dir)
         elif name.endswith("_pair_23"):
             add_unique(pair_23, key, run_dir)
-        elif name.endswith("_baseline") or name.endswith("_demo"):
+        else:
             add_unique(full, key, run_dir)
 
     subgroup = {
@@ -221,6 +234,8 @@ def evaluate_run(run_dir: Path, indices: list[int] | None = None) -> dict[str, f
     return {
         "dice_transfer": dice_to_atlas_with_labels(warped, artifacts["atlas_segmentation"]),
         "split_dice_transfer": split_dice_transfer(warped),
+        "subject_label_count": subject_label_count(warped),
+        "atlas_label_count": atlas_label_count(artifacts["atlas_segmentation"]),
         "folds": jacobian_fold_count(disp),
         "centrality_x1e2": centrality_x1e2(disp),
         "transform_count": float(metadata.get("transform_count", 0.0)) * fraction,
@@ -240,6 +255,7 @@ def main() -> None:
         raise FileNotFoundError("no complete method output artifacts found under outputs/")
 
     scores = {
+        "slice": "train",
         "experiments": {
             FULL_EXPERIMENT: {
                 "results": {
