@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
-
-from evaluate_atlas import evaluate_run
 
 
 WORKSPACE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WORKSPACE))
+
+from eval.evaluate_atlas import evaluate_run  # noqa: E402
 
 
 def average_runs(run_dirs: list[Path]) -> dict[str, float]:
