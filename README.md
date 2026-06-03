@@ -84,7 +84,7 @@ The packaged executable experiment is `oasis3_t1_atlas`. It uses the released OA
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
