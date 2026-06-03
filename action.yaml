@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: flexible artifact discovery, train/test slice markers, label-diversity anti-collapse metrics, executable-only scoring weights, complete metric descriptions. Notes: see DESIGN_NOTES.md."
+notes: "Improvements: flexible artifact discovery, train/test slice markers, label-diversity anti-collapse metrics, executable-focused positive weights, complete metric descriptions. Validation: python validate.py passed. Notes: see DESIGN_NOTES.md."

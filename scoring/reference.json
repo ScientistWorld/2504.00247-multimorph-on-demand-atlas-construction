@@ -2,7 +2,7 @@
   "experiments": {
     "ixi_t1_full_atlas": {
       "description": "Full held-out IXI T1-w atlas construction from Table 1. Runtime is omitted from scoring because wall-clock speed is hardware-dependent.",
-      "weight": 0.0,
+      "weight": 0.01,
       "primary_metric": "split_dice_transfer",
       "metrics": {
         "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped group to the remaining subjects."},
@@ -23,7 +23,7 @@
     },
     "oasis3_t1_atlas": {
       "description": "OASIS-3 T1-w atlas construction from Table 3. The executable benchmark is a scaled real-data proxy using the released OASIS 3D demo volumes.",
-      "weight": 0.65,
+      "weight": 0.64,
       "primary_metric": "split_dice_transfer",
       "metrics": {
         "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped group to the remaining subjects."},
@@ -47,7 +47,7 @@
     },
     "subgroup_atlas_construction": {
       "description": "Subgroup atlas construction from Table 2, averaged over population subgroup sizes. The executable reproduction uses two disjoint two-volume OASIS demo subgroups as a scaled flexible-input check.",
-      "weight": 0.35,
+      "weight": 0.34,
       "primary_metric": "split_dice_transfer",
       "metrics": {
         "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped subgroup to the remaining subjects."},
@@ -71,7 +71,7 @@
     },
     "oasis1_ablation_components": {
       "description": "OASIS-1 component ablations from Table 4, measuring benefit and centrality/regularity constraints.",
-      "weight": 0.0,
+      "weight": 0.01,
       "primary_metric": "dice_transfer",
       "metrics": {
         "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement for the ablated atlas outputs."},

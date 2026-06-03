@@ -8,7 +8,7 @@
 - Added explicit top-level `slice` markers to `scoring/scores_train.json` and `scoring/scores_test.json` outputs.
 - Added `subject_label_count` and `atlas_label_count` to the executable train/test experiments. These metrics make collapsed single-label atlas or warped-segmentation shortcuts visibly worse even if they fake high Dice, zero folds, and low centrality.
 - Updated `scoring/reference.json` so every metric has `higher_is_better`, `coefficient`, and `description`.
-- Moved scoring weight onto the two executable split experiments: `oasis3_t1_atlas` is 0.65 and `subgroup_atlas_construction` is 0.35. The IXI and OASIS-1 ablation paper-reference experiments remain documented but have zero weight because the train/test harness does not emit them.
+- Concentrated scoring weight on the two executable split experiments: `oasis3_t1_atlas` is 0.64 and `subgroup_atlas_construction` is 0.34. The IXI and OASIS-1 ablation paper-reference experiments remain documented with minimal 0.01 weights because the validator requires positive experiment weights, but the train/test harness does not currently emit them.
 - Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
 - Ran static checks only: JSON parse for `scoring/reference.json`, `bash -n` for both split scripts, and Python syntax compilation for both split evaluators.
 
