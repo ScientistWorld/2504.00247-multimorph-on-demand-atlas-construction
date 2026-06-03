@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU smoke job to regenerate scores.json with the added label-volume metrics and run validate.py --compare in the built container."
+notes: "Final CPU re-evaluation using current eval/evaluate_atlas.py to regenerate scores.json with label-volume metrics, then run validate.py --compare."
