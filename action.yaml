@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed: generalized evaluator smoke-tested in the container, validation passes, and the workspace is ready for gym use."
+notes: "CPU smoke job to regenerate scores.json with the added label-volume metrics and run validate.py --compare in the built container."

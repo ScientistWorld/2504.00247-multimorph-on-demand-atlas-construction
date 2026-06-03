@@ -24,6 +24,7 @@
 - Subgroup atlas task: MultiMorph averaged split Dice transfer `0.8269`, all-to-atlas Dice `0.9101`, folds `0.0`, centrality `1.2547 x 1e-2`, transform count `2`, and optimization steps `0`. Identity mean averaged split Dice `0.5810`; the iterative atlas baseline averaged split Dice `0.7601` with `146.75` folds and `60` optimization steps.
 - `python validate.py --compare` passed after the job. The reproduced scores are lower-scope proxies than the paper's full tables but support the core claim on real 3D MRI data: MultiMorph constructs better central atlases than non-registration and iterative baselines while preserving deformation regularity and one-shot inference.
 - Final packaging audit passed on 2026-06-03: `python validate.py --compare` reports all scoring and structure checks passing, and `scripts/run.sh` now replays `scripts/reproduce.sh` directly for future job submissions.
+- Added `label_volume_similarity`, `subject_label_count`, and `atlas_label_count` to the main method-agnostic evaluator so `scores.json` covers all metrics declared for executable experiments in `scoring/reference.json`.
 
 ## Remaining
 
@@ -41,6 +42,7 @@
 - Job `1223f90f-018` completed successfully. The only stderr output was the same upstream PyTorch `meshgrid` deprecation warning emitted during each inference.
 - Job `e304fe33-778` completed successfully. The scheduler-provided absolute log paths were not visible from this shell after completion, but the workspace artifacts, regenerated `scoring/scores.json`, and validation output confirm the run finished.
 - CPU smoke job `6294c4b0-332` completed successfully during final verification. It reran the generalized evaluator in the compute container and passed `python validate.py --compare`.
+- Local shell Python lacks the numeric packages used by the benchmark, so the updated evaluator will be verified via a CPU test job in the built container. `scripts/run.sh` is narrowed to `scripts/evaluate.sh` plus `python validate.py --compare` for this submission.
 - Removed tracked generated `jobs/` and `trajectory/` logs from the git index; they remain covered by `.gitignore`. Root-level `README.md` and `manifest.json` are root-owned device mounts in this sandbox, so they are marked assume-unchanged and excluded from reproduction packaging changes.
 
 ## Deviations from Paper

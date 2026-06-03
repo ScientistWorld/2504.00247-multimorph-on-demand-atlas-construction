@@ -15,4 +15,5 @@ cd /home/user
 
 export PYTHONPATH="/home/user:${PYTHONPATH:-}"
 
-bash scripts/reproduce.sh
+bash scripts/evaluate.sh
+python validate.py --compare
