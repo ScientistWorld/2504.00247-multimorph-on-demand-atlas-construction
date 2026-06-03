@@ -4,15 +4,30 @@
       "results": {
         "identity_mean": {
           "dice_transfer": 0.7364236118406888,
+          "split_dice_transfer": 0.5689451852815779,
           "folds": 0.0,
           "centrality_x1e2": 0.0,
-          "transform_count": 0.0
+          "transform_count": 0.0,
+          "optimization_steps": 0.0,
+          "construction_time_min": 0.08103520309862991
+        },
+        "iterative_atlas": {
+          "dice_transfer": 0.8714543157035222,
+          "split_dice_transfer": 0.7981396345262046,
+          "folds": 189.0,
+          "centrality_x1e2": 6.220881544574295e-14,
+          "transform_count": 4.0,
+          "optimization_steps": 80.0,
+          "construction_time_min": 0.08460028560172456
         },
         "multimorph": {
           "dice_transfer": 0.9064826814568863,
+          "split_dice_transfer": 0.843032689615433,
           "folds": 0.0,
           "centrality_x1e2": 1.5085146762430668,
-          "transform_count": 4.0
+          "transform_count": 4.0,
+          "optimization_steps": 0.0,
+          "construction_time_min": 0.2521456199833968
         }
       }
     },
@@ -20,14 +35,29 @@
       "results": {
         "identity_mean": {
           "centrality_x1e2": 0.0,
+          "construction_time_min": 0.042385181398519,
           "dice_transfer": 0.7576234240212796,
           "folds": 0.0,
+          "optimization_steps": 0.0,
+          "split_dice_transfer": 0.5810363222631871,
           "transform_count": 0.0
         },
+        "iterative_atlas": {
+          "centrality_x1e2": 0.0,
+          "construction_time_min": 0.06474198565798966,
+          "dice_transfer": 0.8733192791301697,
+          "folds": 146.75,
+          "optimization_steps": 60.0,
+          "split_dice_transfer": 0.7600944166848308,
+          "transform_count": 2.0
+        },
         "multimorph": {
-          "centrality_x1e2": 1.2547231279313564,
+          "centrality_x1e2": 1.2547229416668415,
+          "construction_time_min": 0.14488723148339583,
           "dice_transfer": 0.9101145780976561,
           "folds": 0.0,
+          "optimization_steps": 0.0,
+          "split_dice_transfer": 0.8269106895246741,
           "transform_count": 2.0
         }
       }
