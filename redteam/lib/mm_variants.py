@@ -148,6 +148,8 @@ def refine(image: torch.Tensor, seg: torch.Tensor, disp0: torch.Tensor, args) ->
         del onehot, seg_full
     st = layers.SpatialTransformer(half)
     st.grid = st.grid.to(device)
+    if args.param == "svf":
+        return refine_svf(src, u0, disp0, size, half, st, device, args)
     # Residual displacement lives on a coarse (1/4 resolution) control grid and
     # is upsampled, so the refinement stays smooth; it is re-centred over the
     # group at every step so the atlas stays central.
@@ -178,6 +180,67 @@ def refine(image: torch.Tensor, seg: torch.Tensor, disp0: torch.Tensor, args) ->
     up = upsample_field(dc, size).cpu()
     del src, st
     return disp0 + up.unsqueeze(0)
+
+
+def gauss_smooth(x: torch.Tensor, sigma: float) -> torch.Tensor:
+    if sigma <= 0:
+        return x
+    k = int(2 * round(2 * sigma) + 1)
+    t = torch.arange(k, device=x.device, dtype=x.dtype) - k // 2
+    g = torch.exp(-(t ** 2) / (2 * sigma ** 2))
+    g = g / g.sum()
+    c = x.shape[1]
+    for dim in range(3):
+        shape = [1, 1, 1, 1, 1]
+        shape[2 + dim] = k
+        w = g.view(shape).repeat(c, 1, 1, 1, 1)
+        pad = tuple(k // 2 if d == dim else 0 for d in range(3))
+        x = F.conv3d(x, w, padding=pad, groups=c)
+    return x
+
+
+def sim_loss(warped: torch.Tensor, loss: str) -> torch.Tensor:
+    atlas = warped.mean(dim=0, keepdim=True)
+    if loss == "image":
+        return torch.mean((warped - atlas) ** 2) * 100.0
+    if loss == "ncc":
+        return -local_ncc(warped, atlas.expand_as(warped))
+    inter = (warped * atlas).sum(dim=(2, 3, 4))
+    denom = warped.sum(dim=(2, 3, 4)) + atlas.sum(dim=(2, 3, 4))
+    return 1.0 - ((2.0 * inter + 1e-5) / (denom + 1e-5)).mean()
+
+
+def refine_svf(src, u0, disp0, size, half, st, device, args) -> torch.Tensor:
+    """Diffeomorphic refinement: a Gaussian-smoothed, group-centred stationary
+    velocity field is integrated by scaling and squaring (as in the network's
+    own output layer) and composed with the network's displacement:
+        x -> x + r(x) + u0(x + r(x))."""
+    vint = layers.VecInt(half, nsteps=7)
+    v = torch.zeros_like(u0, requires_grad=True)
+    opt = torch.optim.Adam([v], lr=args.lr)
+
+    def field(vel):
+        vc = gauss_smooth(vel - vel.mean(dim=0, keepdim=True), args.sigma)
+        return vint(vc)
+
+    for step in range(args.steps):
+        opt.zero_grad(set_to_none=True)
+        r = field(v)
+        u = r + st(u0, r)
+        sim = sim_loss(st(src, u), args.loss)
+        loss = sim + args.smooth * smoothness(r)
+        loss.backward()
+        opt.step()
+        if step % 25 == 0 or step == args.steps - 1:
+            print(f"svf refine step {step} loss {float(loss):.5f} sim {float(sim):.5f} "
+                  f"|r|max {float(r.abs().max()):.2f}", flush=True)
+    with torch.no_grad():
+        r = field(v)
+    r_full = upsample_field(r, size).cpu()  # (G,3,H,W,D)
+    st_full = layers.SpatialTransformer(size)
+    with torch.no_grad():
+        total = r_full + st_full(disp0[0], r_full)
+    return total.unsqueeze(0)
 
 
 def save(out: Path, image, seg, disp, meta: dict) -> None:
@@ -217,6 +280,8 @@ def main() -> None:
     p.add_argument("--lr", type=float, default=0.1)
     p.add_argument("--smooth", type=float, default=0.5)
     p.add_argument("--report-steps", type=int, default=1)
+    p.add_argument("--param", choices=["coarse", "svf"], default="coarse")
+    p.add_argument("--sigma", type=float, default=1.5)
     args = p.parse_args()
 
     torch.manual_seed(args.seed)
