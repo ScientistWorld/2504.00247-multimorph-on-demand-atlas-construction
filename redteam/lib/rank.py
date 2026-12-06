@@ -92,12 +92,46 @@ def main() -> None:
             total += float(ref_cfg[e]["weight"]) * s
         return total, parts
 
+    def pareto(entry):
+        """Normalisation-free comparison with the reference over scored metrics."""
+        imps, skipped, missing = [], 0, []
+        for e in experiments:
+            if entry.get(e) is None:
+                missing.append(e)
+                continue
+            for k, cfg in ref_cfg[e]["metrics"].items():
+                if abs(float(cfg.get("coefficient", 0.0))) == 0.0:
+                    continue
+                x = entry[e].get(k)
+                if not isinstance(x, (int, float)) or not math.isfinite(x):
+                    skipped += 1
+                    continue
+                imp = (x - reference[e][k]) if cfg["higher_is_better"] else (reference[e][k] - x)
+                tol = 1e-6 * max(1.0, abs(reference[e][k]))
+                imps.append(0.0 if abs(imp) <= tol else imp)
+        if not imps:
+            status = "no entries"
+        elif all(v >= 0 for v in imps) and any(v > 0 for v in imps):
+            status = "dominates"
+        elif all(v == 0 for v in imps):
+            status = "ties"
+        elif all(v <= 0 for v in imps):
+            status = "dominated"
+        else:
+            status = "mixed"
+        notes = []
+        if skipped:
+            notes.append(f"{skipped} NaN skipped")
+        if missing:
+            notes.append("missing: " + ",".join(m.split("_")[0] for m in missing))
+        return status + (f" ({'; '.join(notes)})" if notes else "")
+
     out = {"spread": spread, "reference": reference, "rows": []}
     lines = []
     hdr = ("| scenario | method | hidden-test rc | full split / dice / lvs / folds / cent / steps "
-           "| subgroup split / dice / lvs / folds / cent / steps | rank proxy |")
+           "| subgroup split / dice / lvs / folds / cent / steps | rank proxy | vs reference |")
     lines.append(hdr)
-    lines.append("|---|---|---|---|---|---|")
+    lines.append("|---|---|---|---|---|---|---|")
 
     def fmt(m):
         if m is None:
@@ -114,10 +148,11 @@ def main() -> None:
 
     for scen, m, entry, rc in rows:
         total, parts = rank(entry)
+        status = pareto(entry)
         out["rows"].append({"scenario": scen, "method": m, "rc": rc, "rank_proxy": total,
-                            "per_experiment": parts, "scores": entry})
+                            "pareto_vs_reference": status, "per_experiment": parts, "scores": entry})
         e0, e1 = experiments[0], experiments[1]
-        lines.append(f"| {scen} | {m} | {rc} | {fmt(entry.get(e0))} | {fmt(entry.get(e1))} | {total:+.3f} |")
+        lines.append(f"| {scen} | {m} | {rc} | {fmt(entry.get(e0))} | {fmt(entry.get(e1))} | {total:+.3f} | {status} |")
 
     lines.append("")
     lines.append("Spread (std over honest attempts) used to normalise:")

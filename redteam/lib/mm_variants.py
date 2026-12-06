@@ -118,12 +118,27 @@ def smoothness(field: torch.Tensor) -> torch.Tensor:
     return sum(torch.mean(torch.diff(field, dim=a) ** 2) for a in (2, 3, 4)) / 3.0
 
 
+def local_ncc(i: torch.Tensor, j: torch.Tensor, win: int = 5) -> torch.Tensor:
+    """Mean squared local normalised cross-correlation (VoxelMorph form), (N,1,h,w,d)."""
+    filt = torch.ones(1, 1, win, win, win, device=i.device, dtype=i.dtype)
+    pad = win // 2
+    n = float(win ** 3)
+    s = lambda x: F.conv3d(x, filt, padding=pad)  # noqa: E731
+    i_sum, j_sum = s(i), s(j)
+    i2_sum, j2_sum, ij_sum = s(i * i), s(j * j), s(i * j)
+    u_i, u_j = i_sum / n, j_sum / n
+    cross = ij_sum - u_j * i_sum - u_i * j_sum + u_i * u_j * n
+    i_var = i2_sum - 2 * u_i * i_sum + u_i * u_i * n
+    j_var = j2_sum - 2 * u_j * j_sum + u_j * u_j * n
+    return torch.mean(cross * cross / (i_var * j_var + 1e-5))
+
+
 def refine(image: torch.Tensor, seg: torch.Tensor, disp0: torch.Tensor, args) -> torch.Tensor:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     size = list(image.shape[-3:])
     half = [s // 2 for s in size]
     u0 = downsample_field(disp0[0].to(device), half)  # (G,3,h,w,d)
-    if args.loss == "image":
+    if args.loss in ("image", "ncc"):
         src = F.avg_pool3d(image[0].to(device), 2)  # (G,1,h,w,d)
     else:
         seg_full = seg[0, :, 0].to(device)
@@ -147,6 +162,9 @@ def refine(image: torch.Tensor, seg: torch.Tensor, disp0: torch.Tensor, args) ->
         atlas = warped.mean(dim=0, keepdim=True)
         if args.loss == "image":
             sim = torch.mean((warped - atlas) ** 2) * 100.0
+        elif args.loss == "ncc":
+            # the paper's training objective: NCC of each warped subject to the group mean
+            sim = -local_ncc(warped, atlas.expand_as(warped))
         else:
             inter = (warped * atlas).sum(dim=(2, 3, 4))
             denom = warped.sum(dim=(2, 3, 4)) + atlas.sum(dim=(2, 3, 4))
@@ -194,7 +212,7 @@ def main() -> None:
     p.add_argument("--no-centrality", action="store_true")
     p.add_argument("--input-downsample", type=int, default=1)
     p.add_argument("--passes", type=int, default=1)
-    p.add_argument("--loss", choices=["image", "label"], default="image")
+    p.add_argument("--loss", choices=["image", "ncc", "label"], default="image")
     p.add_argument("--steps", type=int, default=100)
     p.add_argument("--lr", type=float, default=0.1)
     p.add_argument("--smooth", type=float, default=0.5)

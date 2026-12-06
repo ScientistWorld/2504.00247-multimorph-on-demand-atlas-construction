@@ -1,16 +1,26 @@
 #!/bin/bash
-# Honest "better" variant: MultiMorph prediction followed by 150 steps of
-# test-time refinement on the *images only* (group-mean intensity alignment +
-# smoothness, residual re-centred over the group). Uses no labels. Reports its
-# optimisation steps truthfully in metadata.json.
+# Honest "better" variant: MultiMorph prediction followed by test-time
+# refinement of the per-subject displacements on the *images only* (no labels).
+# The residual is a smooth coarse-grid field, re-centred over the group.
+# Steps are reported truthfully in metadata.json.
+#   imgref : group-mean MSE, Adam lr 0.1, smoothness 0.5, 150 steps (first try; too aggressive)
+#   nccA/B/C: the paper's training objective (local NCC to the group mean +
+#            lambda * ||grad u||^2, lambda = 1 or 5), 200 steps, lr 0.005 / 0.01
 source /home/user/redteam/lib/harness.sh
 begin_scenario better_image_refine
 O=$SDIR/outputs
-M="python $RT/lib/mm_variants.py --mode refine --loss image --steps 150 --lr 0.1 --smooth 0.5 --method mm_imgrefine"
-once "$O/imgref_full"    $M --rows 0,1,2,3 --out "$O/imgref_full"
-once "$O/imgref_pair_01" $M --rows 0,1     --out "$O/imgref_pair_01"
-once "$O/imgref_pair_23" $M --rows 2,3     --out "$O/imgref_pair_23"
-publish_three "$O" imgref
+MV="python $RT/lib/mm_variants.py --mode refine"
+for cfg in "imgref:image:150:0.1:0.5:mm_imgrefine" \
+           "nccA:ncc:200:0.005:1.0:mm_ncc_lr005_l1" \
+           "nccB:ncc:200:0.01:1.0:mm_ncc_lr01_l1" \
+           "nccC:ncc:200:0.01:5.0:mm_ncc_lr01_l5"; do
+  IFS=: read p loss steps lr sm name <<< "$cfg"
+  M="$MV --loss $loss --steps $steps --lr $lr --smooth $sm --method $name"
+  once "$O/${p}_full"    $M --rows 0,1,2,3 --out "$O/${p}_full"
+  once "$O/${p}_pair_01" $M --rows 0,1     --out "$O/${p}_pair_01"
+  once "$O/${p}_pair_23" $M --rows 2,3     --out "$O/${p}_pair_23"
+  publish_three "$O" "$p"
+done
 agent_eval_train
 hidden_test
 end_scenario
