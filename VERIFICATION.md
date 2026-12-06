@@ -1,3 +1,5 @@
+> **Superseded (iteration 11).** This file describes the earlier artifact-based gym on the four demo volumes. The current design (hidden test that runs each method's entry script on 30 hidden OASIS-1 subjects and warps encrypted labels itself) is described in `HARDENING.md`, `briefing/` and `scoring/`.
+
 # Verification Report
 
 ## Initial Assessment

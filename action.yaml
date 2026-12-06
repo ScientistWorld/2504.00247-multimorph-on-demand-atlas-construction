@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening follow-up: fixed label-snoop shortcut, regularised from-scratch brute force (lam 5/20) and regularised private search on test images (lam 5/20) through the hidden test; re-analysis."
+notes: "Hardened: hidden test now runs every method's entry script on 30 hidden OASIS-1 subjects and warps encrypted labels itself; failures score worst; reference 0.874/0.862 split Dice, paper-loss fine-tune +0.010 (12 SE), weaker variants/baselines lower, all major shortcuts closed (see HARDENING.md)."

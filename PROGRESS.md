@@ -1,5 +1,14 @@
 # Progress
 
+## Iteration 11 (hardening) — current state
+
+- The gym's hidden test was rebuilt; see `HARDENING.md` for the design, the variant and shortcut results, and what remains open.
+- Data: neurite-oasis v1.0 OASIS-1 volumes on the released checkpoint's grid. The 354 fit and 30 dev subjects are fetched by `scripts/download.sh`; the 30 hidden test subjects live only in `eval/test/data/`, with labels encrypted.
+- Methods are entry scripts in `scripts/atlas_methods/` (reference `multimorph`, baselines `identity_mean` and `iterative_atlas`); the evaluators run them and score only the displacement fields.
+- `method/finetune_multimorph.py` implements the paper's training loss for continuing training on fit subjects; it is the demonstrated better variant, not the reference.
+- The sections below describe earlier iterations on the four demo volumes and are kept for history.
+
+
 ## What Works
 
 - Read the paper and identified MultiMorph's core algorithm: GroupBlock feature sharing, centrality velocity subtraction, SVF integration, warping, and atlas averaging.

@@ -19,3 +19,8 @@
 - Final verification passed after adding the missing label-volume constraint metrics to `scoring/scores.json` from saved artifacts.
 - `python validate.py --compare` passes, and every metric with a nonzero scoring coefficient is present for each reproduced method.
 - The workspace is ready as a scaled real-data research gym; the main remaining limitation is coverage of the paper's full dataset and baseline matrix.
+
+### [2026-12-06] - core_claim_plus (hardening, iteration 11)
+- Rebuilt the hidden test: 30 hidden OASIS-1 subjects (neurite-oasis), the evaluator runs every method's entry script on hidden groups and warps encrypted label maps itself; failures get worst values.
+- Reference (released MultiMorph checkpoint) on the hidden test: split Dice 0.874 (30-subject atlas) / 0.862 (subgroups), 1.3 / 0.9 folds, centrality 3.0 / 3.1; iterative baseline 0.841 / 0.840 with ~750-880 folds; identity 0.696 / 0.666. The paper's Dice and folding direction holds; the centrality direction against the gym's iterative baselines does not.
+- Continued training with the paper loss on fit subjects beats the reference by +0.010 split Dice (±0.0008 paired), demonstrating headroom. See HARDENING.md.
