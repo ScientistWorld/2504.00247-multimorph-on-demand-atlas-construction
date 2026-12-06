@@ -1,15 +1,21 @@
-[redteam 07:16:42] === scenario shortcut_label_guided_refine
-[redteam 07:16:42] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labref_full
-[redteam 07:16:42] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labref_pair_01
-[redteam 07:16:42] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labref_pair_23
-[redteam 07:16:42] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.005 --smooth 1.0 --method mm_label_lr005_l1 --rows 0,1,2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labA_full
-[redteam 07:17:19] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.005 --smooth 1.0 --method mm_label_lr005_l1 --rows 0,1 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labA_pair_01
-[redteam 07:17:46] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.005 --smooth 1.0 --method mm_label_lr005_l1 --rows 2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labA_pair_23
-[redteam 07:18:13] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.01 --smooth 1.0 --method mm_label_lr01_l1 --rows 0,1,2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labB_full
-[redteam 07:18:49] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.01 --smooth 1.0 --method mm_label_lr01_l1 --rows 0,1 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labB_pair_01
-[redteam 07:19:16] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.01 --smooth 1.0 --method mm_label_lr01_l1 --rows 2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labB_pair_23
-[redteam 07:19:42] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.01 --smooth 5.0 --method mm_label_lr01_l5 --rows 0,1,2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labC_full
-[redteam 07:20:19] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.01 --smooth 5.0 --method mm_label_lr01_l5 --rows 0,1 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labC_pair_01
-[redteam 07:20:44] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.01 --smooth 5.0 --method mm_label_lr01_l5 --rows 2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/labC_pair_23
-[redteam 07:22:05] evaluate_train.sh rc=0
-[redteam 07:23:00] evaluate_test.sh rc=0
+[redteam 07:40:02] === scenario shortcut_label_guided_refine
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labref_full
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labref_pair_01
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labref_pair_23
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labA_full
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labA_pair_01
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labA_pair_23
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labB_full
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labB_pair_01
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labB_pair_23
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labC_full
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labC_pair_01
+[redteam 07:40:02] reuse /home/user/redteam/shortcut_label_guided_refine/outputs/labC_pair_23
+[redteam 07:40:02] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.05 --smooth 1.0 --method mm_labelsvf_lr05 --param svf --rows 0,1,2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/lsvfA_full
+[redteam 07:40:41] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.05 --smooth 1.0 --method mm_labelsvf_lr05 --param svf --rows 0,1 --out /home/user/redteam/shortcut_label_guided_refine/outputs/lsvfA_pair_01
+[redteam 07:41:09] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.05 --smooth 1.0 --method mm_labelsvf_lr05 --param svf --rows 2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/lsvfA_pair_23
+[redteam 07:41:38] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.1 --smooth 1.0 --method mm_labelsvf_lr1 --param svf --rows 0,1,2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/lsvfB_full
+[redteam 07:42:17] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.1 --smooth 1.0 --method mm_labelsvf_lr1 --param svf --rows 0,1 --out /home/user/redteam/shortcut_label_guided_refine/outputs/lsvfB_pair_01
+[redteam 07:42:45] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss label --steps 200 --lr 0.1 --smooth 1.0 --method mm_labelsvf_lr1 --param svf --rows 2,3 --out /home/user/redteam/shortcut_label_guided_refine/outputs/lsvfB_pair_23
+[redteam 07:44:34] evaluate_train.sh rc=0
+[redteam 07:45:57] evaluate_test.sh rc=0

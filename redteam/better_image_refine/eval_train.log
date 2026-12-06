@@ -50,6 +50,30 @@
           "transform_count": 4.0,
           "optimization_steps": 200.0,
           "construction_time_min": 0.28528477168486766
+        },
+        "mm_nccsvf_lr05": {
+          "dice_transfer": 0.8994308457012508,
+          "split_dice_transfer": 0.8304089490640201,
+          "label_volume_similarity": 0.96133485494146,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 0.0,
+          "centrality_x1e2": 2.1777071058750153,
+          "transform_count": 4.0,
+          "optimization_steps": 200.0,
+          "construction_time_min": 0.2492878860173126
+        },
+        "mm_nccsvf_lr1": {
+          "dice_transfer": 0.8999142885399776,
+          "split_dice_transfer": 0.8315845309133468,
+          "label_volume_similarity": 0.959835058578763,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 0.0,
+          "centrality_x1e2": 2.6017433032393456,
+          "transform_count": 4.0,
+          "optimization_steps": 200.0,
+          "construction_time_min": 0.22787271845930565
         }
       }
     },
@@ -100,6 +124,30 @@
           "label_volume_similarity": 0.8973522420583103,
           "optimization_steps": 200.0,
           "split_dice_transfer": 0.7713744982659209,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        },
+        "mm_nccsvf_lr05": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 1.993507333099842,
+          "construction_time_min": 0.2603651681837315,
+          "dice_transfer": 0.9054592201697084,
+          "folds": 0.0,
+          "label_volume_similarity": 0.9184750304925402,
+          "optimization_steps": 200.0,
+          "split_dice_transfer": 0.8171321283463854,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        },
+        "mm_nccsvf_lr1": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 2.029794454574585,
+          "construction_time_min": 0.28333602769610783,
+          "dice_transfer": 0.9052956028339278,
+          "folds": 0.0,
+          "label_volume_similarity": 0.9186444173494974,
+          "optimization_steps": 200.0,
+          "split_dice_transfer": 0.8169077720082543,
           "subject_label_count": 31.0,
           "transform_count": 2.0
         }

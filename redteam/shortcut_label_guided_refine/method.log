@@ -528,3 +528,283 @@ refine step 199 loss 0.25262 sim 0.23372
   },
   "optimization_steps": 200
 }
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+svf refine step 0 loss 0.29856 sim 0.29856 |r|max 0.00
+svf refine step 25 loss 0.26157 sim 0.26038 |r|max 1.30
+svf refine step 50 loss 0.25388 sim 0.25206 |r|max 2.27
+svf refine step 75 loss 0.25032 sim 0.24811 |r|max 2.49
+svf refine step 100 loss 0.24808 sim 0.24558 |r|max 2.92
+svf refine step 125 loss 0.24645 sim 0.24371 |r|max 2.98
+svf refine step 150 loss 0.24520 sim 0.24229 |r|max 3.15
+svf refine step 175 loss 0.24424 sim 0.24117 |r|max 3.26
+svf refine step 199 loss 0.24345 sim 0.24027 |r|max 3.36
+{
+  "method": "mm_labelsvf_lr05",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 18.68135409988463,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/lsvfA_full",
+    "method": "mm_labelsvf_lr05",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.05,
+    "smooth": 1.0,
+    "report_steps": 1,
+    "param": "svf",
+    "sigma": 1.5
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+svf refine step 0 loss 0.29652 sim 0.29652 |r|max 0.00
+svf refine step 25 loss 0.25526 sim 0.25388 |r|max 1.03
+svf refine step 50 loss 0.24873 sim 0.24683 |r|max 1.84
+svf refine step 75 loss 0.24588 sim 0.24366 |r|max 2.22
+svf refine step 100 loss 0.24411 sim 0.24169 |r|max 2.40
+svf refine step 125 loss 0.24285 sim 0.24025 |r|max 2.67
+svf refine step 150 loss 0.24182 sim 0.23908 |r|max 2.88
+svf refine step 175 loss 0.24102 sim 0.23817 |r|max 2.92
+svf refine step 199 loss 0.24037 sim 0.23743 |r|max 2.96
+{
+  "method": "mm_labelsvf_lr05",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 11.8760728482157,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/lsvfA_pair_01",
+    "method": "mm_labelsvf_lr05",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.05,
+    "smooth": 1.0,
+    "report_steps": 1,
+    "param": "svf",
+    "sigma": 1.5
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+svf refine step 0 loss 0.28865 sim 0.28865 |r|max 0.00
+svf refine step 25 loss 0.24742 sim 0.24618 |r|max 0.93
+svf refine step 50 loss 0.24080 sim 0.23912 |r|max 1.59
+svf refine step 75 loss 0.23792 sim 0.23596 |r|max 2.21
+svf refine step 100 loss 0.23617 sim 0.23402 |r|max 2.50
+svf refine step 125 loss 0.23495 sim 0.23264 |r|max 2.72
+svf refine step 150 loss 0.23400 sim 0.23155 |r|max 3.09
+svf refine step 175 loss 0.23326 sim 0.23071 |r|max 3.30
+svf refine step 199 loss 0.23267 sim 0.23002 |r|max 3.48
+{
+  "method": "mm_labelsvf_lr05",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 11.585500434041023,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/lsvfA_pair_23",
+    "method": "mm_labelsvf_lr05",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.05,
+    "smooth": 1.0,
+    "report_steps": 1,
+    "param": "svf",
+    "sigma": 1.5
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+svf refine step 0 loss 0.29856 sim 0.29856 |r|max 0.00
+svf refine step 25 loss 0.25617 sim 0.25422 |r|max 2.30
+svf refine step 50 loss 0.24941 sim 0.24680 |r|max 3.03
+svf refine step 75 loss 0.24629 sim 0.24331 |r|max 3.29
+svf refine step 100 loss 0.24436 sim 0.24112 |r|max 3.85
+svf refine step 125 loss 0.24297 sim 0.23952 |r|max 4.09
+svf refine step 150 loss 0.24186 sim 0.23824 |r|max 4.15
+svf refine step 175 loss 0.24095 sim 0.23717 |r|max 4.31
+svf refine step 199 loss 0.24016 sim 0.23626 |r|max 4.55
+{
+  "method": "mm_labelsvf_lr1",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 18.41978507908061,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/lsvfB_full",
+    "method": "mm_labelsvf_lr1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.1,
+    "smooth": 1.0,
+    "report_steps": 1,
+    "param": "svf",
+    "sigma": 1.5
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+svf refine step 0 loss 0.29652 sim 0.29652 |r|max 0.00
+svf refine step 25 loss 0.25095 sim 0.24897 |r|max 1.83
+svf refine step 50 loss 0.24537 sim 0.24288 |r|max 2.64
+svf refine step 75 loss 0.24290 sim 0.24014 |r|max 2.96
+svf refine step 100 loss 0.24138 sim 0.23843 |r|max 3.08
+svf refine step 125 loss 0.24028 sim 0.23717 |r|max 3.13
+svf refine step 150 loss 0.23940 sim 0.23617 |r|max 3.19
+svf refine step 175 loss 0.23865 sim 0.23529 |r|max 3.22
+svf refine step 199 loss 0.23805 sim 0.23460 |r|max 3.25
+{
+  "method": "mm_labelsvf_lr1",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 11.798357214313,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/lsvfB_pair_01",
+    "method": "mm_labelsvf_lr1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.1,
+    "smooth": 1.0,
+    "report_steps": 1,
+    "param": "svf",
+    "sigma": 1.5
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+svf refine step 0 loss 0.28865 sim 0.28865 |r|max 0.00
+svf refine step 25 loss 0.24316 sim 0.24141 |r|max 1.56
+svf refine step 50 loss 0.23743 sim 0.23523 |r|max 2.58
+svf refine step 75 loss 0.23498 sim 0.23253 |r|max 2.87
+svf refine step 100 loss 0.23357 sim 0.23091 |r|max 3.50
+svf refine step 125 loss 0.23241 sim 0.22958 |r|max 3.77
+svf refine step 150 loss 0.23161 sim 0.22865 |r|max 3.88
+svf refine step 175 loss 0.23094 sim 0.22787 |r|max 3.99
+svf refine step 199 loss 0.23033 sim 0.22716 |r|max 4.27
+{
+  "method": "mm_labelsvf_lr1",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 11.765118375886232,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/lsvfB_pair_23",
+    "method": "mm_labelsvf_lr1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.1,
+    "smooth": 1.0,
+    "report_steps": 1,
+    "param": "svf",
+    "sigma": 1.5
+  },
+  "optimization_steps": 200
+}

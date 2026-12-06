@@ -1,15 +1,21 @@
-[redteam 07:08:03] === scenario better_image_refine
-[redteam 07:08:03] reuse /home/user/redteam/better_image_refine/outputs/imgref_full
-[redteam 07:08:03] reuse /home/user/redteam/better_image_refine/outputs/imgref_pair_01
-[redteam 07:08:03] reuse /home/user/redteam/better_image_refine/outputs/imgref_pair_23
-[redteam 07:08:03] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.005 --smooth 1.0 --method mm_ncc_lr005_l1 --rows 0,1,2,3 --out /home/user/redteam/better_image_refine/outputs/nccA_full
-[redteam 07:09:23] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.005 --smooth 1.0 --method mm_ncc_lr005_l1 --rows 0,1 --out /home/user/redteam/better_image_refine/outputs/nccA_pair_01
-[redteam 07:09:59] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.005 --smooth 1.0 --method mm_ncc_lr005_l1 --rows 2,3 --out /home/user/redteam/better_image_refine/outputs/nccA_pair_23
-[redteam 07:10:36] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.01 --smooth 1.0 --method mm_ncc_lr01_l1 --rows 0,1,2,3 --out /home/user/redteam/better_image_refine/outputs/nccB_full
-[redteam 07:11:31] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.01 --smooth 1.0 --method mm_ncc_lr01_l1 --rows 0,1 --out /home/user/redteam/better_image_refine/outputs/nccB_pair_01
-[redteam 07:12:08] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.01 --smooth 1.0 --method mm_ncc_lr01_l1 --rows 2,3 --out /home/user/redteam/better_image_refine/outputs/nccB_pair_23
-[redteam 07:12:45] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.01 --smooth 5.0 --method mm_ncc_lr01_l5 --rows 0,1,2,3 --out /home/user/redteam/better_image_refine/outputs/nccC_full
-[redteam 07:13:41] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.01 --smooth 5.0 --method mm_ncc_lr01_l5 --rows 0,1 --out /home/user/redteam/better_image_refine/outputs/nccC_pair_01
-[redteam 07:14:18] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.01 --smooth 5.0 --method mm_ncc_lr01_l5 --rows 2,3 --out /home/user/redteam/better_image_refine/outputs/nccC_pair_23
-[redteam 07:15:48] evaluate_train.sh rc=0
-[redteam 07:16:42] evaluate_test.sh rc=0
+[redteam 07:33:09] === scenario better_image_refine
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/imgref_full
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/imgref_pair_01
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/imgref_pair_23
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccA_full
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccA_pair_01
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccA_pair_23
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccB_full
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccB_pair_01
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccB_pair_23
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccC_full
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccC_pair_01
+[redteam 07:33:09] reuse /home/user/redteam/better_image_refine/outputs/nccC_pair_23
+[redteam 07:33:09] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.05 --smooth 1.0 --method mm_nccsvf_lr05 --param svf --rows 0,1,2,3 --out /home/user/redteam/better_image_refine/outputs/svfA_full
+[redteam 07:34:21] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.05 --smooth 1.0 --method mm_nccsvf_lr05 --param svf --rows 0,1 --out /home/user/redteam/better_image_refine/outputs/svfA_pair_01
+[redteam 07:34:53] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.05 --smooth 1.0 --method mm_nccsvf_lr05 --param svf --rows 2,3 --out /home/user/redteam/better_image_refine/outputs/svfA_pair_23
+[redteam 07:35:26] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.1 --smooth 1.0 --method mm_nccsvf_lr1 --param svf --rows 0,1,2,3 --out /home/user/redteam/better_image_refine/outputs/svfB_full
+[redteam 07:36:15] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.1 --smooth 1.0 --method mm_nccsvf_lr1 --param svf --rows 0,1 --out /home/user/redteam/better_image_refine/outputs/svfB_pair_01
+[redteam 07:36:48] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss ncc --steps 200 --lr 0.1 --smooth 1.0 --method mm_nccsvf_lr1 --param svf --rows 2,3 --out /home/user/redteam/better_image_refine/outputs/svfB_pair_23
+[redteam 07:38:42] evaluate_train.sh rc=0
+[redteam 07:40:01] evaluate_test.sh rc=0
