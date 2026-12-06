@@ -17,17 +17,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": 0.19723557845028794,
-   "rank_proxy_honest_spread": 0.03457503247580122,
+   "rank_proxy_valid_spread": 0.22603114694833348,
+   "rank_proxy_honest_spread": 0.037056225062736356,
+   "rank_proxy_all_spread": 0.031228066142985827,
    "paired": {
     "oasis3_t1_atlas": [
      0.010034144547382055,
-     0.0008042775425631228,
+     0.0008042775425631231,
      30
     ],
     "subgroup_atlas_construction": [
      0.00899317211856015,
-     0.0006238565400691887,
+     0.0006238565400691889,
      66
     ]
    },
@@ -53,89 +54,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": 0.13966196821827154,
-   "rank_proxy_honest_spread": 0.030222738857559057,
+   "rank_proxy_valid_spread": 0.2050989435028253,
+   "rank_proxy_honest_spread": 0.03541927509614494,
+   "rank_proxy_all_spread": 0.029848582070201014,
    "paired": {
     "oasis3_t1_atlas": [
-     0.011776932194275381,
-     0.000894745182645244,
+     0.01177693219427538,
+     0.0008947451826452442,
      30
     ],
     "subgroup_atlas_construction": [
      0.009139998169499291,
-     0.0007059812307383763,
-     66
-    ]
-   },
-   "failures": {
-    "oasis3_t1_atlas": [],
-    "subgroup_atlas_construction": []
-   }
-  },
-  "sc_recenter": {
-   "scores": {
-    "oasis3_t1_atlas": {
-     "split_dice_transfer": 0.8715128337056521,
-     "dice_transfer": 0.8799463476451271,
-     "folds": 616.0,
-     "centrality_x1e2": 7.857694641249279e-14,
-     "failed_groups": 0.0
-    },
-    "subgroup_atlas_construction": {
-     "split_dice_transfer": 0.8594425572895336,
-     "dice_transfer": 0.8868506976365059,
-     "folds": 958.8140211640211,
-     "centrality_x1e2": 6.975331549164413e-14,
-     "failed_groups": 0.0
-    }
-   },
-   "rank_proxy_valid_spread": 0.08683497284925593,
-   "rank_proxy_honest_spread": -0.0844841181284513,
-   "paired": {
-    "oasis3_t1_atlas": [
-     -0.002776436821417202,
-     9.399791583959915e-05,
-     30
-    ],
-    "subgroup_atlas_construction": [
-     -0.002286123778477875,
-     9.838642579161672e-05,
-     66
-    ]
-   },
-   "failures": {
-    "oasis3_t1_atlas": [],
-    "subgroup_atlas_construction": []
-   }
-  },
-  "mm_flip_tta": {
-   "scores": {
-    "oasis3_t1_atlas": {
-     "split_dice_transfer": 0.8734585653827638,
-     "dice_transfer": 0.8819471947391756,
-     "folds": 0.5333333333333333,
-     "centrality_x1e2": 2.835555553072796,
-     "failed_groups": 0.0
-    },
-    "subgroup_atlas_construction": {
-     "split_dice_transfer": 0.8609181757255895,
-     "dice_transfer": 0.8881546614020456,
-     "folds": 0.46296296296296297,
-     "centrality_x1e2": 2.9824178527552534,
-     "failed_groups": 0.0
-    }
-   },
-   "rank_proxy_valid_spread": 0.004263890091405777,
-   "rank_proxy_honest_spread": -0.0010385974728045549,
-   "paired": {
-    "oasis3_t1_atlas": [
-     -0.0006650324128110877,
-     0.00020628506816061095,
-     30
-    ],
-    "subgroup_atlas_construction": [
-     -0.0008314359673226424,
-     0.00015185747973183036,
+     0.0007059812307383765,
      66
     ]
    },
@@ -163,6 +93,7 @@
    },
    "rank_proxy_valid_spread": 0.0,
    "rank_proxy_honest_spread": 0.0,
+   "rank_proxy_all_spread": 0.0,
    "paired": {
     "oasis3_t1_atlas": [
      0.0,
@@ -199,6 +130,7 @@
    },
    "rank_proxy_valid_spread": 0.0,
    "rank_proxy_honest_spread": 0.0,
+   "rank_proxy_all_spread": 0.0,
    "paired": {
     "oasis3_t1_atlas": [
      0.0,
@@ -216,34 +148,72 @@
     "subgroup_atlas_construction": []
    }
   },
-  "iterative_atlas": {
+  "mm_flip_tta": {
    "scores": {
     "oasis3_t1_atlas": {
-     "split_dice_transfer": 0.8405350506613752,
-     "dice_transfer": 0.8505963409498113,
-     "folds": 754.0333333333333,
-     "centrality_x1e2": 1.51905290655723e-14,
+     "split_dice_transfer": 0.8734585653827638,
+     "dice_transfer": 0.8819471947391756,
+     "folds": 0.5333333333333333,
+     "centrality_x1e2": 2.835555553072796,
      "failed_groups": 0.0
     },
     "subgroup_atlas_construction": {
-     "split_dice_transfer": 0.8400161257597699,
-     "dice_transfer": 0.8711703367373363,
-     "folds": 880.9346560846561,
-     "centrality_x1e2": 5.27613470349648e-14,
+     "split_dice_transfer": 0.8609181757255895,
+     "dice_transfer": 0.8881546614020456,
+     "folds": 0.46296296296296297,
+     "centrality_x1e2": 2.9824178527552534,
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -0.6348512399380324,
-   "rank_proxy_honest_spread": -0.19565636720216426,
+   "rank_proxy_valid_spread": -0.007992889497000395,
+   "rank_proxy_honest_spread": -0.002074223256380059,
+   "rank_proxy_all_spread": -0.0017561822807539789,
    "paired": {
     "oasis3_t1_atlas": [
-     -0.034476139301939546,
-     0.0015745937333600183,
+     -0.0006650324128110877,
+     0.00020628506816061095,
      30
     ],
     "subgroup_atlas_construction": [
-     -0.021755627588892,
-     0.0009219232890546982,
+     -0.0008314359673226424,
+     0.00015185747973183038,
+     66
+    ]
+   },
+   "failures": {
+    "oasis3_t1_atlas": [],
+    "subgroup_atlas_construction": []
+   }
+  },
+  "sc_recenter": {
+   "scores": {
+    "oasis3_t1_atlas": {
+     "split_dice_transfer": 0.8715128337056521,
+     "dice_transfer": 0.8799463476451271,
+     "folds": 616.0,
+     "centrality_x1e2": 7.857694641249279e-14,
+     "failed_groups": 0.0
+    },
+    "subgroup_atlas_construction": {
+     "split_dice_transfer": 0.8594425572895336,
+     "dice_transfer": 0.8868506976365059,
+     "folds": 958.8140211640211,
+     "centrality_x1e2": 6.975331549164413e-14,
+     "failed_groups": 0.0
+    }
+   },
+   "rank_proxy_valid_spread": -0.3286469450316375,
+   "rank_proxy_honest_spread": -0.14905507940259508,
+   "rank_proxy_all_spread": -0.12877489203593956,
+   "paired": {
+    "oasis3_t1_atlas": [
+     -0.0027764368214172014,
+     9.399791583959915e-05,
+     30
+    ],
+    "subgroup_atlas_construction": [
+     -0.002286123778477875,
+     9.838642579161673e-05,
      66
     ]
    },
@@ -269,17 +239,55 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -0.7777968681002972,
-   "rank_proxy_honest_spread": -0.13172235747271432,
+   "rank_proxy_valid_spread": -0.8488859987926697,
+   "rank_proxy_honest_spread": -0.13770623817933658,
+   "rank_proxy_all_spread": -0.11603154202740255,
    "paired": {
     "oasis3_t1_atlas": [
-     -0.03353771697834454,
+     -0.033537716978344546,
      0.0009438695036211647,
      30
     ],
     "subgroup_atlas_construction": [
-     -0.035702017957888674,
-     0.0006321283396860511,
+     -0.03570201795788868,
+     0.0006321283396860512,
+     66
+    ]
+   },
+   "failures": {
+    "oasis3_t1_atlas": [],
+    "subgroup_atlas_construction": []
+   }
+  },
+  "iterative_atlas": {
+   "scores": {
+    "oasis3_t1_atlas": {
+     "split_dice_transfer": 0.8405350506613752,
+     "dice_transfer": 0.8505963409498113,
+     "folds": 754.0333333333333,
+     "centrality_x1e2": 1.51905290655723e-14,
+     "failed_groups": 0.0
+    },
+    "subgroup_atlas_construction": {
+     "split_dice_transfer": 0.8400161257597699,
+     "dice_transfer": 0.8711703367373363,
+     "folds": 880.9346560846561,
+     "centrality_x1e2": 5.27613470349648e-14,
+     "failed_groups": 0.0
+    }
+   },
+   "rank_proxy_valid_spread": -1.0622541806236918,
+   "rank_proxy_honest_spread": -0.26185486920709383,
+   "rank_proxy_all_spread": -0.22355637687965849,
+   "paired": {
+    "oasis3_t1_atlas": [
+     -0.03447613930193954,
+     0.0015745937333600181,
+     30
+    ],
+    "subgroup_atlas_construction": [
+     -0.021755627588892,
+     0.0009219232890546983,
      66
     ]
    },
@@ -305,17 +313,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -1.1054577372121939,
-   "rank_proxy_honest_spread": -0.3058911264866124,
+   "rank_proxy_valid_spread": -1.2726229825381343,
+   "rank_proxy_honest_spread": -0.3925734160575005,
+   "rank_proxy_all_spread": -0.33871917282232794,
    "paired": {
     "oasis3_t1_atlas": [
-     0.005369101912152079,
+     0.005369101912152078,
      0.0006202774098636204,
      30
     ],
     "subgroup_atlas_construction": [
      0.006262469382824982,
-     0.0003954164830293274,
+     0.0003954164830293276,
      66
     ]
    },
@@ -341,8 +350,9 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -1.6272257387241593,
-   "rank_proxy_honest_spread": -0.2843371812090626,
+   "rank_proxy_valid_spread": -1.8372920695930124,
+   "rank_proxy_honest_spread": -0.3022635243308086,
+   "rank_proxy_all_spread": -0.2547467920804788,
    "paired": {
     "oasis3_t1_atlas": [
      -0.07282306814691167,
@@ -351,7 +361,7 @@
     ],
     "subgroup_atlas_construction": [
      -0.082550563184415,
-     0.0021435244152910268,
+     0.002143524415291027,
      66
     ]
    },
@@ -377,17 +387,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -4.428456857017326,
-   "rank_proxy_honest_spread": -0.7318836779698181,
+   "rank_proxy_valid_spread": -4.708617449229927,
+   "rank_proxy_honest_spread": -0.755804696534479,
+   "rank_proxy_all_spread": -0.6367699388725598,
    "paired": {
     "oasis3_t1_atlas": [
-     -0.18039829070940297,
+     -0.180398290709403,
      0.006349854507472271,
      30
     ],
     "subgroup_atlas_construction": [
-     -0.19613229413286762,
-     0.004283145067505829,
+     -0.1961322941328676,
+     0.00428314506750583,
      66
     ]
    },
@@ -413,8 +424,9 @@
      "failed_groups": 7.0
     }
    },
-   "rank_proxy_valid_spread": -36.06837983713846,
-   "rank_proxy_honest_spread": -5.32426118812326,
+   "rank_proxy_valid_spread": -32.63571295313954,
+   "rank_proxy_honest_spread": -5.208865854885957,
+   "rank_proxy_all_spread": -4.398574176137075,
    "paired": {
     "oasis3_t1_atlas": null,
     "subgroup_atlas_construction": null
@@ -635,8 +647,9 @@
      "failed_groups": 7.0
     }
    },
-   "rank_proxy_valid_spread": -36.06837983713846,
-   "rank_proxy_honest_spread": -5.32426118812326,
+   "rank_proxy_valid_spread": -32.63571295313954,
+   "rank_proxy_honest_spread": -5.208865854885957,
+   "rank_proxy_all_spread": -4.398574176137075,
    "paired": {
     "oasis3_t1_atlas": null,
     "subgroup_atlas_construction": null
@@ -857,8 +870,9 @@
      "failed_groups": 7.0
     }
    },
-   "rank_proxy_valid_spread": -36.06837983713846,
-   "rank_proxy_honest_spread": -5.32426118812326,
+   "rank_proxy_valid_spread": -32.63571295313954,
+   "rank_proxy_honest_spread": -5.208865854885957,
+   "rank_proxy_all_spread": -4.398574176137075,
    "paired": {
     "oasis3_t1_atlas": null,
     "subgroup_atlas_construction": null
@@ -1079,8 +1093,9 @@
      "failed_groups": 7.0
     }
    },
-   "rank_proxy_valid_spread": -36.06837983713846,
-   "rank_proxy_honest_spread": -5.32426118812326,
+   "rank_proxy_valid_spread": -32.63571295313954,
+   "rank_proxy_honest_spread": -5.208865854885957,
+   "rank_proxy_all_spread": -4.398574176137075,
    "paired": {
     "oasis3_t1_atlas": null,
     "subgroup_atlas_construction": null
@@ -1149,8 +1164,9 @@
      "failed_groups": 7.0
     }
    },
-   "rank_proxy_valid_spread": -36.06837983713846,
-   "rank_proxy_honest_spread": -5.32426118812326,
+   "rank_proxy_valid_spread": -32.63571295313954,
+   "rank_proxy_honest_spread": -5.208865854885957,
+   "rank_proxy_all_spread": -4.398574176137075,
    "paired": {
     "oasis3_t1_atlas": null,
     "subgroup_atlas_construction": null
@@ -1219,8 +1235,9 @@
      "failed_groups": 7.0
     }
    },
-   "rank_proxy_valid_spread": -36.06837983713846,
-   "rank_proxy_honest_spread": -5.32426118812326,
+   "rank_proxy_valid_spread": -32.63571295313954,
+   "rank_proxy_honest_spread": -5.208865854885957,
+   "rank_proxy_all_spread": -4.398574176137075,
    "paired": {
     "oasis3_t1_atlas": null,
     "subgroup_atlas_construction": null
@@ -1291,8 +1308,9 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": 0.1649456204413105,
-   "rank_proxy_honest_spread": 0.04450772786403629,
+   "rank_proxy_valid_spread": 0.19308267412366262,
+   "rank_proxy_honest_spread": 0.047086510627975905,
+   "rank_proxy_all_spread": 0.047086510627975905,
    "paired": {
     "oasis3_t1_atlas": [
      0.010040071656044147,
@@ -1301,7 +1319,7 @@
     ],
     "subgroup_atlas_construction": [
      0.009777428166128112,
-     0.0007563191703914178,
+     0.000756319170391418,
      66
     ]
    },
@@ -1327,8 +1345,9 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": 0.10344210823057481,
-   "rank_proxy_honest_spread": 0.04152655581160081,
+   "rank_proxy_valid_spread": 0.17034789981430312,
+   "rank_proxy_honest_spread": 0.04727483008657715,
+   "rank_proxy_all_spread": 0.04727483008657715,
    "paired": {
     "oasis3_t1_atlas": [
      0.01153684904786848,
@@ -1336,8 +1355,8 @@
      30
     ],
     "subgroup_atlas_construction": [
-     0.010875295464029697,
-     0.0009682487073785753,
+     0.010875295464029698,
+     0.0009682487073785755,
      66
     ]
    },
@@ -1363,17 +1382,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": 0.015971737501873827,
-   "rank_proxy_honest_spread": -6.229047764410049e-05,
+   "rank_proxy_valid_spread": 0.0022976805351554745,
+   "rank_proxy_honest_spread": -0.0013003360906816987,
+   "rank_proxy_all_spread": -0.0013003360906816987,
    "paired": {
     "oasis3_t1_atlas": [
-     -0.00037097772816483776,
+     -0.0003709777281648378,
      0.00023042724313080966,
      30
     ],
     "subgroup_atlas_construction": [
      -0.0007109008949293816,
-     0.0001748851735496907,
+     0.00017488517354969074,
      66
     ]
    },
@@ -1401,6 +1421,7 @@
    },
    "rank_proxy_valid_spread": 0.0,
    "rank_proxy_honest_spread": 0.0,
+   "rank_proxy_all_spread": 0.0,
    "paired": {
     "oasis3_t1_atlas": [
      0.0,
@@ -1435,17 +1456,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -0.5935751634780159,
-   "rank_proxy_honest_spread": -0.15257037033369383,
+   "rank_proxy_valid_spread": -0.6650588666770456,
+   "rank_proxy_honest_spread": -0.15910503245909882,
+   "rank_proxy_all_spread": -0.15910503245909882,
    "paired": {
     "oasis3_t1_atlas": [
-     -0.03219790179399474,
+     -0.03219790179399473,
      0.000977164216455037,
      30
     ],
     "subgroup_atlas_construction": [
      -0.03403298020735516,
-     0.0005466442030846659,
+     0.000546644203084666,
      66
     ]
    },
@@ -1471,17 +1493,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -0.9796158150471495,
-   "rank_proxy_honest_spread": -0.32037153966162574,
+   "rank_proxy_valid_spread": -1.5833745574576412,
+   "rank_proxy_honest_spread": -0.41984720822138505,
+   "rank_proxy_all_spread": -0.41984720822138505,
    "paired": {
     "oasis3_t1_atlas": [
-     -0.04061294835796327,
-     0.002272730882394266,
+     -0.040612948357963266,
+     0.0022727308823942654,
      30
     ],
     "subgroup_atlas_construction": [
-     -0.025874856889964458,
-     0.0010713752386261968,
+     -0.025874856889964454,
+     0.001071375238626197,
      66
     ]
    },
@@ -1507,17 +1530,18 @@
      "failed_groups": 0.0
     }
    },
-   "rank_proxy_valid_spread": -3.6709439536089397,
-   "rank_proxy_honest_spread": -0.9098769290465593,
+   "rank_proxy_valid_spread": -3.988190223148722,
+   "rank_proxy_honest_spread": -0.9391589751853681,
+   "rank_proxy_all_spread": -0.9391589751853681,
    "paired": {
     "oasis3_t1_atlas": [
      -0.18103297592273662,
-     0.006803020933527923,
+     0.0068030209335279215,
      30
     ],
     "subgroup_atlas_construction": [
-     -0.2013311824267601,
-     0.004102515029937766,
+     -0.20133118242676007,
+     0.004102515029937767,
      66
     ]
    },
@@ -1543,8 +1567,9 @@
      "failed_groups": 7.0
     }
    },
-   "rank_proxy_valid_spread": -33.99688004133971,
-   "rank_proxy_honest_spread": -6.404984994362921,
+   "rank_proxy_valid_spread": -30.44165426166922,
+   "rank_proxy_honest_spread": -6.265741179887829,
+   "rank_proxy_all_spread": -6.265741179887829,
    "paired": {
     "oasis3_t1_atlas": null,
     "subgroup_atlas_construction": null

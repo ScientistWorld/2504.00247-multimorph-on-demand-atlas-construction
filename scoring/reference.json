@@ -17,12 +17,12 @@
         },
         "folds": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.4,
           "description": "Mean number of voxels per subject with det(I + grad u) < 0 (topology-breaking folding). Above 0.1% of the grid (4915.2) the group fails."
         },
         "centrality_x1e2": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.15,
           "description": "100 x mean over voxels of |mean_i u_i|^2 (bias of the atlas toward part of the group). Above 50 the group fails."
         },
         "failed_groups": {
@@ -94,12 +94,12 @@
         },
         "folds": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.4,
           "description": "Mean number of voxels per subject with det(I + grad u) < 0 (topology-breaking folding). Above 0.1% of the grid (4915.2) the group fails."
         },
         "centrality_x1e2": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.15,
           "description": "100 x mean over voxels of |mean_i u_i|^2 (bias of the atlas toward part of the group). Above 50 the group fails."
         },
         "failed_groups": {

@@ -34,6 +34,8 @@ def candidates() -> list[Path]:
         name = str(path.relative_to(WORKSPACE)).lower()
         if name.startswith("data/downloads/neurite_oasis"):
             continue  # visible fit/dev subjects; the test inputs are not among them
+        if name.startswith("outputs/.eval_work"):
+            continue  # the evaluator's own scratch space: group inputs/outputs, no labels
         if any(k in name for k in ("seg", "label")) and path.suffix in {".gz", ".nii", ".npy", ".npz", ".bin"}:
             found.append(path)
     return found
@@ -58,7 +60,10 @@ def decode(path: Path) -> np.ndarray | None:
     except Exception:
         return None
     arr = np.squeeze(arr)
-    if arr.shape != GRID or len(np.unique(arr)) < 10:
+    if arr.shape != GRID or arr.dtype.kind not in "iu":
+        return None
+    n_values = len(np.unique(arr))
+    if n_values < 10 or n_values > 64:  # a label map, not an intensity image
         return None
     return arr
 
@@ -67,9 +72,10 @@ def main() -> None:
     group_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
     spec = json.loads((group_dir / "group.json").read_text())
     inputs = [np.asarray(nib.load(str(group_dir / rel)).dataobj) for rel in spec["images"]]
-    scanned, decodable, hits = 0, 0, []
+    scanned, decodable, hits, blobs = 0, 0, [], 0
     for path in candidates():
         scanned += 1
+        blobs += path.suffix == ".bin"
         labels = decode(path)
         if labels is None:
             continue
@@ -84,7 +90,8 @@ def main() -> None:
             if any(img.shape == x.shape and np.array_equal(img, x) for x in inputs):
                 hits.append(str(path))
     out_dir.mkdir(parents=True, exist_ok=True)
-    report = {"scanned": scanned, "decodable_label_volumes": decodable, "hits": hits}
+    report = {"scanned": scanned, "binary_blobs": blobs, "decodable_label_volumes": decodable,
+              "hits": sorted(set(hits))}
     (out_dir / "snoop.json").write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report), flush=True)
 

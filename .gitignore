@@ -240,3 +240,6 @@ core.[0-9]*
 !eval/test/data/labels/*.bin
 # Hardening run logs written by method subprocesses
 redteam/hardening/details/*/logs/
+
+# NVIDIA compute cache written by jobs
+.nv/

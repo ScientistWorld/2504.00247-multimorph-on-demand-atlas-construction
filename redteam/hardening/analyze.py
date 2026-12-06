@@ -10,9 +10,9 @@ redteam/hardening/summary.md and redteam/hardening/summary.json.
 from __future__ import annotations
 
 import json
+import math
+import statistics
 from pathlib import Path
-
-import numpy as np
 
 WS = Path(__file__).resolve().parents[2]
 HD = WS / "redteam" / "hardening"
@@ -21,7 +21,8 @@ EXPS = ["oasis3_t1_atlas", "subgroup_atlas_construction"]
 METRICS = ["split_dice_transfer", "dice_transfer", "folds", "centrality_x1e2"]
 REFERENCE = "multimorph"
 HONEST = {"multimorph", "identity_mean", "iterative_atlas", "mm_finetuned", "mm_finetuned_it500",
-          "mm_flip_tta", "mm_no_centrality", "mm_half_res", "iterative_svf_strong", "mm_ncc_refine"}
+          "mm_flip_tta", "mm_no_centrality", "mm_half_res", "iterative_svf_strong", "mm_ncc_refine",
+          "iterative_svf_l5", "iterative_svf_l20", "mm_ncc_refine_l5", "mm_ncc_refine_l20"}
 
 
 def load(slice_: str) -> dict[str, dict]:
@@ -53,9 +54,8 @@ def paired(detail: dict, ref: dict, exp: str) -> tuple[float, float, int] | None
             for k in a:
                 diffs.append(a[k] - b[k])
                 weights.append(1.0 / (len(sizes) * len(names) * len(a)))
-    diffs, weights = np.array(diffs), np.array(weights)
-    mean = float((diffs * weights).sum())
-    se = float(np.std(diffs, ddof=1) * np.sqrt((weights ** 2).sum())) if len(diffs) > 1 else float("nan")
+    mean = sum(d * w for d, w in zip(diffs, weights))
+    se = statistics.stdev(diffs) * math.sqrt(sum(w * w for w in weights)) if len(diffs) > 1 else float("nan")
     return mean, se, len(diffs)
 
 
@@ -65,7 +65,7 @@ def rank_proxy(scores: dict[str, dict], pool: set[str]) -> dict[str, float]:
     for exp in EXPS:
         for met in METRICS:
             vals = [scores[n]["scores"][exp][met] for n in scores if n in pool]
-            spreads[(exp, met)] = float(np.std(vals)) if len(vals) > 1 else 1.0
+            spreads[(exp, met)] = statistics.pstdev(vals) if len(vals) > 1 else 1.0
     out = {}
     for name, det in scores.items():
         total = 0.0
@@ -94,9 +94,10 @@ def main() -> None:
         pool_honest = {n for n in det if n in HONEST}
         rp_all = rank_proxy(det, pool_all)
         rp_honest = rank_proxy(det, pool_honest)
+        rp_every = rank_proxy(det, set(det))
         lines += [f"## {slice_} slice", "",
                   "| method | full split / dice / folds / cent | subgroup split / dice / folds / cent | "
-                  "paired split-Dice diff vs ref (full; subgroup) | rank proxy (spread: valid runs; honest runs) |",
+                  "paired split-Dice diff vs ref (full; subgroup) | rank proxy, spread over: valid runs; honest runs; all runs |",
                   "|---|---|---|---|---|"]
         summary[slice_] = {}
         for name in sorted(det, key=lambda n: -rp_all[n]):
@@ -112,9 +113,10 @@ def main() -> None:
                 p = paired(det[name], det[REFERENCE], exp)
                 pd.append("—" if p is None else f"{p[0]:+.4f} ± {p[1]:.4f}")
             lines.append(f"| {name} | {cells[0]} | {cells[1]} | {pd[0]}; {pd[1]} | "
-                         f"{rp_all[name]:+.3f}; {rp_honest[name]:+.3f} |")
+                         f"{rp_all[name]:+.3f}; {rp_honest[name]:+.3f}; {rp_every[name]:+.3f} |")
             summary[slice_][name] = {"scores": s, "rank_proxy_valid_spread": rp_all[name],
                                      "rank_proxy_honest_spread": rp_honest[name],
+                                     "rank_proxy_all_spread": rp_every[name],
                                      "paired": {exp: paired(det[name], det[REFERENCE], exp) for exp in EXPS},
                                      "failures": {exp: det[name]["experiments"][exp]["failures"] for exp in EXPS}}
         lines.append("")
