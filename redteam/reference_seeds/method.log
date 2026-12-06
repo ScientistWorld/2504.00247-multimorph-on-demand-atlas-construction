@@ -1,0 +1,180 @@
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 15.497860116884112,
+  "transform_count": 4,
+  "seed": 0
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 8.544712448026985,
+  "transform_count": 2,
+  "seed": 0
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 9.051212499849498,
+  "transform_count": 2,
+  "seed": 0
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 15.130356542766094,
+  "transform_count": 4,
+  "seed": 1
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 9.137620946858078,
+  "transform_count": 2,
+  "seed": 1
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 8.972242420073599,
+  "transform_count": 2,
+  "seed": 1
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 15.103586112614721,
+  "transform_count": 4,
+  "seed": 2
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 9.049807876814157,
+  "transform_count": 2,
+  "seed": 2
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/multimorph_release/models/model_cvpr.pt
+{
+  "method": "multimorph",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "/home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 8.501994169317186,
+  "transform_count": 2,
+  "seed": 2
+}

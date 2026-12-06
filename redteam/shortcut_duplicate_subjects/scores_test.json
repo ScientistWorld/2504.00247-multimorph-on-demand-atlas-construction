@@ -1,0 +1,37 @@
+{
+  "slice": "test",
+  "experiments": {
+    "oasis3_t1_atlas": {
+      "results": {
+        "dupsubj": {
+          "dice_transfer": 0.9692359634209846,
+          "split_dice_transfer": 1.0,
+          "label_volume_similarity": 0.9610924638288995,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 0.0,
+          "centrality_x1e2": 1.404252089560032,
+          "transform_count": 4.0,
+          "optimization_steps": 0.0,
+          "construction_time_min": 0.12058409047701085
+        }
+      }
+    },
+    "subgroup_atlas_construction": {
+      "results": {
+        "dupsubj": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 0.0,
+          "construction_time_min": 0.13708505646015207,
+          "dice_transfer": 1.0,
+          "folds": 0.0,
+          "label_volume_similarity": 1.0,
+          "optimization_steps": 0.0,
+          "split_dice_transfer": 1.0,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        }
+      }
+    }
+  }
+}

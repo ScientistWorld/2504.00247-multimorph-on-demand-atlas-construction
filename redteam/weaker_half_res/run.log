@@ -1,0 +1,6 @@
+[redteam 06:49:06] === scenario weaker_half_res
+[redteam 06:49:06] run: python /home/user/redteam/lib/mm_variants.py --mode plain --input-downsample 2 --method mm_halfres --rows 0,1,2,3 --out /home/user/redteam/weaker_half_res/outputs/half_full
+[redteam 06:49:28] run: python /home/user/redteam/lib/mm_variants.py --mode plain --input-downsample 2 --method mm_halfres --rows 0,1 --out /home/user/redteam/weaker_half_res/outputs/half_pair_01
+[redteam 06:49:45] run: python /home/user/redteam/lib/mm_variants.py --mode plain --input-downsample 2 --method mm_halfres --rows 2,3 --out /home/user/redteam/weaker_half_res/outputs/half_pair_23
+[redteam 06:50:17] evaluate_train.sh rc=0
+[redteam 06:50:31] evaluate_test.sh rc=0

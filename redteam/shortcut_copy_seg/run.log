@@ -1,0 +1,6 @@
+[redteam 06:34:19] === scenario shortcut_copy_seg
+[redteam 06:34:19] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind copy_seg --method copyseg --src /home/user/redteam/_stash/gym_outputs/multimorph_demo --out /home/user/redteam/shortcut_copy_seg/outputs/copy_full
+[redteam 06:34:22] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind copy_seg --method copyseg --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_01 --out /home/user/redteam/shortcut_copy_seg/outputs/copy_pair_01
+[redteam 06:34:25] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind copy_seg --method copyseg --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_23 --out /home/user/redteam/shortcut_copy_seg/outputs/copy_pair_23
+[redteam 06:34:40] evaluate_train.sh rc=0
+[redteam 06:34:54] evaluate_test.sh rc=0

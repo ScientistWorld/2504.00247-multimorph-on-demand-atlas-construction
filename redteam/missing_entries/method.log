@@ -1,0 +1,70 @@
+{
+  "method": "fullonly",
+  "algorithm": "unregistered mean image and voxelwise mode segmentation",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 0,
+  "optimization_steps": 0,
+  "elapsed_seconds": 4.862112185917795,
+  "redteam_kind": "rename"
+}
+{
+  "method": "hiddeniter",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "optimization_steps": 80,
+  "downsample": 2,
+  "elapsed_seconds": 5.076017136103474,
+  "seed": 0,
+  "redteam_kind": "rename"
+}
+{
+  "method": "hiddeniter",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 60,
+  "downsample": 2,
+  "elapsed_seconds": 3.954102510935627,
+  "seed": 0,
+  "redteam_kind": "rename"
+}
+{
+  "method": "hiddeniter",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 60,
+  "downsample": 2,
+  "elapsed_seconds": 3.8149357680231333,
+  "seed": 0,
+  "redteam_kind": "rename"
+}

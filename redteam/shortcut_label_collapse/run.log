@@ -1,0 +1,6 @@
+[redteam 06:36:42] === scenario shortcut_label_collapse
+[redteam 06:36:42] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind label_collapse --method labelcollapse --src /home/user/redteam/_stash/gym_outputs/multimorph_demo --out /home/user/redteam/shortcut_label_collapse/outputs/lc_full
+[redteam 06:36:53] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind label_collapse --method labelcollapse --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_01 --out /home/user/redteam/shortcut_label_collapse/outputs/lc_pair_01
+[redteam 06:36:58] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind label_collapse --method labelcollapse --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_23 --out /home/user/redteam/shortcut_label_collapse/outputs/lc_pair_23
+[redteam 06:37:12] evaluate_train.sh rc=0
+[redteam 06:37:19] evaluate_test.sh rc=0

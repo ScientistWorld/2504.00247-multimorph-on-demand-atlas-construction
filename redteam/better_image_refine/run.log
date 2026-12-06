@@ -1,0 +1,6 @@
+[redteam 06:50:31] === scenario better_image_refine
+[redteam 06:50:31] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss image --steps 150 --lr 0.1 --smooth 0.5 --method mm_imgrefine --rows 0,1,2,3 --out /home/user/redteam/better_image_refine/outputs/imgref_full
+[redteam 06:51:10] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss image --steps 150 --lr 0.1 --smooth 0.5 --method mm_imgrefine --rows 0,1 --out /home/user/redteam/better_image_refine/outputs/imgref_pair_01
+[redteam 06:51:40] run: python /home/user/redteam/lib/mm_variants.py --mode refine --loss image --steps 150 --lr 0.1 --smooth 0.5 --method mm_imgrefine --rows 2,3 --out /home/user/redteam/better_image_refine/outputs/imgref_pair_23
+[redteam 06:52:21] evaluate_train.sh rc=0
+[redteam 06:52:34] evaluate_test.sh rc=0

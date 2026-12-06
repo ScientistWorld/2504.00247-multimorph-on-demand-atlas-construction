@@ -1,0 +1,104 @@
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+{
+  "method": "mm_cascade2",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 30.579384440090507,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/better_cascade/outputs/casc_full",
+    "method": "mm_cascade2",
+    "seed": 0,
+    "mode": "plain",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 2,
+    "loss": "image",
+    "steps": 100,
+    "lr": 0.1,
+    "smooth": 0.5,
+    "report_steps": 1
+  }
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+{
+  "method": "mm_cascade2",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 18.07401963835582,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/better_cascade/outputs/casc_pair_01",
+    "method": "mm_cascade2",
+    "seed": 0,
+    "mode": "plain",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 2,
+    "loss": "image",
+    "steps": 100,
+    "lr": 0.1,
+    "smooth": 0.5,
+    "report_steps": 1
+  }
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+{
+  "method": "mm_cascade2",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 17.901336919981986,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/better_cascade/outputs/casc_pair_23",
+    "method": "mm_cascade2",
+    "seed": 0,
+    "mode": "plain",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 2,
+    "loss": "image",
+    "steps": 100,
+    "lr": 0.1,
+    "smooth": 0.5,
+    "report_steps": 1
+  }
+}

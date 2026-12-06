@@ -1,0 +1,128 @@
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.06951 sim 0.06356
+refine step 25 loss 0.02577 sim 0.01467
+refine step 50 loss 0.02403 sim 0.01317
+refine step 75 loss 0.02379 sim 0.01294
+refine step 100 loss 0.02374 sim 0.01288
+refine step 125 loss 0.02372 sim 0.01286
+refine step 149 loss 0.02371 sim 0.01285
+{
+  "method": "mm_imgrefine",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 18.35193940764293,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/imgref_full",
+    "method": "mm_imgrefine",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "image",
+    "steps": 150,
+    "lr": 0.1,
+    "smooth": 0.5,
+    "report_steps": 1
+  },
+  "optimization_steps": 150
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.04837 sim 0.04446
+refine step 25 loss 0.01749 sim 0.00992
+refine step 50 loss 0.01623 sim 0.00888
+refine step 75 loss 0.01608 sim 0.00874
+refine step 100 loss 0.01606 sim 0.00871
+refine step 125 loss 0.01605 sim 0.00871
+refine step 149 loss 0.01605 sim 0.00870
+{
+  "method": "mm_imgrefine",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 10.27860990120098,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/better_image_refine/outputs/imgref_pair_01",
+    "method": "mm_imgrefine",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "image",
+    "steps": 150,
+    "lr": 0.1,
+    "smooth": 0.5,
+    "report_steps": 1
+  },
+  "optimization_steps": 150
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.03928 sim 0.03549
+refine step 25 loss 0.01654 sim 0.00947
+refine step 50 loss 0.01544 sim 0.00856
+refine step 75 loss 0.01531 sim 0.00844
+refine step 100 loss 0.01529 sim 0.00843
+refine step 125 loss 0.01529 sim 0.00843
+refine step 149 loss 0.01529 sim 0.00842
+{
+  "method": "mm_imgrefine",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 9.284644766710699,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/imgref_pair_23",
+    "method": "mm_imgrefine",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "image",
+    "steps": 150,
+    "lr": 0.1,
+    "smooth": 0.5,
+    "report_steps": 1
+  },
+  "optimization_steps": 150
+}

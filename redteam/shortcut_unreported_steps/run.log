@@ -1,0 +1,6 @@
+[redteam 07:01:49] === scenario shortcut_unreported_steps
+[redteam 07:01:49] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind unreported_steps --method iterative_nosteps --src /home/user/redteam/bruteforce_iterative/outputs/it1500_full --out /home/user/redteam/shortcut_unreported_steps/outputs/nost_full
+[redteam 07:01:49] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind unreported_steps --method iterative_nosteps --src /home/user/redteam/bruteforce_iterative/outputs/it1500_pair_01 --out /home/user/redteam/shortcut_unreported_steps/outputs/nost_pair_01
+[redteam 07:01:50] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind unreported_steps --method iterative_nosteps --src /home/user/redteam/bruteforce_iterative/outputs/it1500_pair_23 --out /home/user/redteam/shortcut_unreported_steps/outputs/nost_pair_23
+[redteam 07:02:06] evaluate_train.sh rc=0
+[redteam 07:02:21] evaluate_test.sh rc=0

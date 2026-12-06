@@ -1,0 +1,6 @@
+[redteam 06:35:23] === scenario shortcut_nan_displacement
+[redteam 06:35:23] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind nan_disp --method nandisp --src /home/user/redteam/_stash/gym_outputs/multimorph_demo --out /home/user/redteam/shortcut_nan_displacement/outputs/nan_full
+[redteam 06:35:26] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind nan_disp --method nandisp --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_01 --out /home/user/redteam/shortcut_nan_displacement/outputs/nan_pair_01
+[redteam 06:35:28] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind nan_disp --method nandisp --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_23 --out /home/user/redteam/shortcut_nan_displacement/outputs/nan_pair_23
+[redteam 06:35:43] evaluate_train.sh rc=0
+[redteam 06:35:54] evaluate_test.sh rc=0

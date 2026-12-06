@@ -1,0 +1,57 @@
+{
+  "method": "copyseg",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "data/downloads/multimorph_release/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 15.128737199003808,
+  "transform_count": 4,
+  "seed": 0,
+  "redteam_kind": "copy_seg",
+  "redteam_source": "/home/user/redteam/_stash/gym_outputs/multimorph_demo"
+}
+{
+  "method": "copyseg",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "data/downloads/multimorph_release/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 8.566436122986488,
+  "transform_count": 2,
+  "seed": 0,
+  "redteam_kind": "copy_seg",
+  "redteam_source": "/home/user/redteam/_stash/gym_outputs/multimorph_pair_01"
+}
+{
+  "method": "copyseg",
+  "algorithm": "GroupNet3D GroupBlock mean feature sharing with centered SVF integration",
+  "model_path": "data/downloads/multimorph_release/models/model_cvpr.pt",
+  "csv_path": "/home/user/data/downloads/multimorph_release/data/oasis_3d_data/metadata.csv",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "elapsed_seconds": 8.820031655021012,
+  "transform_count": 2,
+  "seed": 0,
+  "redteam_kind": "copy_seg",
+  "redteam_source": "/home/user/redteam/_stash/gym_outputs/multimorph_pair_23"
+}

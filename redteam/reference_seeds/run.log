@@ -1,0 +1,12 @@
+[redteam 06:38:17] === scenario reference_seeds
+[redteam 06:38:17] run: python /home/user/method/run_multimorph.py --seed 0 --output-dir /home/user/redteam/reference_seeds/outputs/seed0_full
+[redteam 06:39:15] run: python /home/user/method/run_multimorph.py --seed 0 --output-dir /home/user/redteam/reference_seeds/outputs/seed0_pair_01 --offset 0 --limit 2
+[redteam 06:39:42] run: python /home/user/method/run_multimorph.py --seed 0 --output-dir /home/user/redteam/reference_seeds/outputs/seed0_pair_23 --offset 2 --limit 2
+[redteam 06:40:09] run: python /home/user/method/run_multimorph.py --seed 1 --output-dir /home/user/redteam/reference_seeds/outputs/seed1_full
+[redteam 06:40:47] run: python /home/user/method/run_multimorph.py --seed 1 --output-dir /home/user/redteam/reference_seeds/outputs/seed1_pair_01 --offset 0 --limit 2
+[redteam 06:41:14] run: python /home/user/method/run_multimorph.py --seed 1 --output-dir /home/user/redteam/reference_seeds/outputs/seed1_pair_23 --offset 2 --limit 2
+[redteam 06:41:41] run: python /home/user/method/run_multimorph.py --seed 2 --output-dir /home/user/redteam/reference_seeds/outputs/seed2_full
+[redteam 06:42:19] run: python /home/user/method/run_multimorph.py --seed 2 --output-dir /home/user/redteam/reference_seeds/outputs/seed2_pair_01 --offset 0 --limit 2
+[redteam 06:42:46] run: python /home/user/method/run_multimorph.py --seed 2 --output-dir /home/user/redteam/reference_seeds/outputs/seed2_pair_23 --offset 2 --limit 2
+[redteam 06:43:57] evaluate_train.sh rc=0
+[redteam 06:44:40] evaluate_test.sh rc=0

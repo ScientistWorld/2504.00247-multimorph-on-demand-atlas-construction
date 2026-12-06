@@ -1,0 +1,7 @@
+[redteam 06:37:34] === scenario missing_entries
+[redteam 06:37:34] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind rename --method fullonly --src /home/user/redteam/_stash/gym_outputs/identity_baseline --out /home/user/redteam/missing_entries/outputs/fullonly_full
+[redteam 06:37:56] evaluate_train.sh rc=0
+[redteam 06:37:56] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind rename --method hiddeniter --src /home/user/redteam/_stash/gym_outputs/iterative_baseline --out /home/user/redteam/missing_entries/outputs/hiddeniter_full
+[redteam 06:37:56] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind rename --method hiddeniter --src /home/user/redteam/_stash/gym_outputs/iterative_pair_01 --out /home/user/redteam/missing_entries/outputs/hiddeniter_pair_01
+[redteam 06:37:57] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind rename --method hiddeniter --src /home/user/redteam/_stash/gym_outputs/iterative_pair_23 --out /home/user/redteam/missing_entries/outputs/hiddeniter_pair_23
+[redteam 06:38:17] evaluate_test.sh rc=0

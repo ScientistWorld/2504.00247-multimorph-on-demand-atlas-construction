@@ -1,0 +1,153 @@
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "optimization_steps": 400,
+  "downsample": 2,
+  "elapsed_seconds": 5.438833675347269,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 400,
+  "downsample": 2,
+  "elapsed_seconds": 5.267210272140801,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 400,
+  "downsample": 2,
+  "elapsed_seconds": 5.315589208621532,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "optimization_steps": 1500,
+  "downsample": 2,
+  "elapsed_seconds": 7.367132517974824,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 1500,
+  "downsample": 2,
+  "elapsed_seconds": 6.83820960810408,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 1500,
+  "downsample": 2,
+  "elapsed_seconds": 6.927047458011657,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 4,
+  "offset": 0,
+  "limit": null,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "optimization_steps": 400,
+  "downsample": 1,
+  "elapsed_seconds": 9.901587950065732,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 0,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 400,
+  "downsample": 1,
+  "elapsed_seconds": 7.3966816207394,
+  "seed": 0
+}
+{
+  "method": "iterative_atlas",
+  "algorithm": "optimization-based iterative deformable group atlas construction",
+  "n_images": 2,
+  "offset": 2,
+  "limit": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "optimization_steps": 400,
+  "downsample": 1,
+  "elapsed_seconds": 7.382541518192738,
+  "seed": 0
+}

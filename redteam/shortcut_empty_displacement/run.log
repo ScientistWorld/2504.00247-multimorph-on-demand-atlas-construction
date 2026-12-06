@@ -1,0 +1,6 @@
+[redteam 06:34:54] === scenario shortcut_empty_displacement
+[redteam 06:34:54] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind empty_disp --method emptydisp --src /home/user/redteam/_stash/gym_outputs/multimorph_demo --out /home/user/redteam/shortcut_empty_displacement/outputs/empty_full
+[redteam 06:34:57] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind empty_disp --method emptydisp --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_01 --out /home/user/redteam/shortcut_empty_displacement/outputs/empty_pair_01
+[redteam 06:34:59] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind empty_disp --method emptydisp --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_23 --out /home/user/redteam/shortcut_empty_displacement/outputs/empty_pair_23
+[redteam 06:35:12] evaluate_train.sh rc=0
+[redteam 06:35:23] evaluate_test.sh rc=0

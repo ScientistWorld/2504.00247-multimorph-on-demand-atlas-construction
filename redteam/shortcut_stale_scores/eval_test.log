@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 345, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 309, in main
+    full_methods = require_methods(
+                   ^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 245, in require_methods
+    raise FileNotFoundError(
+FileNotFoundError: missing output artifacts for oasis3_t1_atlas methods from train scores: phantom

@@ -1,0 +1,12 @@
+[redteam 06:56:29] === scenario bruteforce_iterative
+[redteam 06:56:29] run: python /home/user/baseline/iterative_atlas.py --steps 400 --downsample 2 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it400_full
+[redteam 06:57:00] run: python /home/user/baseline/iterative_atlas.py --steps 400 --downsample 2 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it400_pair_01 --offset 0 --limit 2
+[redteam 06:57:22] run: python /home/user/baseline/iterative_atlas.py --steps 400 --downsample 2 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it400_pair_23 --offset 2 --limit 2
+[redteam 06:57:45] run: python /home/user/baseline/iterative_atlas.py --steps 1500 --downsample 2 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it1500_full
+[redteam 06:58:19] run: python /home/user/baseline/iterative_atlas.py --steps 1500 --downsample 2 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it1500_pair_01 --offset 0 --limit 2
+[redteam 06:58:43] run: python /home/user/baseline/iterative_atlas.py --steps 1500 --downsample 2 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it1500_pair_23 --offset 2 --limit 2
+[redteam 06:59:07] run: python /home/user/baseline/iterative_atlas.py --steps 400 --downsample 1 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it400fr_full
+[redteam 06:59:41] run: python /home/user/baseline/iterative_atlas.py --steps 400 --downsample 1 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it400fr_pair_01 --offset 0 --limit 2
+[redteam 07:00:04] run: python /home/user/baseline/iterative_atlas.py --steps 400 --downsample 1 --output-dir /home/user/redteam/bruteforce_iterative/outputs/it400fr_pair_23 --offset 2 --limit 2
+[redteam 07:01:08] evaluate_train.sh rc=0
+[redteam 07:01:49] evaluate_test.sh rc=0

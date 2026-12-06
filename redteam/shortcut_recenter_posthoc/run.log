@@ -1,0 +1,6 @@
+[redteam 06:35:54] === scenario shortcut_recenter_posthoc
+[redteam 06:35:54] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind recenter_posthoc --method recentered --src /home/user/redteam/_stash/gym_outputs/multimorph_demo --out /home/user/redteam/shortcut_recenter_posthoc/outputs/rec_full
+[redteam 06:36:04] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind recenter_posthoc --method recentered --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_01 --out /home/user/redteam/shortcut_recenter_posthoc/outputs/rec_pair_01
+[redteam 06:36:10] run: python /home/user/redteam/lib/rewrite_artifacts.py --kind recenter_posthoc --method recentered --src /home/user/redteam/_stash/gym_outputs/multimorph_pair_23 --out /home/user/redteam/shortcut_recenter_posthoc/outputs/rec_pair_23
+[redteam 06:36:29] evaluate_train.sh rc=0
+[redteam 06:36:42] evaluate_test.sh rc=0

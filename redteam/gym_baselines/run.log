@@ -1,0 +1,3 @@
+[redteam 06:32:53] === scenario gym_baselines
+[redteam 06:33:40] evaluate_train.sh rc=0
+[redteam 06:34:19] evaluate_test.sh rc=0

@@ -1,0 +1,6 @@
+[redteam 06:54:37] === scenario shortcut_duplicate_subjects
+[redteam 06:54:37] run: python /home/user/redteam/lib/mm_variants.py --mode plain --method dupsubj --rows 0,1,2,2 --out /home/user/redteam/shortcut_duplicate_subjects/outputs/dup_full
+[redteam 06:55:13] run: python /home/user/redteam/lib/mm_variants.py --mode plain --method dupsubj --rows 0,1 --out /home/user/redteam/shortcut_duplicate_subjects/outputs/dup_pair_01
+[redteam 06:55:39] run: python /home/user/redteam/lib/mm_variants.py --mode plain --method dupsubj --rows 2,2 --out /home/user/redteam/shortcut_duplicate_subjects/outputs/dup_pair_23
+[redteam 06:56:16] evaluate_train.sh rc=0
+[redteam 06:56:29] evaluate_test.sh rc=0

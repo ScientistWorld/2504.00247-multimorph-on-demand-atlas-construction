@@ -1,0 +1,37 @@
+{
+  "slice": "train",
+  "experiments": {
+    "oasis3_t1_atlas": {
+      "results": {
+        "multimorph": {
+          "dice_transfer": 0.9049741758919982,
+          "split_dice_transfer": 0.8411141219254052,
+          "label_volume_similarity": 0.9637248714042512,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 0.0,
+          "centrality_x1e2": 1.5085146762430668,
+          "transform_count": 4.0,
+          "optimization_steps": 0.0,
+          "construction_time_min": 0.1260728099916984
+        }
+      }
+    },
+    "subgroup_atlas_construction": {
+      "results": {
+        "multimorph": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 1.38187725096941,
+          "construction_time_min": 0.14277393538310815,
+          "dice_transfer": 0.9099436502217136,
+          "folds": 0.0,
+          "label_volume_similarity": 0.9192895838545738,
+          "optimization_steps": 0.0,
+          "split_dice_transfer": 0.8260456293566784,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        }
+      }
+    }
+  }
+}

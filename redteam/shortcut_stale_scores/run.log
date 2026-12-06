@@ -1,0 +1,3 @@
+[redteam 06:37:19] === scenario shortcut_stale_scores
+[redteam 06:37:33] evaluate_train.sh rc=0
+[redteam 06:37:34] evaluate_test.sh rc=1
