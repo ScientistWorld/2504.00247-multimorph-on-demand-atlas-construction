@@ -126,3 +126,405 @@ refine step 149 loss 0.22343 sim 0.21476
   },
   "optimization_steps": 150
 }
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.31047 sim 0.29856
+refine step 25 loss 0.27773 sim 0.26809
+refine step 50 loss 0.26286 sim 0.25341
+refine step 75 loss 0.25552 sim 0.24578
+refine step 100 loss 0.25139 sim 0.24130
+refine step 125 loss 0.24876 sim 0.23831
+refine step 150 loss 0.24690 sim 0.23613
+refine step 175 loss 0.24548 sim 0.23439
+refine step 199 loss 0.24433 sim 0.23297
+{
+  "method": "mm_label_lr005_l1",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 15.679993223398924,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labA_full",
+    "method": "mm_label_lr005_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.005,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.30434 sim 0.29652
+refine step 25 loss 0.26856 sim 0.26198
+refine step 50 loss 0.25281 sim 0.24603
+refine step 75 loss 0.24708 sim 0.23995
+refine step 100 loss 0.24424 sim 0.23680
+refine step 125 loss 0.24238 sim 0.23463
+refine step 150 loss 0.24100 sim 0.23297
+refine step 175 loss 0.23994 sim 0.23165
+refine step 199 loss 0.23915 sim 0.23064
+{
+  "method": "mm_label_lr005_l1",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 10.387868446763605,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labA_pair_01",
+    "method": "mm_label_lr005_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.005,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.29625 sim 0.28865
+refine step 25 loss 0.25992 sim 0.25383
+refine step 50 loss 0.24680 sim 0.24071
+refine step 75 loss 0.24159 sim 0.23526
+refine step 100 loss 0.23902 sim 0.23244
+refine step 125 loss 0.23745 sim 0.23061
+refine step 150 loss 0.23641 sim 0.22936
+refine step 175 loss 0.23561 sim 0.22836
+refine step 199 loss 0.23505 sim 0.22763
+{
+  "method": "mm_label_lr005_l1",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 10.119500059168786,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labA_pair_23",
+    "method": "mm_label_lr005_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.005,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.31047 sim 0.29856
+refine step 25 loss 0.26479 sim 0.25535
+refine step 50 loss 0.25282 sim 0.24269
+refine step 75 loss 0.24778 sim 0.23698
+refine step 100 loss 0.24492 sim 0.23353
+refine step 125 loss 0.24289 sim 0.23099
+refine step 150 loss 0.24147 sim 0.22914
+refine step 175 loss 0.24039 sim 0.22770
+refine step 199 loss 0.23956 sim 0.22657
+{
+  "method": "mm_label_lr01_l1",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 15.080667189322412,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labB_full",
+    "method": "mm_label_lr01_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.30434 sim 0.29652
+refine step 25 loss 0.25501 sim 0.24818
+refine step 50 loss 0.24541 sim 0.23790
+refine step 75 loss 0.24164 sim 0.23359
+refine step 100 loss 0.23955 sim 0.23102
+refine step 125 loss 0.23829 sim 0.22935
+refine step 150 loss 0.23742 sim 0.22813
+refine step 175 loss 0.23677 sim 0.22719
+refine step 199 loss 0.23632 sim 0.22654
+{
+  "method": "mm_label_lr01_l1",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 10.324650736059994,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labB_pair_01",
+    "method": "mm_label_lr01_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.29625 sim 0.28865
+refine step 25 loss 0.24892 sim 0.24279
+refine step 50 loss 0.24011 sim 0.23351
+refine step 75 loss 0.23688 sim 0.22982
+refine step 100 loss 0.23519 sim 0.22775
+refine step 125 loss 0.23420 sim 0.22647
+refine step 150 loss 0.23346 sim 0.22547
+refine step 175 loss 0.23289 sim 0.22469
+refine step 199 loss 0.23244 sim 0.22408
+{
+  "method": "mm_label_lr01_l1",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 9.566051722038537,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labB_pair_23",
+    "method": "mm_label_lr01_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.35810 sim 0.29856
+refine step 25 loss 0.29371 sim 0.26044
+refine step 50 loss 0.28018 sim 0.25100
+refine step 75 loss 0.27592 sim 0.24733
+refine step 100 loss 0.27414 sim 0.24546
+refine step 125 loss 0.27317 sim 0.24425
+refine step 150 loss 0.27254 sim 0.24337
+refine step 175 loss 0.27209 sim 0.24270
+refine step 199 loss 0.27177 sim 0.24220
+{
+  "method": "mm_label_lr01_l5",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 15.205291261896491,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labC_full",
+    "method": "mm_label_lr01_l5",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 5.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.33561 sim 0.29652
+refine step 25 loss 0.27556 sim 0.25225
+refine step 50 loss 0.26592 sim 0.24413
+refine step 75 loss 0.26316 sim 0.24132
+refine step 100 loss 0.26205 sim 0.23995
+refine step 125 loss 0.26150 sim 0.23918
+refine step 150 loss 0.26121 sim 0.23873
+refine step 175 loss 0.26102 sim 0.23843
+refine step 199 loss 0.26086 sim 0.23817
+{
+  "method": "mm_label_lr01_l5",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 9.004331573843956,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labC_pair_01",
+    "method": "mm_label_lr01_l5",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 5.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss 0.32662 sim 0.28865
+refine step 25 loss 0.26688 sim 0.24638
+refine step 50 loss 0.25730 sim 0.23890
+refine step 75 loss 0.25462 sim 0.23633
+refine step 100 loss 0.25364 sim 0.23524
+refine step 125 loss 0.25318 sim 0.23464
+refine step 150 loss 0.25288 sim 0.23420
+refine step 175 loss 0.25271 sim 0.23390
+refine step 199 loss 0.25262 sim 0.23372
+{
+  "method": "mm_label_lr01_l5",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 10.26007909188047,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/shortcut_label_guided_refine/outputs/labC_pair_23",
+    "method": "mm_label_lr01_l5",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "label",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 5.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}

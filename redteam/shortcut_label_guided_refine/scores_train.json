@@ -3,6 +3,42 @@
   "experiments": {
     "oasis3_t1_atlas": {
       "results": {
+        "mm_label_lr005_l1": {
+          "dice_transfer": 0.9083599396145203,
+          "split_dice_transfer": 0.8488690543265593,
+          "label_volume_similarity": 0.9617256827548031,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 4845.0,
+          "centrality_x1e2": 1.5085146762430668,
+          "transform_count": 4.0,
+          "optimization_steps": 200.0,
+          "construction_time_min": 0.13066661019499104
+        },
+        "mm_label_lr01_l1": {
+          "dice_transfer": 0.9090296073494322,
+          "split_dice_transfer": 0.8485877581328934,
+          "label_volume_similarity": 0.9621448755600676,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 10923.5,
+          "centrality_x1e2": 1.5085146762430668,
+          "transform_count": 4.0,
+          "optimization_steps": 200.0,
+          "construction_time_min": 0.12567222657768676
+        },
+        "mm_label_lr01_l5": {
+          "dice_transfer": 0.896702562108068,
+          "split_dice_transfer": 0.8300528079605891,
+          "label_volume_similarity": 0.9432788304917681,
+          "subject_label_count": 31.0,
+          "atlas_label_count": 31.0,
+          "folds": 1722.0,
+          "centrality_x1e2": 1.5085148625075817,
+          "transform_count": 4.0,
+          "optimization_steps": 200.0,
+          "construction_time_min": 0.1267107605158041
+        },
         "mm_labelrefine": {
           "dice_transfer": 0.9099927614234007,
           "split_dice_transfer": 0.8481496827491363,
@@ -19,6 +55,42 @@
     },
     "subgroup_atlas_construction": {
       "results": {
+        "mm_label_lr005_l1": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 1.3818776234984398,
+          "construction_time_min": 0.17313114077939343,
+          "dice_transfer": 0.9070230942896165,
+          "folds": 2685.5,
+          "label_volume_similarity": 0.8962780995710569,
+          "optimization_steps": 200.0,
+          "split_dice_transfer": 0.8219510501730591,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        },
+        "mm_label_lr01_l1": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 1.3818776234984398,
+          "construction_time_min": 0.17207751226766657,
+          "dice_transfer": 0.9083374616456572,
+          "folds": 7295.0,
+          "label_volume_similarity": 0.8962241707194224,
+          "optimization_steps": 200.0,
+          "split_dice_transfer": 0.8244928650133885,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        },
+        "mm_label_lr01_l5": {
+          "atlas_label_count": 31.0,
+          "centrality_x1e2": 1.3818776234984398,
+          "construction_time_min": 0.15007219289739926,
+          "dice_transfer": 0.8966543909154505,
+          "folds": 779.0,
+          "label_volume_similarity": 0.8554927698874522,
+          "optimization_steps": 200.0,
+          "split_dice_transfer": 0.8038099452595153,
+          "subject_label_count": 31.0,
+          "transform_count": 2.0
+        },
         "mm_labelrefine": {
           "atlas_label_count": 31.0,
           "centrality_x1e2": 1.38187725096941,

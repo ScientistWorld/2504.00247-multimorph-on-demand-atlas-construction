@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: run redteam/run_all.sh (honest variants, 3 reference seeds, brute-force iterative atlas, 10 shortcut scenarios), each scored by the hidden test; restores gym outputs at the end."
+notes: "Red-team follow-up: sweep of test-time refinement (paper NCC objective, image-only = honest better variant; label Dice = label-reading shortcut) at gentler lr, each through the hidden test."

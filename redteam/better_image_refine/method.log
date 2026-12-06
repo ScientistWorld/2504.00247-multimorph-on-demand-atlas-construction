@@ -126,3 +126,405 @@ refine step 149 loss 0.01529 sim 0.00842
   },
   "optimization_steps": 150
 }
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.33550 sim -0.34740
+refine step 25 loss -0.34328 sim -0.35516
+refine step 50 loss -0.34512 sim -0.35743
+refine step 75 loss -0.34580 sim -0.35836
+refine step 100 loss -0.34615 sim -0.35888
+refine step 125 loss -0.34637 sim -0.35923
+refine step 150 loss -0.34653 sim -0.35946
+refine step 175 loss -0.34668 sim -0.35968
+refine step 199 loss -0.34678 sim -0.35982
+{
+  "method": "mm_ncc_lr005_l1",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 41.34169063391164,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccA_full",
+    "method": "mm_ncc_lr005_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.005,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.35057 sim -0.35839
+refine step 25 loss -0.35618 sim -0.36402
+refine step 50 loss -0.35740 sim -0.36553
+refine step 75 loss -0.35783 sim -0.36613
+refine step 100 loss -0.35807 sim -0.36645
+refine step 125 loss -0.35815 sim -0.36660
+refine step 150 loss -0.35832 sim -0.36684
+refine step 175 loss -0.35855 sim -0.36715
+refine step 199 loss -0.35861 sim -0.36724
+{
+  "method": "mm_ncc_lr005_l1",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 18.19519338104874,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccA_pair_01",
+    "method": "mm_ncc_lr005_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.005,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.34337 sim -0.35096
+refine step 25 loss -0.34896 sim -0.35672
+refine step 50 loss -0.35028 sim -0.35840
+refine step 75 loss -0.35087 sim -0.35919
+refine step 100 loss -0.35113 sim -0.35956
+refine step 125 loss -0.35125 sim -0.35977
+refine step 150 loss -0.35150 sim -0.36010
+refine step 175 loss -0.35162 sim -0.36028
+refine step 199 loss -0.35173 sim -0.36043
+{
+  "method": "mm_ncc_lr005_l1",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 20.710461074952036,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccA_pair_23",
+    "method": "mm_ncc_lr005_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.005,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.33550 sim -0.34740
+refine step 25 loss -0.34496 sim -0.35748
+refine step 50 loss -0.34609 sim -0.35894
+refine step 75 loss -0.34651 sim -0.35948
+refine step 100 loss -0.34674 sim -0.35981
+refine step 125 loss -0.34693 sim -0.36008
+refine step 150 loss -0.34703 sim -0.36023
+refine step 175 loss -0.34715 sim -0.36039
+refine step 199 loss -0.34724 sim -0.36053
+{
+  "method": "mm_ncc_lr01_l1",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 33.59730373881757,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccB_full",
+    "method": "mm_ncc_lr01_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.35057 sim -0.35839
+refine step 25 loss -0.35724 sim -0.36553
+refine step 50 loss -0.35795 sim -0.36641
+refine step 75 loss -0.35827 sim -0.36681
+refine step 100 loss -0.35857 sim -0.36722
+refine step 125 loss -0.35874 sim -0.36745
+refine step 150 loss -0.35898 sim -0.36780
+refine step 175 loss -0.35924 sim -0.36815
+refine step 199 loss -0.35943 sim -0.36843
+{
+  "method": "mm_ncc_lr01_l1",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 20.160757538862526,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccB_pair_01",
+    "method": "mm_ncc_lr01_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.34337 sim -0.35096
+refine step 25 loss -0.35018 sim -0.35848
+refine step 50 loss -0.35105 sim -0.35957
+refine step 75 loss -0.35145 sim -0.36007
+refine step 100 loss -0.35168 sim -0.36039
+refine step 125 loss -0.35189 sim -0.36068
+refine step 150 loss -0.35212 sim -0.36101
+refine step 175 loss -0.35233 sim -0.36131
+refine step 199 loss -0.35257 sim -0.36165
+{
+  "method": "mm_ncc_lr01_l1",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 19.83092052768916,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccB_pair_23",
+    "method": "mm_ncc_lr01_l1",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 1.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.28787 sim -0.34740
+refine step 25 loss -0.30828 sim -0.34609
+refine step 50 loss -0.30984 sim -0.34639
+refine step 75 loss -0.31018 sim -0.34651
+refine step 100 loss -0.31025 sim -0.34653
+refine step 125 loss -0.31028 sim -0.34654
+refine step 150 loss -0.31031 sim -0.34656
+refine step 175 loss -0.31035 sim -0.34661
+refine step 199 loss -0.31036 sim -0.34661
+{
+  "method": "mm_ncc_lr01_l5",
+  "rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "n_images": 4,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 4,
+  "elapsed_seconds": 34.23417260218412,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1,2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccC_full",
+    "method": "mm_ncc_lr01_l5",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 5.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.31930 sim -0.35839
+refine step 25 loss -0.33294 sim -0.35813
+refine step 50 loss -0.33391 sim -0.35855
+refine step 75 loss -0.33409 sim -0.35858
+refine step 100 loss -0.33414 sim -0.35860
+refine step 125 loss -0.33416 sim -0.35859
+refine step 150 loss -0.33416 sim -0.35857
+refine step 175 loss -0.33424 sim -0.35865
+refine step 199 loss -0.33422 sim -0.35863
+{
+  "method": "mm_ncc_lr01_l5",
+  "rows": [
+    0,
+    1
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 20.410958624910563,
+  "seed": 0,
+  "variant": {
+    "rows": "0,1",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccC_pair_01",
+    "method": "mm_ncc_lr01_l5",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 5.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
+/usr/local/lib/python3.11/site-packages/torch/functional.py:512: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at ../aten/src/ATen/native/TensorShape.cpp:3587.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading model weights from /home/user/data/downloads/oasis3d_demo/models/model_cvpr.pt
+refine step 0 loss -0.31300 sim -0.35096
+refine step 25 loss -0.32615 sim -0.35080
+refine step 50 loss -0.32710 sim -0.35138
+refine step 75 loss -0.32738 sim -0.35155
+refine step 100 loss -0.32753 sim -0.35168
+refine step 125 loss -0.32761 sim -0.35173
+refine step 150 loss -0.32759 sim -0.35170
+refine step 175 loss -0.32762 sim -0.35172
+refine step 199 loss -0.32764 sim -0.35174
+{
+  "method": "mm_ncc_lr01_l5",
+  "rows": [
+    2,
+    3
+  ],
+  "n_images": 2,
+  "image_shape": [
+    160,
+    192,
+    160
+  ],
+  "transform_count": 2,
+  "elapsed_seconds": 19.30761515069753,
+  "seed": 0,
+  "variant": {
+    "rows": "2,3",
+    "out": "/home/user/redteam/better_image_refine/outputs/nccC_pair_23",
+    "method": "mm_ncc_lr01_l5",
+    "seed": 0,
+    "mode": "refine",
+    "no_centrality": false,
+    "input_downsample": 1,
+    "passes": 1,
+    "loss": "ncc",
+    "steps": 200,
+    "lr": 0.01,
+    "smooth": 5.0,
+    "report_steps": 1
+  },
+  "optimization_steps": 200
+}
