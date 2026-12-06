@@ -1,15 +1,18 @@
 # Targets
 
-Optimize `split_dice_transfer` for the `oasis3_t1_atlas` and `subgroup_atlas_construction` experiments while preserving deformation quality. `dice_transfer` is retained as an all-to-atlas consistency diagnostic.
+The primary target is `split_dice_transfer` in `oasis3_t1_atlas` and `subgroup_atlas_construction`, measured on the hidden test (`scripts/evaluate_test.sh`). The secondary target is `dice_transfer` in both experiments. The weights are 0.5 per experiment; the metric coefficients are 1.0 for split Dice and 0.5 for Dice.
 
-Required constraint metrics:
-- `folds` should remain low; improvements that increase folding are not valid progress.
-- `centrality_x1e2` should remain low; solutions should construct central group atlases rather than biasing toward one subject or an external template.
-- `label_volume_similarity` should remain high; solutions that collapse atlas labels or distort the label-volume distribution are not valid progress.
-- `optimization_steps` should not increase simply to win by brute-force iterative optimization.
+Constraint targets (scored in both experiments):
+- `folds` (coefficient 0.4, lower is better): deformations must stay smooth and invertible. A mean above 0.1% of the grid (4915.2 folded voxels per subject) fails the experiment.
+- `centrality_x1e2` (coefficient 0.15, lower is better): the atlas must stay central to the group. Above 50 the experiment fails.
 
-Reporting-only diagnostics:
-- `transform_count` records how many per-subject transforms were produced. It is not directly scored because a valid group atlas normally requires one transform per subject.
-- `construction_time_min` records observed runtime but is not scored because wall-clock time depends on hardware.
+Reporting only: `failed_groups` (any failure scores the experiment at the worst value of every scored metric). `construction_time_min` exists only as a paper-reported value; the gym does not measure time.
 
-The subgroup experiment checks the paper's flexible group-size claim on additional real-image subsets. Future agents may expand to the full IXI and OASIS-3 experiments listed in `scoring/reference.json`, but the same output artifact format must be preserved.
+Reference (released MultiMorph checkpoint, hidden test):
+
+| experiment | split Dice | Dice | folds | centrality |
+|---|---|---|---|---|
+| oasis3_t1_atlas | 0.8743 | 0.8826 | 1.3 | 2.96 |
+| subgroup_atlas_construction | 0.8617 | 0.8887 | 0.9 | 3.13 |
+
+For comparison, the no-registration baseline scores 0.696 / 0.666 split Dice. The iterative optimisation baseline scores 0.841 / 0.840 with about 750–880 folds per subject. Continuing training of the reference model with the paper's own loss on the `fit` subjects reached 0.884 / 0.871 at 2–3 folds, so headroom above the reference exists.

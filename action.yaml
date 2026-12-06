@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job: build encrypted hidden test set (30 OASIS-1 subjects), run reference + baselines through new hidden test and visible slice, fine-tune variant with paper loss, run better/weaker variants and shortcut attempts through the hidden test, analyze."
+notes: "Hardening follow-up: fixed label-snoop shortcut, regularised from-scratch brute force (lam 5/20) and regularised private search on test images (lam 5/20) through the hidden test; re-analysis."

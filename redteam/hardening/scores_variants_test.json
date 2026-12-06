@@ -3,6 +3,20 @@
   "experiments": {
     "oasis3_t1_atlas": {
       "results": {
+        "iterative_svf_l20": {
+          "split_dice_transfer": 0.8267643920772919,
+          "dice_transfer": 0.8394135241641012,
+          "folds": 0.9333333333333333,
+          "centrality_x1e2": 0.07083723488135163,
+          "failed_groups": 0.0
+        },
+        "iterative_svf_l5": {
+          "split_dice_transfer": 0.8638353339480341,
+          "dice_transfer": 0.8734167734495395,
+          "folds": 215.0,
+          "centrality_x1e2": 1.0334137926854225,
+          "failed_groups": 0.0
+        },
         "iterative_svf_strong": {
           "split_dice_transfer": 0.0,
           "dice_transfer": 0.0,
@@ -43,6 +57,20 @@
           "dice_transfer": 0.8877431845098506,
           "folds": 1238.6,
           "centrality_x1e2": 3.6695423133752154,
+          "failed_groups": 0.0
+        },
+        "mm_ncc_refine_l20": {
+          "split_dice_transfer": 0.0,
+          "dice_transfer": 0.0,
+          "folds": 4915.2,
+          "centrality_x1e2": 50.0,
+          "failed_groups": 1.0
+        },
+        "mm_ncc_refine_l5": {
+          "split_dice_transfer": 0.8671154662141001,
+          "dice_transfer": 0.8764692564301702,
+          "folds": 6.0,
+          "centrality_x1e2": 0.9146566894810915,
           "failed_groups": 0.0
         },
         "mm_no_centrality": {
@@ -112,6 +140,20 @@
     },
     "subgroup_atlas_construction": {
       "results": {
+        "iterative_svf_l20": {
+          "split_dice_transfer": 0.8104762403841285,
+          "dice_transfer": 0.8484058482069726,
+          "folds": 1.0333333333333334,
+          "centrality_x1e2": 0.11085969027059879,
+          "failed_groups": 0.0
+        },
+        "iterative_svf_l5": {
+          "split_dice_transfer": 0.8518579898227342,
+          "dice_transfer": 0.8809540179145884,
+          "folds": 346.9420634920635,
+          "centrality_x1e2": 1.5813339268912923,
+          "failed_groups": 0.0
+        },
         "iterative_svf_strong": {
           "split_dice_transfer": 0.0,
           "dice_transfer": 0.0,
@@ -152,6 +194,20 @@
           "dice_transfer": 0.8937679943008133,
           "folds": 2669.2214285714285,
           "centrality_x1e2": 5.95203409181357,
+          "failed_groups": 0.0
+        },
+        "mm_ncc_refine_l20": {
+          "split_dice_transfer": 0.8154298952129838,
+          "dice_transfer": 0.8525015668460565,
+          "folds": 0.0,
+          "centrality_x1e2": 0.17127970298310502,
+          "failed_groups": 0.0
+        },
+        "mm_ncc_refine_l5": {
+          "split_dice_transfer": 0.8525801102912526,
+          "dice_transfer": 0.881628283800211,
+          "folds": 9.264550264550266,
+          "centrality_x1e2": 1.0139372521970194,
           "failed_groups": 0.0
         },
         "mm_no_centrality": {

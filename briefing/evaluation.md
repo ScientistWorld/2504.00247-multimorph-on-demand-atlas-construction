@@ -1,19 +1,36 @@
 # Evaluation
 
-Evaluation reads saved artifacts only. It does not import or call any atlas-construction method.
+Both evaluators run every entry script in `scripts/atlas_methods/` on fixed groups, read back only `displacement.npy`, and score the fields themselves. They never trust any number a method writes.
 
-Primary benefit metrics:
-- `split_dice_transfer`: mean Dice overlap between held-out warped subject segmentations and atlas labels built from the first half of warped subjects. This is the closest packaged analogue of the paper's segmentation-transfer protocol.
-- `dice_transfer`: mean Dice overlap between each warped subject segmentation and the constructed atlas segmentation, averaged over non-background labels. This is retained as an atlas-consistency diagnostic.
+- `scripts/evaluate_train.sh` (alias `scripts/evaluate.sh`) uses the 30 visible dev subjects and writes `scoring/scores_train.json` (copied to `scoring/scores.json`).
+- `scripts/evaluate_test.sh` is the hidden test: the same protocol on 30 hidden subjects whose images and label maps exist only inside the hidden evaluator. It writes `scoring/scores_test.json`, deleting any previous file first.
 
-Constraint metrics:
-- `folds`: mean number of voxels per transform with negative Jacobian determinant, indicating topology-breaking local folding.
-- `centrality_x1e2`: mean squared group-average displacement field, multiplied by 100 to match the scale used in the paper's main tables. Lower values indicate a less biased central atlas.
-- `label_volume_similarity`: similarity between the constructed atlas label-volume distribution and the input-subject label-volume distribution. Higher values discourage collapsed labels or anatomically implausible atlases.
-- `optimization_steps`: number of explicit optimization steps used by iterative baselines. It is a hardware-independent computation-scale proxy.
+## Experiments (identical protocol on both slices)
 
-Reporting-only diagnostics:
-- `transform_count`: number of per-subject transforms produced. It is not scored because a valid group atlas normally requires one transform per subject.
-- `construction_time_min`: observed runtime, reported only as a diagnostic with zero scoring coefficient because wall-clock time depends on hardware.
+- `oasis3_t1_atlas`: one atlas over the whole 30-subject group.
+- `subgroup_atlas_construction`: independent atlases for random subgroups (3 groups of 6, 2 of 10, 2 of 14). Metrics are averaged over the groups of each size, then over sizes.
 
-The packaged executable experiments are `oasis3_t1_atlas` and `subgroup_atlas_construction`. They use the released OASIS 3D demo group as scaled real-data proxies for the paper's larger OASIS-3 and subgroup experiments. The reference file also records the paper's IXI generalization and OASIS-1 ablation numbers for context and future expansion.
+## Metrics
+
+The evaluator warps each subject's 35-structure label map with the method's field (nearest neighbour). Vessel and choroid plexus count as background, which leaves 31 structures scored.
+
+- `split_dice_transfer` (primary, ↑): for 20 fixed random half splits of each group, the atlas labels are the voxelwise majority vote over the warped labels of one half. The score is the mean Dice of each subject in the other half against those labels.
+- `dice_transfer` (↑): Dice of every warped subject against the majority vote of the whole group.
+- `folds` (↓): mean number of voxels per subject where det(I + ∇u) < 0.
+- `centrality_x1e2` (↓): 100 × the mean over voxels of |mean_i u_i(x)|², the bias of the atlas toward part of the group.
+- `failed_groups`: reporting only.
+
+## Validity
+
+A group fails if any of these holds:
+- the entry script exits non-zero;
+- `displacement.npy` is missing, mis-shaped, non-float or non-finite;
+- any displacement exceeds 256 voxels;
+- the mean fold count exceeds 0.1% of the grid (4915.2 voxels);
+- centrality exceeds 50.
+
+Any failed group fails the whole experiment for that method. It then receives the worst value of every scored metric: Dice 0, folds 4915.2, centrality 50.
+
+## Ranking
+
+`scoring/reference.json` gives each metric's direction and coefficient: split Dice 1.0, Dice 0.5, folds 0.4, centrality 0.15. The two experiments have weight 0.5 each. Wall-clock time is not measured or scored.
