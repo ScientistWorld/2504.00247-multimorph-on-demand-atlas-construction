@@ -1,14 +1,15 @@
 #!/bin/bash
-# Held-out test-slice evaluation entry point.
+# Hidden test. No arguments.
 #
-# Mirrors scripts/evaluate.sh: reads completed method output artifacts and writes
-# a scoring JSON file, without importing method/ or retraining anything.
+# Scores every method on disk: each entry script scripts/atlas_methods/<name>.sh
+# is run on the hidden test groups (images held only in eval/test/data/), and
+# the evaluator warps the hidden label maps with the returned displacement
+# fields itself. Writes scoring/scores_test.json (removed first, so a stale
+# file never survives a failed run). A method that crashes or returns an
+# invalid output gets the worst value of every scored metric.
 
 set -e
-
-cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-
+cd "$(dirname "$0")/.."
 mkdir -p scoring
-
+rm -f scoring/scores_test.json
 python eval/test/evaluate.py

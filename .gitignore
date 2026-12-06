@@ -230,3 +230,13 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Hidden test set: committed on purpose (derived from the public neurite-oasis
+# release; labels stored encrypted). Overrides the *.gz / *.bin rules above.
+!eval/test/data/
+!eval/test/data/images/
+!eval/test/data/images/*.nii.gz
+!eval/test/data/labels/
+!eval/test/data/labels/*.bin
+# Hardening run logs written by method subprocesses
+redteam/hardening/details/*/logs/

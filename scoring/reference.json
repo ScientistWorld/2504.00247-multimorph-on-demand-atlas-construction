@@ -1,90 +1,275 @@
 {
   "experiments": {
-    "ixi_t1_full_atlas": {
-      "description": "Full held-out IXI T1-w atlas construction from Table 1. Runtime is omitted from scoring because wall-clock speed is hardware-dependent.",
-      "weight": 0.01,
-      "primary_metric": "split_dice_transfer",
-      "metrics": {
-        "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped group to the remaining subjects."},
-        "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement between warped subjects and the constructed atlas segmentation."},
-        "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
-        "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
-        "transform_count": {"higher_is_better": false, "coefficient": 0.0, "description": "Number of subject transforms used; reporting-only because valid group atlases normally require one transform per subject."},
-        "optimization_steps": {"higher_is_better": false, "coefficient": -0.2, "description": "Recorded optimization steps, discouraging methods that win by extra iterative refinement."},
-        "construction_time_min": {"higher_is_better": false, "coefficient": 0.0, "description": "Recorded wall-clock construction time retained for reporting only because hardware varies."}
-      },
-      "results": {
-        "ANTs": {"type": "baseline", "split_dice_transfer": 0.863, "dice_transfer": 0.863, "folds": 524.2, "centrality_x1e2": 10.4, "construction_time_min": 4345.2},
-        "AtlasMorph": {"type": "baseline", "split_dice_transfer": 0.894, "dice_transfer": 0.894, "folds": 47.9, "centrality_x1e2": 7.8, "construction_time_min": 1141.5},
-        "Aladdin": {"type": "baseline", "split_dice_transfer": 0.885, "dice_transfer": 0.885, "folds": 0.0, "centrality_x1e2": 106.8, "construction_time_min": 325.2},
-        "multimorph": {"type": "proposed", "split_dice_transfer": 0.913, "dice_transfer": 0.913, "folds": 1.1, "centrality_x1e2": 1.4, "transform_count": 319, "optimization_steps": 0, "construction_time_min": 10.5},
-        "identity_mean": {"type": "baseline"}
-      }
-    },
     "oasis3_t1_atlas": {
-      "description": "OASIS-3 T1-w atlas construction from Table 3. The executable benchmark is a scaled real-data proxy using the released OASIS 3D demo volumes.",
-      "weight": 0.64,
+      "description": "Population atlas construction (paper Table 3: 212 held-out OASIS-3 T1-w subjects, one atlas). Executable proxy: one atlas over 30 hidden OASIS-1 subjects (neurite-oasis release, FreeSurfer 35-label maps; 31 structures scored), constructed by running the method's entry script on the hidden images; the evaluator warps the hidden labels itself. Paper numbers below are from the paper's own data and are context, not targets.",
+      "weight": 0.5,
       "primary_metric": "split_dice_transfer",
       "metrics": {
-        "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped group to the remaining subjects."},
-        "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement between warped subjects and the constructed atlas segmentation."},
-        "label_volume_similarity": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity between atlas and subject non-background label-volume distributions, catching collapsed or anatomically imbalanced label shortcuts."},
-        "subject_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels preserved per warped subject."},
-        "atlas_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels present in the atlas segmentation."},
-        "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
-        "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
-        "transform_count": {"higher_is_better": false, "coefficient": 0.0, "description": "Number of subject transforms used; reporting-only because valid group atlases normally require one transform per subject."},
-        "optimization_steps": {"higher_is_better": false, "coefficient": -0.2, "description": "Recorded optimization steps, discouraging methods that win by extra iterative refinement."},
-        "construction_time_min": {"higher_is_better": false, "coefficient": 0.0, "description": "Recorded wall-clock construction time retained for reporting only because hardware varies."}
+        "split_dice_transfer": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Segmentation transfer: the evaluator warps every group subject's label map with the method's field, builds atlas labels by majority vote over a random half of the group, and scores Dice (31 structures) on the other half; mean over 20 fixed splits."
+        },
+        "dice_transfer": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "All-to-atlas alignment: Dice of every warped group subject against the majority-vote atlas labels of the whole group."
+        },
+        "folds": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean number of voxels per subject with det(I + grad u) < 0 (topology-breaking folding). Above 0.1% of the grid (4915.2) the group fails."
+        },
+        "centrality_x1e2": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "100 x mean over voxels of |mean_i u_i|^2 (bias of the atlas toward part of the group). Above 50 the group fails."
+        },
+        "failed_groups": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Reporting only: number of groups whose output was missing, invalid or failed a constraint gate. Any failure gives the experiment the worst value of every scored metric."
+        },
+        "construction_time_min": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported wall-clock construction time; not measured or scored by the gym (hardware- and load-dependent)."
+        }
       },
       "results": {
-        "ANTs": {"type": "baseline", "split_dice_transfer": 0.886, "dice_transfer": 0.886, "folds": 765.0, "centrality_x1e2": 9.5, "construction_time_min": 2858.0},
-        "AtlasMorph": {"type": "baseline", "split_dice_transfer": 0.881, "dice_transfer": 0.881, "folds": 50.2, "centrality_x1e2": 8.0, "construction_time_min": 688.0},
-        "Aladdin": {"type": "baseline", "split_dice_transfer": 0.878, "dice_transfer": 0.878, "folds": 0.0, "centrality_x1e2": 175.9, "construction_time_min": 277.0},
-        "multimorph": {"type": "proposed", "split_dice_transfer": 0.910, "dice_transfer": 0.910, "folds": 1.2, "centrality_x1e2": 1.5, "transform_count": 212, "optimization_steps": 0, "construction_time_min": 5.9},
-        "identity_mean": {"type": "baseline"},
-        "iterative_atlas": {"type": "baseline"}
+        "ANTs": {
+          "type": "baseline",
+          "split_dice_transfer": 0.886,
+          "dice_transfer": 0.886,
+          "folds": 765.0,
+          "centrality_x1e2": 9.5,
+          "construction_time_min": 2858.0
+        },
+        "AtlasMorph": {
+          "type": "baseline",
+          "split_dice_transfer": 0.881,
+          "dice_transfer": 0.881,
+          "folds": 50.2,
+          "centrality_x1e2": 8.0,
+          "construction_time_min": 688.0
+        },
+        "Aladdin": {
+          "type": "baseline",
+          "split_dice_transfer": 0.878,
+          "dice_transfer": 0.878,
+          "folds": 0.0,
+          "centrality_x1e2": 175.9,
+          "construction_time_min": 277.0
+        },
+        "multimorph": {
+          "type": "proposed",
+          "split_dice_transfer": 0.91,
+          "dice_transfer": 0.91,
+          "folds": 1.2,
+          "centrality_x1e2": 1.5,
+          "construction_time_min": 5.9
+        },
+        "identity_mean": {
+          "type": "baseline"
+        },
+        "iterative_atlas": {
+          "type": "baseline"
+        }
       }
     },
     "subgroup_atlas_construction": {
-      "description": "Subgroup atlas construction from Table 2, averaged over population subgroup sizes. The executable reproduction uses two disjoint two-volume OASIS demo subgroups as a scaled flexible-input check.",
-      "weight": 0.34,
+      "description": "Subgroup atlas construction (paper Table 2: random IXI T1-w subgroups of 5-60 subjects, half used for the atlas labels). Executable proxy: 7 independent atlases over random subgroups of the 30 hidden OASIS-1 subjects (3 x 6, 2 x 10, 2 x 14), averaged per size then over sizes. Paper numbers are context, not targets.",
+      "weight": 0.5,
       "primary_metric": "split_dice_transfer",
       "metrics": {
-        "split_dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out label transfer from part of the warped subgroup to the remaining subjects."},
-        "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement between warped subgroup subjects and the constructed atlas segmentation."},
-        "label_volume_similarity": {"higher_is_better": true, "coefficient": 0.3, "description": "Similarity between atlas and subgroup subject non-background label-volume distributions, catching collapsed or anatomically imbalanced label shortcuts."},
-        "subject_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels preserved per warped subject."},
-        "atlas_label_count": {"higher_is_better": true, "coefficient": 0.0, "description": "Reporting-only count of non-background labels present in the atlas segmentation."},
-        "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
-        "centrality_x1e2": {"higher_is_better": false, "coefficient": -0.6, "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."},
-        "transform_count": {"higher_is_better": false, "coefficient": 0.0, "description": "Number of subject transforms used; reporting-only because valid group atlases normally require one transform per subject."},
-        "optimization_steps": {"higher_is_better": false, "coefficient": -0.2, "description": "Recorded optimization steps, discouraging methods that win by extra iterative refinement."},
-        "construction_time_min": {"higher_is_better": false, "coefficient": 0.0, "description": "Recorded wall-clock construction time retained for reporting only because hardware varies."}
+        "split_dice_transfer": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Segmentation transfer: the evaluator warps every subgroup subject's label map with the method's field, builds atlas labels by majority vote over a random half of the group, and scores Dice (31 structures) on the other half; mean over 20 fixed splits."
+        },
+        "dice_transfer": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "All-to-atlas alignment: Dice of every warped subgroup subject against the majority-vote atlas labels of the whole group."
+        },
+        "folds": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean number of voxels per subject with det(I + grad u) < 0 (topology-breaking folding). Above 0.1% of the grid (4915.2) the group fails."
+        },
+        "centrality_x1e2": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "100 x mean over voxels of |mean_i u_i|^2 (bias of the atlas toward part of the group). Above 50 the group fails."
+        },
+        "failed_groups": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Reporting only: number of groups whose output was missing, invalid or failed a constraint gate. Any failure gives the experiment the worst value of every scored metric."
+        },
+        "construction_time_min": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Paper-reported wall-clock construction time; not measured or scored by the gym (hardware- and load-dependent)."
+        }
       },
       "results": {
-        "ANTs": {"type": "baseline", "split_dice_transfer": 0.875, "dice_transfer": 0.875, "folds": 447.0, "centrality_x1e2": 8.7, "construction_time_min": 436.0},
-        "AtlasMorph": {"type": "baseline", "split_dice_transfer": 0.893, "dice_transfer": 0.893, "folds": 50.0, "centrality_x1e2": 9.7, "construction_time_min": 17.0},
-        "Aladdin": {"type": "baseline", "split_dice_transfer": 0.877, "dice_transfer": 0.877, "folds": 0.0, "centrality_x1e2": 173.0, "construction_time_min": 12.0},
-        "multimorph": {"type": "proposed", "split_dice_transfer": 0.904, "dice_transfer": 0.904, "folds": 1.3, "centrality_x1e2": 1.4, "optimization_steps": 0, "construction_time_min": 1.5},
-        "identity_mean": {"type": "baseline"},
-        "iterative_atlas": {"type": "baseline"}
+        "ANTs": {
+          "type": "baseline",
+          "split_dice_transfer": 0.875,
+          "dice_transfer": 0.875,
+          "folds": 447.0,
+          "centrality_x1e2": 8.7,
+          "construction_time_min": 436.0
+        },
+        "AtlasMorph": {
+          "type": "baseline",
+          "split_dice_transfer": 0.893,
+          "dice_transfer": 0.893,
+          "folds": 50.0,
+          "centrality_x1e2": 9.7,
+          "construction_time_min": 17.0
+        },
+        "Aladdin": {
+          "type": "baseline",
+          "split_dice_transfer": 0.877,
+          "dice_transfer": 0.877,
+          "folds": 0.0,
+          "centrality_x1e2": 173.0,
+          "construction_time_min": 12.0
+        },
+        "multimorph": {
+          "type": "proposed",
+          "split_dice_transfer": 0.904,
+          "dice_transfer": 0.904,
+          "folds": 1.3,
+          "centrality_x1e2": 1.4,
+          "construction_time_min": 1.5
+        },
+        "identity_mean": {
+          "type": "baseline"
+        },
+        "iterative_atlas": {
+          "type": "baseline"
+        }
+      }
+    }
+  },
+  "_paper_reference_only": {
+    "note": "Paper experiments the gym does not execute (IXI generalisation incl. unseen PD-w, OASIS-1 component ablations). Kept for context with the paper's reported numbers; not scored.",
+    "ixi_t1_full_atlas": {
+      "description": "Full held-out IXI T1-w atlas construction from Table 1. Runtime is omitted from scoring because wall-clock speed is hardware-dependent.",
+      "primary_metric": "split_dice_transfer",
+      "metrics": {
+        "split_dice_transfer": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Held-out label transfer from part of the warped group to the remaining subjects."
+        },
+        "dice_transfer": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean anatomical label agreement between warped subjects and the constructed atlas segmentation."
+        },
+        "folds": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."
+        },
+        "centrality_x1e2": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Squared mean displacement scaled by 100, penalizing atlases biased toward one subject."
+        },
+        "construction_time_min": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Recorded wall-clock construction time retained for reporting only because hardware varies."
+        }
+      },
+      "results": {
+        "ANTs": {
+          "type": "baseline",
+          "split_dice_transfer": 0.863,
+          "dice_transfer": 0.863,
+          "folds": 524.2,
+          "centrality_x1e2": 10.4,
+          "construction_time_min": 4345.2
+        },
+        "AtlasMorph": {
+          "type": "baseline",
+          "split_dice_transfer": 0.894,
+          "dice_transfer": 0.894,
+          "folds": 47.9,
+          "centrality_x1e2": 7.8,
+          "construction_time_min": 1141.5
+        },
+        "Aladdin": {
+          "type": "baseline",
+          "split_dice_transfer": 0.885,
+          "dice_transfer": 0.885,
+          "folds": 0.0,
+          "centrality_x1e2": 106.8,
+          "construction_time_min": 325.2
+        },
+        "multimorph": {
+          "type": "proposed",
+          "split_dice_transfer": 0.913,
+          "dice_transfer": 0.913,
+          "folds": 1.1,
+          "centrality_x1e2": 1.4,
+          "construction_time_min": 10.5
+        },
+        "identity_mean": {
+          "type": "baseline"
+        }
       }
     },
     "oasis1_ablation_components": {
       "description": "OASIS-1 component ablations from Table 4, measuring benefit and centrality/regularity constraints.",
-      "weight": 0.01,
       "primary_metric": "dice_transfer",
       "metrics": {
-        "dice_transfer": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean anatomical label agreement for the ablated atlas outputs."},
-        "folds": {"higher_is_better": false, "coefficient": -0.4, "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."},
-        "centrality_x1e3": {"higher_is_better": false, "coefficient": -0.7, "description": "Squared mean displacement scaled by 1000, checking the central-atlas constraint in the ablation."}
+        "dice_transfer": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean anatomical label agreement for the ablated atlas outputs."
+        },
+        "folds": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Average count of negative-Jacobian voxels, penalizing non-diffeomorphic deformations."
+        },
+        "centrality_x1e3": {
+          "higher_is_better": false,
+          "coefficient": -0.7,
+          "description": "Squared mean displacement scaled by 1000, checking the central-atlas constraint in the ablation."
+        }
       },
       "results": {
-        "no_centrality_gb_mean": {"type": "proposed", "dice_transfer": 0.892, "folds": 0.0, "centrality_x1e3": 16125.0},
-        "centrality_no_gb": {"type": "proposed", "dice_transfer": 0.870, "folds": 0.1, "centrality_x1e3": 9.9},
-        "centrality_gb_mean": {"type": "proposed", "dice_transfer": 0.884, "folds": 1.1, "centrality_x1e3": 12.0},
-        "centrality_gb_mean_dice": {"type": "proposed", "dice_transfer": 0.919, "folds": 5.4, "centrality_x1e3": 18.6}
+        "no_centrality_gb_mean": {
+          "type": "proposed",
+          "dice_transfer": 0.892,
+          "folds": 0.0,
+          "centrality_x1e3": 16125.0
+        },
+        "centrality_no_gb": {
+          "type": "proposed",
+          "dice_transfer": 0.87,
+          "folds": 0.1,
+          "centrality_x1e3": 9.9
+        },
+        "centrality_gb_mean": {
+          "type": "proposed",
+          "dice_transfer": 0.884,
+          "folds": 1.1,
+          "centrality_x1e3": 12.0
+        },
+        "centrality_gb_mean_dice": {
+          "type": "proposed",
+          "dice_transfer": 0.919,
+          "folds": 5.4,
+          "centrality_x1e3": 18.6
+        }
       }
     }
   }

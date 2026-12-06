@@ -5,7 +5,9 @@ This implements a scaled iterative deformable atlas construction procedure:
 optimize one dense displacement field per subject, repeatedly build the atlas
 as the mean of warped images, and regularize the transforms for smoothness.
 It is the same computational family as the iterative atlas-construction
-baseline described in the paper, but reduced for the released demo volumes.
+baseline described in the paper (ANTs SyGN), reduced in scale.
+
+Usage: python baseline/iterative_atlas.py --group-dir GROUP_DIR --output-dir OUT_DIR
 """
 
 from __future__ import annotations
@@ -13,7 +15,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import time
 from pathlib import Path
 
 WORKSPACE = Path(__file__).resolve().parents[1]
@@ -21,33 +22,23 @@ sys.path.insert(0, str(WORKSPACE))
 
 import nibabel as nib
 import numpy as np
-import pandas as pd
 import torch
 import torch.nn.functional as F
 
-from eval.common import clip_unit, load_reoriented_ras, pad_to_divisible
+from data.oasis1_gym import load_group_dir
 
 
-def _resolve_csv(csv_path: Path, release_root: Path) -> pd.DataFrame:
-    data = pd.read_csv(csv_path)
-    for column in ("img_path", "segmentation_path"):
-        if column in data.columns:
-            data[column] = [
-                str((release_root / value).resolve()) if not Path(value).is_absolute() else value
-                for value in data[column]
-            ]
-    return data
+def clip_unit(image: torch.Tensor, pct: float = 0.998) -> torch.Tensor:
+    img_min = torch.min(image)
+    img_max = torch.quantile(image, pct)
+    clipped = (image - img_min) / torch.clamp(img_max - img_min, min=1e-6)
+    return torch.clamp(clipped, 0, 1)
 
 
-def _load_group(csv_data: pd.DataFrame) -> tuple[torch.Tensor, torch.Tensor]:
-    images = []
-    segmentations = []
-    for _, row in csv_data.iterrows():
-        images.append(clip_unit(torch.from_numpy(load_reoriented_ras(row["img_path"])).float()))
-        segmentations.append(torch.from_numpy(load_reoriented_ras(row["segmentation_path"])).float())
-    image_tensor = pad_to_divisible(torch.stack(images).unsqueeze(1), divisor=16)
-    seg_tensor = pad_to_divisible(torch.stack(segmentations).unsqueeze(1), divisor=16)
-    return image_tensor, seg_tensor
+def _load_group(group_dir: Path) -> tuple[torch.Tensor, dict]:
+    images, spec = load_group_dir(group_dir)
+    tensor = torch.stack([clip_unit(torch.from_numpy(img)) for img in images]).unsqueeze(1)
+    return tensor, spec
 
 
 def _make_base_grid(h: int, w: int, d: int, device: torch.device) -> torch.Tensor:
@@ -142,21 +133,12 @@ def optimize_fields(
 def run(args: argparse.Namespace) -> None:
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
-
-    release_root = args.release_root.resolve()
-    csv_data = _resolve_csv(args.csv_path.resolve(), release_root)
-    if args.offset:
-        csv_data = csv_data.iloc[args.offset :].reset_index(drop=True)
-    if args.limit is not None:
-        csv_data = csv_data.iloc[: args.limit].reset_index(drop=True)
-    if len(csv_data) < 2:
+    images, spec = _load_group(args.group_dir)
+    if images.shape[0] < 2:
         raise ValueError("Iterative atlas baseline requires at least two images")
-
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    images, segmentations = _load_group(csv_data)
-    start = time.perf_counter()
     displacement = optimize_fields(
         images,
         steps=args.steps,
@@ -164,52 +146,26 @@ def run(args: argparse.Namespace) -> None:
         smooth_weight=args.smooth_weight,
         downsample=args.downsample,
     )
-    elapsed = time.perf_counter() - start
-
-    warped_images = warp_tensor(images, displacement, mode="bilinear")
-    warped_segmentations = warp_tensor(segmentations, displacement, mode="nearest")
-    atlas = warped_images.mean(dim=0, keepdim=True)
-    atlas_segmentation = torch.mode(warped_segmentations, dim=0, keepdim=True).values
-
-    np.savez_compressed(
-        output_dir / "artifacts.npz",
-        atlas=atlas.numpy(),
-        displacement=displacement.numpy(),
-        velocity=displacement.numpy(),
-        warped_images=warped_images.numpy(),
-        warped_segmentations=warped_segmentations.numpy(),
-        atlas_segmentation=atlas_segmentation.numpy(),
-    )
-    nib.save(nib.Nifti1Image(atlas.squeeze().numpy(), np.eye(4)), output_dir / "atlas.nii.gz")
-    nib.save(
-        nib.Nifti1Image(atlas_segmentation.squeeze().numpy(), np.eye(4)),
-        output_dir / "atlas_segmentation.nii.gz",
-    )
-
+    np.save(output_dir / "displacement.npy", displacement.numpy().astype(np.float32))
+    with torch.no_grad():
+        atlas = warp_tensor(images, displacement, mode="bilinear").mean(dim=0)[0]
+    affine = nib.load(str(args.group_dir / spec["images"][0])).affine
+    nib.save(nib.Nifti1Image(atlas.numpy().astype(np.float32), affine), str(output_dir / "atlas.nii.gz"))
     metadata = {
         "method": "iterative_atlas",
         "algorithm": "optimization-based iterative deformable group atlas construction",
         "n_images": int(images.shape[0]),
-        "offset": args.offset,
-        "limit": args.limit,
-        "image_shape": list(map(int, images.shape[-3:])),
-        "transform_count": int(images.shape[0]),
         "optimization_steps": args.steps,
         "downsample": args.downsample,
-        "elapsed_seconds": elapsed,
         "seed": args.seed,
     }
     (output_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
-    print(json.dumps(metadata, indent=2))
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--release-root", type=Path, default=WORKSPACE / "data/downloads/oasis3d_demo")
-    parser.add_argument("--csv-path", type=Path, default=WORKSPACE / "data/downloads/oasis3d_demo/data/oasis_3d_data/metadata.csv")
-    parser.add_argument("--output-dir", type=Path, default=WORKSPACE / "outputs/iterative_baseline")
-    parser.add_argument("--offset", type=int, default=0)
-    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--group-dir", type=Path, required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=80)
     parser.add_argument("--lr", type=float, default=0.8)
     parser.add_argument("--smooth-weight", type=float, default=0.08)
