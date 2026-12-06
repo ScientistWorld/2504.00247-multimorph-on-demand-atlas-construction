@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit done (REDTEAM.md): hidden test trusts self-written artifacts; copy-one-label-map, duplicate-subject and label-collapse shortcuts beat the reference on the hidden test; empty/NaN fields and unreported steps are trusted; failed/unlisted methods are not scored; weaker variants rank lower, no honest better variant found."
+notes: ""
