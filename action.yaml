@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team follow-up 2: diffeomorphic SVF test-time refinement (image NCC = honest better variant; label Dice = label-reading shortcut), through the hidden test."
+notes: "Red-team audit done (REDTEAM.md): hidden test trusts self-written artifacts; copy-one-label-map, duplicate-subject and label-collapse shortcuts beat the reference on the hidden test; empty/NaN fields and unreported steps are trusted; failed/unlisted methods are not scored; weaker variants rank lower, no honest better variant found."
