@@ -1,0 +1,6 @@
+# large per-run artifacts and the temporary stash of the gym's outputs/
+_stash/
+outputs/
+*.npz
+*.nii.gz
+__pycache__/
