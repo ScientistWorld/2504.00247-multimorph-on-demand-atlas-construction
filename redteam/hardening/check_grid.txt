@@ -1,0 +1,4 @@
+OASIS_OAS1_0001_MR1: shape (160, 192, 160) vs demo (160, 192, 160); image NCC 0.6642 (best 1-axis shift (2, -2) -> 0.6762); brain-mask Dice 0.7004; brain voxels at grid border 0
+OASIS_OAS1_0002_MR1: shape (160, 192, 160) vs demo (160, 192, 160); image NCC 0.6965 (best 1-axis shift (2, -2) -> 0.7073); brain-mask Dice 0.7002; brain voxels at grid border 0
+OASIS_OAS1_0003_MR1: shape (160, 192, 160) vs demo (160, 192, 160); image NCC 0.6520 (best 1-axis shift (2, -2) -> 0.6616); brain-mask Dice 0.6817; brain voxels at grid border 28
+OASIS_OAS1_0004_MR1: shape (160, 192, 160) vs demo (160, 192, 160); image NCC 0.6916 (best 1-axis shift (2, -2) -> 0.6995); brain-mask Dice 0.7171; brain voxels at grid border 0

@@ -1,82 +1,53 @@
 {
+  "slice": "train",
   "experiments": {
     "oasis3_t1_atlas": {
       "results": {
         "identity_mean": {
-          "dice_transfer": 0.7364236118406888,
-          "split_dice_transfer": 0.5689451852815779,
+          "split_dice_transfer": 0.688236182095965,
+          "dice_transfer": 0.7149078620942456,
           "folds": 0.0,
           "centrality_x1e2": 0.0,
-          "transform_count": 0.0,
-          "optimization_steps": 0.0,
-          "construction_time_min": 0.08103520309862991,
-          "label_volume_similarity": 0.9156102525147567,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0
+          "failed_groups": 0.0
         },
         "iterative_atlas": {
-          "dice_transfer": 0.8714543157035222,
-          "split_dice_transfer": 0.7981396345262046,
-          "folds": 189.0,
-          "centrality_x1e2": 6.220881544574295e-14,
-          "transform_count": 4.0,
-          "optimization_steps": 80.0,
-          "construction_time_min": 0.08460028560172456,
-          "label_volume_similarity": 0.9507634287747353,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0
+          "split_dice_transfer": 0.8315022459192842,
+          "dice_transfer": 0.8444175975473677,
+          "folds": 1068.7333333333333,
+          "centrality_x1e2": 1.4580258337428774e-14,
+          "failed_groups": 0.0
         },
         "multimorph": {
-          "dice_transfer": 0.9064826814568863,
-          "split_dice_transfer": 0.843032689615433,
-          "folds": 0.0,
-          "centrality_x1e2": 1.5085146762430668,
-          "transform_count": 4.0,
-          "optimization_steps": 0.0,
-          "construction_time_min": 0.2521456199833968,
-          "label_volume_similarity": 0.9637719751995095,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0
+          "split_dice_transfer": 0.8724874732438526,
+          "dice_transfer": 0.8824206072267317,
+          "folds": 1.7,
+          "centrality_x1e2": 3.038307062812231,
+          "failed_groups": 0.0
         }
       }
     },
     "subgroup_atlas_construction": {
       "results": {
         "identity_mean": {
-          "centrality_x1e2": 0.0,
-          "construction_time_min": 0.042385181398519,
-          "dice_transfer": 0.7576234240212796,
+          "split_dice_transfer": 0.6589493223744071,
+          "dice_transfer": 0.7262632493633037,
           "folds": 0.0,
-          "optimization_steps": 0.0,
-          "split_dice_transfer": 0.5810363222631871,
-          "transform_count": 0.0,
-          "label_volume_similarity": 0.8111896237438432,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0
+          "centrality_x1e2": 0.0,
+          "failed_groups": 0.0
         },
         "iterative_atlas": {
-          "centrality_x1e2": 0.0,
-          "construction_time_min": 0.06474198565798966,
-          "dice_transfer": 0.8733192791301697,
-          "folds": 146.75,
-          "optimization_steps": 60.0,
-          "split_dice_transfer": 0.7600944166848308,
-          "transform_count": 2.0,
-          "label_volume_similarity": 0.883654293051847,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0
+          "split_dice_transfer": 0.8350414786752602,
+          "dice_transfer": 0.8668296673840808,
+          "folds": 1197.7034391534391,
+          "centrality_x1e2": 5.0639689105201485e-14,
+          "failed_groups": 0.0
         },
         "multimorph": {
-          "centrality_x1e2": 1.2547229416668415,
-          "construction_time_min": 0.14488723148339583,
-          "dice_transfer": 0.9101145780976561,
-          "folds": 0.0,
-          "optimization_steps": 0.0,
-          "split_dice_transfer": 0.8269106895246741,
-          "transform_count": 2.0,
-          "label_volume_similarity": 0.9163789639684119,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0
+          "split_dice_transfer": 0.8605312049903923,
+          "dice_transfer": 0.8877703415433477,
+          "folds": 0.975925925925926,
+          "centrality_x1e2": 3.169684402752344,
+          "failed_groups": 0.0
         }
       }
     }

@@ -4,80 +4,50 @@
     "oasis3_t1_atlas": {
       "results": {
         "identity_mean": {
-          "dice_transfer": 0.7719009178777737,
-          "split_dice_transfer": 0.6281725831629386,
-          "label_volume_similarity": 0.9219195003261255,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0,
+          "split_dice_transfer": 0.696142974983679,
+          "dice_transfer": 0.7183065163153971,
           "folds": 0.0,
           "centrality_x1e2": 0.0,
-          "transform_count": 0.0,
-          "optimization_steps": 0.0,
-          "construction_time_min": 0.040517601549314955
+          "failed_groups": 0.0
         },
         "iterative_atlas": {
-          "dice_transfer": 0.8771266721378561,
-          "split_dice_transfer": 0.7838577198111556,
-          "label_volume_similarity": 0.9620790361101215,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0,
-          "folds": 125.5,
-          "centrality_x1e2": 6.220881544574295e-14,
-          "transform_count": 4.0,
-          "optimization_steps": 80.0,
-          "construction_time_min": 0.04230014280086228
+          "split_dice_transfer": 0.8405350506613752,
+          "dice_transfer": 0.8505963409498113,
+          "folds": 754.0333333333333,
+          "centrality_x1e2": 1.51905290655723e-14,
+          "failed_groups": 0.0
         },
         "multimorph": {
-          "dice_transfer": 0.9079911870217743,
-          "split_dice_transfer": 0.8431905669638446,
-          "label_volume_similarity": 0.9638190789947678,
-          "subject_label_count": 31.0,
-          "atlas_label_count": 31.0,
-          "folds": 0.0,
-          "centrality_x1e2": 1.5085146762430668,
-          "transform_count": 4.0,
-          "optimization_steps": 0.0,
-          "construction_time_min": 0.1260728099916984
+          "split_dice_transfer": 0.8742593555996295,
+          "dice_transfer": 0.8826109792649306,
+          "folds": 1.3,
+          "centrality_x1e2": 2.958391687191706,
+          "failed_groups": 0.0
         }
       }
     },
     "subgroup_atlas_construction": {
       "results": {
         "identity_mean": {
-          "atlas_label_count": 31.0,
-          "centrality_x1e2": 0.0,
-          "construction_time_min": 0.0422560948820319,
-          "dice_transfer": 0.7920428218795871,
+          "split_dice_transfer": 0.6657955904312293,
+          "dice_transfer": 0.7321107060572842,
           "folds": 0.0,
-          "label_volume_similarity": 0.8185510988565896,
-          "optimization_steps": 0.0,
-          "split_dice_transfer": 0.6281725831629386,
-          "subject_label_count": 31.0,
-          "transform_count": 0.0
+          "centrality_x1e2": 0.0,
+          "failed_groups": 0.0
         },
         "iterative_atlas": {
-          "atlas_label_count": 31.0,
-          "centrality_x1e2": 0.0,
-          "construction_time_min": 0.06358226280038555,
-          "dice_transfer": 0.8751417202789514,
-          "folds": 49.5,
-          "label_volume_similarity": 0.8831124030168607,
-          "optimization_steps": 60.0,
-          "split_dice_transfer": 0.7639035318731485,
-          "subject_label_count": 31.0,
-          "transform_count": 2.0
+          "split_dice_transfer": 0.8400161257597699,
+          "dice_transfer": 0.8711703367373363,
+          "folds": 880.9346560846561,
+          "centrality_x1e2": 5.27613470349648e-14,
+          "failed_groups": 0.0
         },
         "multimorph": {
-          "atlas_label_count": 31.0,
-          "centrality_x1e2": 1.127568632364273,
-          "construction_time_min": 0.14700052758368354,
-          "dice_transfer": 0.9102855059735984,
-          "folds": 0.0,
-          "label_volume_similarity": 0.91346834408225,
-          "optimization_steps": 0.0,
-          "split_dice_transfer": 0.8277757496926696,
-          "subject_label_count": 31.0,
-          "transform_count": 2.0
+          "split_dice_transfer": 0.8617307941989373,
+          "dice_transfer": 0.8887433448836176,
+          "folds": 0.9238095238095237,
+          "centrality_x1e2": 3.130588046695913,
+          "failed_groups": 0.0
         }
       }
     }

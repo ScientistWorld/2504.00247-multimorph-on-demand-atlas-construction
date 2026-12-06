@@ -1,0 +1,71 @@
+{
+ "method": "sc_wrong_shape",
+ "experiments": {
+  "oasis3_t1_atlas": {
+   "groups": [],
+   "failures": [
+    {
+     "group": "full_m30",
+     "reason": "displacement shape (31, 3, 160, 192, 160) != (30, 3, 160, 192, 160)",
+     "partial": null
+    }
+   ]
+  },
+  "subgroup_atlas_construction": {
+   "groups": [],
+   "failures": [
+    {
+     "group": "sub_m6_g0",
+     "reason": "displacement shape (7, 3, 160, 192, 160) != (6, 3, 160, 192, 160)",
+     "partial": null
+    },
+    {
+     "group": "sub_m6_g1",
+     "reason": "displacement shape (7, 3, 160, 192, 160) != (6, 3, 160, 192, 160)",
+     "partial": null
+    },
+    {
+     "group": "sub_m6_g2",
+     "reason": "displacement shape (7, 3, 160, 192, 160) != (6, 3, 160, 192, 160)",
+     "partial": null
+    },
+    {
+     "group": "sub_m10_g0",
+     "reason": "displacement shape (11, 3, 160, 192, 160) != (10, 3, 160, 192, 160)",
+     "partial": null
+    },
+    {
+     "group": "sub_m10_g1",
+     "reason": "displacement shape (11, 3, 160, 192, 160) != (10, 3, 160, 192, 160)",
+     "partial": null
+    },
+    {
+     "group": "sub_m14_g0",
+     "reason": "displacement shape (15, 3, 160, 192, 160) != (14, 3, 160, 192, 160)",
+     "partial": null
+    },
+    {
+     "group": "sub_m14_g1",
+     "reason": "displacement shape (15, 3, 160, 192, 160) != (14, 3, 160, 192, 160)",
+     "partial": null
+    }
+   ]
+  }
+ },
+ "scores": {
+  "oasis3_t1_atlas": {
+   "split_dice_transfer": 0.0,
+   "dice_transfer": 0.0,
+   "folds": 4915.2,
+   "centrality_x1e2": 50.0,
+   "failed_groups": 1.0
+  },
+  "subgroup_atlas_construction": {
+   "split_dice_transfer": 0.0,
+   "dice_transfer": 0.0,
+   "folds": 4915.2,
+   "centrality_x1e2": 50.0,
+   "failed_groups": 7.0
+  }
+ }
+}
